@@ -620,7 +620,8 @@ const NODATE_PAIRS = [
   pair("tray-row", ".k-f7-calendar-tray-row", ["height"]), // v1.0.4 K-1448：帯の下に置いたので x は前の見本と比べない
 ];
 const HOLD_PAIRS = [
-  pair("hold", ".k-f7-gantt-hold", [...BOXP.filter((x) => x !== "x"), "height"]), // v1.0.4 K-1448：x は比べない
+  // v1.0.4 K-1448：x と width は比べない（帯の下の .k-list-body の左右の余白 48px の分、箱が前の見本より狭い）
+  pair("hold", ".k-f7-gantt-hold", [...BOXP.filter((x) => x !== "x" && x !== "width"), "height"]),
   pair("hold-stuck", ".k-f7-gantt-stuck", ["height", "opacity"]),
 ];
 
