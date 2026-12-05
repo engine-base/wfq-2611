@@ -5,10 +5,10 @@
 //   見本の人・チケットはキャンバス（Main・List・LsSave・TdDue）の顔ぶれ。日付は物語の今日（11/02）に固定（時計は読まない）
 import { Flame } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button, DocTools, Prose, Shell, Toaster, type Crumb } from "@/components/k";
+import { Button, Prose, Shell, Toaster, type Crumb } from "@/components/k";
 import { errorText } from "@/components/k/error-of";
 import { kindTone, stageTone } from "@/components/k/tone";
-import { DetailTitle, InertButton } from "@/features/F4/create-ticket/detail-head";
+import { NotionDetailPage } from "@/features/F4/doc/notion/notion-parts";
 import "@/features/F4/create-ticket/ticket-detail.css";
 import { ListSearch } from "@/features/F4/ticket-list/list-filter";
 import { MainSide } from "@/features/F4/ticket-list/list-side";
@@ -48,6 +48,7 @@ import {
 } from "@/features/F7/saved/sample";
 import type { Theme } from "@/lib/theme";
 import type { MockEntry } from "../types";
+import { NotionBody } from "../../f5/states/notion-frame";
 
 // ---------------------------------------------------------------- 断りの字（正本の文）
 //   E-VWS-005 と期限の断りの 2 つ（理由が空・同時に変えられた）は errors.json にまだ無い（K-475・K-483 が errors.d に足す）ので、md に書かれた字をそのまま置く。
@@ -247,116 +248,71 @@ function DetailPage({
   dueBox?: ReactNode;
   band?: ReactNode;
 }) {
-  const fields: [string, ReactNode][] = [
-    [
-      "担当者",
-      <span key="who" className="k-detail-who">
-        <span className="k-detail-avatar" aria-hidden="true">
-          高
-        </span>
-        高本 聖斗
-      </span>,
-    ],
-    ["種別", "タスク"],
-    ["承認する人", "高本"],
-  ];
+  // K-1454 の本番の詳細（Notion の頁の作法）と同じ器：状態・担当者・種別・期限・開始日は題名の下の属性の並びの値、
+  //   期限の小窓の重ね先（k-f7-due-anchor）は属性の並び、帯は属性の並びの下（K-1454 の範囲の回 4 回目・PM の決め）
   return (
     <Frame theme={theme} crumbs={[{ label: "チケット", href: "/tickets" }, { label: "EG-128" }]}>
-      <div className="k-detail">
-        <section className="k-root k-page" aria-labelledby="ticket-title">
-          <article className="k-detail-card">
-            <div className="k-detail-meta">
+      <NotionDetailPage
+        title="セイコー様へ 11月分の請求書を送る"
+        slots={{
+          values: {
+            stage: (
+              <span
+                data-part="stage"
+                className="k-detail-stage"
+                data-stage={stage.key}
+                data-f7-tone={stageTone(stage.name, stage.key)}
+              >
+                {stage.name}
+              </span>
+            ),
+            assignee: (
+              <span className="k-detail-who">
+                <span className="k-detail-avatar" aria-hidden="true">
+                  高
+                </span>
+                高本 聖斗
+              </span>
+            ),
+            kind: (
               <span data-part="kind" className="k-detail-kind" data-f7-tone={kindTone("タスク")}>
                 タスク
               </span>
-              <span data-part="number" className="k-detail-number">
-                EG-128
-              </span>
-              <span data-part="created" className="k-detail-created">
-                作成 10/30 17:44
-              </span>
-              <span className="k-detail-meta-side">
-                <span data-part="start">
-                  開始日 <b>10/30</b>
-                </span>
-                <span data-part="due">
-                  期限 <b data-over>11/01（1 日過ぎ）</b>
-                </span>
-                <span
-                  data-part="stage"
-                  className="k-detail-stage"
-                  data-stage={stage.key}
-                  data-f7-tone={stageTone(stage.name, stage.key)}
+            ),
+            due: (
+              <>
+                <LateMark />
+                <span>11/01（日）</span>
+                <Button
+                  variant="outlined"
+                  size="sm"
+                  className="k-detail-due-btn"
+                  aria-label="期限を変える"
+                  aria-haspopup="dialog"
+                  aria-expanded={dueBox !== undefined}
                 >
-                  {stage.name}
-                </span>
-              </span>
-            </div>
-            <DetailTitle title="セイコー様へ 11月分の請求書を送る" me="高本" />
-            {band ? <div className="k-detail-bands">{band}</div> : null}
-            <DocTools label="本文の道具" note="「/」で部品を入れる ・ 本文の版 1">
-              <InertButton size="sm" className="k-detail-versions">
-                版と差分
-              </InertButton>
-            </DocTools>
-            <div className="k-detail-doc">
+                  ▾
+                </Button>
+                <span data-over>1 日過ぎ</span>
+              </>
+            ),
+            start: <span>10/30（金）</span>,
+          },
+          propsClass: "k-f7-due-anchor",
+          propsAfter: dueBox,
+          ...(band ? { band } : {}),
+          doc: (
+            <NotionBody>
               {SECTIONS.map((s) => (
                 <section key={s.key} className="k-section" aria-label={s.label}>
                   <h2 id={`sec-${s.key}`}>{s.label}</h2>
                   <Prose>{s.text}</Prose>
                 </section>
               ))}
-            </div>
-          </article>
-        </section>
-        <aside aria-label="チケットのパネル" className="k-detail-panel">
-          <nav aria-label="パネルのタブ" className="k-detail-tabs">
-            <button type="button" aria-current="page">
-              属性
-            </button>
-          </nav>
-          <div className="k-detail-panel-body">
-            <section aria-label="担当" className="k-detail-panel-sec">
-              <h2>担当</h2>
-              <dl className="k-detail-fields">
-                {fields.map(([k, v]) => (
-                  <div key={k} className="k-detail-field">
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-            <section aria-label="日付と時間" className="k-detail-panel-sec k-f7-due-anchor">
-              <h2>日付と時間</h2>
-              <dl className="k-detail-fields">
-                <div className="k-detail-field">
-                  <dt>開始日</dt>
-                  <dd>10/30（金）</dd>
-                </div>
-                <div className="k-detail-field">
-                  <dt>期限</dt>
-                  <dd data-over>
-                    11/01（日）1 日過ぎ
-                    <LateMark />
-                    <Button
-                      variant="outlined"
-                      size="sm"
-                      className="k-detail-due-btn"
-                      aria-label="期限を変える"
-                      aria-haspopup="dialog"
-                      aria-expanded={dueBox !== undefined}
-                    >
-                      ▾
-                    </Button>
-                  </dd>
-                </div>
-              </dl>
-              {dueBox}
-            </section>
-          </div>
-        </aside>
-      </div>
+            </NotionBody>
+          ),
+        }}
+      />
     </Frame>
   );
 }

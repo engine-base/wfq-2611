@@ -230,6 +230,16 @@
   margin: 0;
 }
 
+/* 頁の詳細の題名（h1）の行の高さは詳細の題名の段（20px × 1.45・K226-UI-003）。
+   作る面の題名（.k-ntitle の既定の h1 の段）と窓の題名（h2.k-list-detail-title・K-1411）は替えない */
+.k-nsplit-main .k-ntitle {
+  line-height: var(--k-c-detail-title-lh);
+}
+/* 読み中の題名の棒も同じ 1 行の高さ（読み終えても下の属性の並びが動かない） */
+.k-nsplit-main .k-skel-title > .k-skel-bar {
+  height: calc(var(--k-c-detail-title-text) * var(--k-c-detail-title-lh));
+}
+
 /* ---- 子チケット・つながりのカード（K-1454）：左の列（頁 .k-nsplit-main・窓 .k-root）の中で article.k-nticket の本文の列と
    同じ幅・同じ左右の端にそろえる（.k-nticket の max-width から左右の余白を引いた幅で中央に。列の下は .k-nticket の下の余白と同じ） ---- */
 .k-detail > .k-root > .k-detail-links {

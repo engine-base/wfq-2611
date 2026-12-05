@@ -180,7 +180,14 @@ test("K1454-UI-007 「確認項目を足す」の合図（kaname:f4:open-spec-ad
     TID,
   );
   await expect(page.getByRole("dialog", { name: "確認項目を足す" })).toBeVisible();
-  await expect(tabs(page).getByRole("button", { name: "やり取り" })).toHaveAttribute("aria-current", "page");
+  // 小窓は modal（components/k/dialog.tsx）で、開いている間ほかは aria-hidden。小窓を開いたままのタブを隠れた物も含めて見る
+  const hiddenTabs = page
+    .getByRole("complementary", { name: "チケットのパネル", includeHidden: true })
+    .getByRole("navigation", { name: "パネルのタブ", includeHidden: true });
+  await expect(hiddenTabs.getByRole("button", { name: "やり取り", includeHidden: true })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
 });
 
 test("K1454-UI-008 期限の行は日付の欄（段 8 の差し込み口・can.due・K-1455 の形）：欄を開いて早見の「今日」を選ぶと、小窓「期限を変える」が属性の並びの中に重なって開き、Esc で閉じて焦点は日付の欄に戻る", async ({
@@ -223,7 +230,8 @@ test("K1454-UI-010 375 で書き込みが 2 件あるとき、題名の下の「
 }) => {
   await mockNotion(page, { t: { posts: 2 } });
   await openNotion(page, 375);
-  await page.getByRole("button", { name: /やり取り 2/ }).click();
+  // 「やり取り 2 ↓」は頁の中の飛び先 #ticket-talk への link（features/F6/thread/views.tsx TalkJump・k392 の K392-UI-017 と同じ役）
+  await page.getByRole("link", { name: /やり取り 2/ }).click();
   await expect(page.locator("#ticket-talk")).toBeInViewport();
 });
 

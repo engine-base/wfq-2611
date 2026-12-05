@@ -1,12 +1,13 @@
 "use client";
 // 分身の部屋と、チケットの詳細（右のパネルに「〈名〉のAI」を開いた形）を組む枠（段 6 の下絵・room の束）。
-//   部屋：外枠（Shell）→ 頭（顔・名前・タブ）→ 本文。チケット：段 7 の下絵（mock/f6）と同じクラスで詳細を組む（本番の差し込み口は K-380・K-382）
+//   部屋：外枠（Shell）→ 頭（顔・名前・タブ）→ 本文。チケット：左の列は K-1454 の本番の詳細と同じ NotionTicket（本番の差し込み口は K-380・K-382）
 //   スマホ：部屋の「話す」は会話の画面を開いている間（mchat）だけ頭を畳む。チケットは「〈名〉のAI」タブを開いた全画面（本文のカードは出さず、帯はタブの下へ）
 import { PanelRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { DocTools, PageBody, Prose, Shell, Toaster } from "@/components/k";
+import { PageBody, Prose, Shell, Toaster } from "@/components/k";
 import { kindTone } from "@/components/k/tone";
-import { DetailTitle, InertButton, StagePill } from "@/features/F4/create-ticket/detail-head";
+import { StagePill } from "@/features/F4/create-ticket/detail-head";
+import { NotionTicket } from "@/features/F4/doc/notion/notion-parts";
 import "@/features/F4/create-ticket/ticket-detail.css";
 import "@/features/F4/create-ticket/create-ticket.css";
 import "@/features/F5/more/more.css";
@@ -14,6 +15,7 @@ import { RoomHead, type RoomTab } from "@/features/F5/room/head";
 import { AiPanelTabs, TicketMobileBar } from "@/features/F5/room/ticket-talk";
 import type { Theme } from "@/lib/theme";
 import type { ProductState } from "../types";
+import { NotionBody } from "./notion-frame";
 
 export const ME = "高本";
 /** チケットの本文の例（自由な 1 枚の文書・区画の見出しを持たない。drift 2026-11-21 11:30） */
@@ -124,30 +126,28 @@ export function TicketFrame({
       >
         <div className="k-detail" data-mtab="ai">
           <TicketMobileBar ticket={no} title={title} />
-          <section className="k-root k-page" aria-labelledby="ticket-title">
-            <article className="k-detail-card">
-              <div className="k-detail-meta k-f5-meta">
-                <span data-part="kind" className="k-detail-kind" data-f7-tone={kindTone("タスク")}>
-                  タスク
-                </span>
-                <span data-part="number" className="k-detail-number">
-                  {no}
-                </span>
-                <span className="k-detail-meta-side">
-                  <StagePill stage={{ key: "doing", name: "作業中" }} />
-                </span>
-              </div>
-              <DetailTitle title={title} me={ME} />
-              <div className="k-detail-bands">{band}</div>
-              <DocTools label="本文の道具" note="「/」で部品を入れる ・ 本文の版 3">
-                <InertButton size="sm" className="k-detail-versions">
-                  版と差分
-                </InertButton>
-              </DocTools>
-              <div className="k-detail-doc">
-                <BodyText text={body} />
-              </div>
-            </article>
+          {/* K-1454 の本番の詳細（Notion の頁の作法）と同じ左の列：帯は属性の並びの下（列の中）・本文はその下（K-1454 の範囲の回 4 回目） */}
+          <section className="k-root k-nsplit-main" aria-label="チケットの本文">
+            <NotionTicket
+              title={title}
+              activity={false}
+              slots={{
+                values: {
+                  stage: <StagePill stage={{ key: "doing", name: "作業中" }} />,
+                  kind: (
+                    <span data-part="kind" className="k-detail-kind" data-f7-tone={kindTone("タスク")}>
+                      タスク
+                    </span>
+                  ),
+                },
+                band: band ?? null,
+                doc: (
+                  <NotionBody>
+                    <BodyText text={body} />
+                  </NotionBody>
+                ),
+              }}
+            />
           </section>
           <aside aria-label="チケットのパネル" className="k-detail-panel" id="ticket-talk">
             <button type="button" className="k-detail-panel-close" aria-label="パネルを閉じる" title="パネルを閉じる">

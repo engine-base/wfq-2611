@@ -1,10 +1,12 @@
 "use client";
-// 段 5 の下絵の共通の枠と見本の値（作る面・詳細の両方が使う）。今の本線の外枠（Shell）・詳細の頭（detail-head.tsx）・
-//   右のパネル（detail-panel.tsx と同じクラスと並び）をここで組む
-import { Bot, PanelRight } from "lucide-react";
+// 段 5 の下絵の共通の枠と見本の値（作る面・詳細の両方が使う）。今の本線の外枠（Shell）をここで組む。
+//   詳細（DetailFrame）は K-1454 の本番の詳細（ticket-detail.tsx・Notion の頁の作法）と同じ器の NotionDetailPage に、
+//   上の行の操作・本文・子チケットとつながりのカードを差し込む（K-1454 の範囲の回 4 回目・PM の決め：下絵の詳細の枠を本番の形に）
 import { useEffect, type ReactNode } from "react";
-import { DocTools, Prose, Shell, Toaster, useNotify, type Crumb, type Group } from "@/components/k";
-import { DetailMeta, InertButton } from "@/features/F4/create-ticket/detail-head";
+import { Prose, Shell, Toaster, useNotify, type Crumb, type Group } from "@/components/k";
+import { InertButton } from "@/features/F4/create-ticket/detail-head";
+import { NotionDetailPage } from "@/features/F4/doc/notion/notion-parts";
+import { NotionBody } from "../f5/states/notion-frame";
 import "@/features/F4/create-ticket/create-ticket.css";
 import "@/features/F4/create-ticket/ticket-detail.css";
 import type { Theme } from "@/lib/theme";
@@ -71,131 +73,22 @@ export function Toast({ title }: { title: string }) {
   return null;
 }
 
-export interface PanelValues {
-  /** 期限の行の中身（作る面の小窓・詳細の小窓を開く物） */
-  due?: ReactNode;
-  /** 親の行の中身 */
-  parent?: ReactNode;
-}
-
-/** 詳細の右のパネル（今の detail-panel.tsx と同じクラスと並び） */
-export function Panel({ values = {} }: { values?: PanelValues }) {
-  const rows: [string, ReactNode][] = [
-    ["担当者", ME.full],
-    ["承認する人", ME.full],
-  ];
-  return (
-    <aside aria-label="チケットのパネル" className="k-detail-panel">
-      <button type="button" className="k-detail-panel-close" aria-label="パネルを閉じる" title="パネルを閉じる">
-        <PanelRight size={16} aria-hidden="true" />
-      </button>
-      <nav aria-label="パネルのタブ" className="k-detail-tabs">
-        <button type="button" aria-current="page">
-          属性
-        </button>
-        <button type="button" aria-disabled="true" tabIndex={-1} title="まだ使えません">
-          やり取り
-        </button>
-        <button type="button" aria-disabled="true" tabIndex={-1} title="まだ使えません">
-          <Bot size={14} aria-hidden="true" />
-          {`${ME.name}のAI`}
-        </button>
-      </nav>
-      <div className="k-detail-panel-body">
-        <section aria-label="担当" className="k-detail-panel-sec">
-          <h2>担当</h2>
-          <dl className="k-detail-fields">
-            {rows.map(([k, val]) => (
-              <div key={k} className="k-detail-field">
-                <dt>{k}</dt>
-                <dd>{val}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-        <section aria-label="日付と時間" className="k-detail-panel-sec">
-          <h2>日付と時間</h2>
-          <dl className="k-detail-fields">
-            <div className="k-detail-field">
-              <dt>開始日</dt>
-              <dd>11/20（金）</dd>
-            </div>
-            <div className="k-detail-field">
-              <dt>期限</dt>
-              <dd>{values.due ?? "11/27（金）"}</dd>
-            </div>
-          </dl>
-        </section>
-        <section aria-label="分類" className="k-detail-panel-sec">
-          <h2>分類</h2>
-          <dl className="k-detail-fields">
-            <div className="k-detail-field">
-              <dt>グループ</dt>
-              <dd>営業（EG）</dd>
-            </div>
-            <div className="k-detail-field">
-              <dt>優先度</dt>
-              <dd>中</dd>
-            </div>
-            <div className="k-detail-field">
-              <dt>親</dt>
-              <dd>{values.parent ?? ""}</dd>
-            </div>
-          </dl>
-        </section>
-      </div>
-    </aside>
-  );
-}
-
-/** 詳細の題名の行（今の detail-head.tsx の DetailTitle と同じクラスと並び。「…」と、その左の入口の並びを差し込める） */
-function MockTitle({ title, me, more, acts }: { title: string; me: string; more?: ReactNode; acts?: ReactNode }) {
-  return (
-    <header className="k-page-head">
-      <div className="k-detail-title">
-        <h1 id="ticket-title" title={title}>
-          {title}
-        </h1>
-      </div>
-      <div className="k-page-acts">
-        {acts ?? (
-          <>
-            <InertButton>複製</InertButton>
-            <InertButton>
-              <Bot size={13} aria-hidden="true" />
-              {`${me}のAI と話す`}
-            </InertButton>
-          </>
-        )}
-        {more ?? (
-          <InertButton label="ほかの操作" className="k-detail-more">
-            …
-          </InertButton>
-        )}
-      </div>
-    </header>
-  );
-}
-
 export interface DetailFrameProps {
   theme: Theme;
   /** 本文の区画の並び（無ければ見本の 2 区画を読むだけで出す） */
   doc?: ReactNode;
-  /** 「本文の道具」の帯の右の物（版と差分のボタンなど。無ければ押せない版と差分） */
-  tools?: ReactNode;
-  /** 題名の行の「…」の差し込み（無ければ押せない「…」） */
+  /** 上の行の「…」の差し込み（無ければ押せない「…」） */
   more?: ReactNode;
-  /** 題名の行の「…」の左の入口（無ければ前の並び：複製・〈名前〉のAI と話す） */
+  /** 上の行の「…」の左の入口（more も無ければ本番の並び：複製・版と差分・AI に任せる・完了にする・…） */
   headActs?: ReactNode;
   /** 子・つながりの区画（無ければ押せない 2 つのボタン） */
   links?: ReactNode;
-  panel?: PanelValues;
   dialog?: ReactNode;
   toast?: string;
 }
 
-/** チケットの詳細（今の ticket-detail.tsx と同じクラスと並び。差し込む物だけ props） */
-export function DetailFrame({ theme, doc, tools, more, headActs, links, panel, dialog, toast }: DetailFrameProps) {
+/** チケットの詳細（本番 ticket-detail.tsx と同じ器：左の列に上の行・題名・属性・本文、列の後に子チケット・つながり、右にパネル） */
+export function DetailFrame({ theme, doc, more, headActs, links, dialog, toast }: DetailFrameProps) {
   return (
     <Frame
       theme={theme}
@@ -207,19 +100,26 @@ export function DetailFrame({ theme, doc, tools, more, headActs, links, panel, d
         </>
       }
     >
-      <div className="k-detail">
-        <section className="k-root k-page" aria-labelledby="ticket-title">
-          <article className="k-detail-card">
-            <DetailMeta ticket={TICKET} kind={KIND} stage={STAGE} />
-            <MockTitle title={TICKET.title} me={ME.name} more={more} acts={headActs} />
-            <DocTools label="本文の道具" note="「/」で部品を入れる ・ 本文の版 1">
-              {tools ?? (
-                <InertButton size="sm" className="k-detail-versions">
-                  版と差分
-                </InertButton>
-              )}
-            </DocTools>
-            <div className="k-detail-doc">
+      <NotionDetailPage
+        title={TICKET.title}
+        slots={{
+          // 入口か「…」を差し込む状態だけ上の行の操作を替える（無ければ NotionDetailPage の本番の並び）
+          ...(headActs || more
+            ? {
+                acts: (
+                  <>
+                    {headActs}
+                    {more ?? (
+                      <InertButton label="ほかの操作" size="sm" className="k-detail-more">
+                        …
+                      </InertButton>
+                    )}
+                  </>
+                ),
+              }
+            : {}),
+          doc: (
+            <NotionBody>
               {doc ??
                 SECTIONS.map((s) => (
                   <section key={s.key} className="k-section" aria-label={s.label}>
@@ -227,9 +127,9 @@ export function DetailFrame({ theme, doc, tools, more, headActs, links, panel, d
                     <Prose>{s.text}</Prose>
                   </section>
                 ))}
-            </div>
-          </article>
-          {links ?? (
+            </NotionBody>
+          ),
+          after: links ?? (
             <section className="k-detail-links" aria-label="子チケット・つながり">
               <div className="k-detail-links-head">
                 <h2>子チケット・つながり</h2>
@@ -237,10 +137,9 @@ export function DetailFrame({ theme, doc, tools, more, headActs, links, panel, d
                 <InertButton size="sm">つながりを足す</InertButton>
               </div>
             </section>
-          )}
-        </section>
-        <Panel values={panel} />
-      </div>
+          ),
+        }}
+      />
     </Frame>
   );
 }

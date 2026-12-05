@@ -1,6 +1,7 @@
 // 詳細（/tickets/:id）の新しい形の試験の道具（K-571 が持つ）。口は網の手前で差し替える：
 //   GET /api/v1/tickets/:id        → K-560 の答え（body・fields・spec_count・spec_unchecked・no_spec_reason・parent・child_count・link_count・results。sections は前の形の物だけ）
 //   GET /api/v1/tickets/:id/runs   → []
+//   GET /api/v1/tickets/:id/timeline → []（やり取りは空・K-1454 で既定のタブが「やり取り」）。timeline/seen は 201
 //   GET /api/v1/shell              → 外枠の口 getShell の答え（グループは営業 EG・K-466。外枠とグループの行はここから読む）
 //   GET /api/v1/tickets/:id/decisions → 決定ログの区画の口（K-397・listTicketDecisions）。答えの results.decisions を口の形にして返す
 //   ほか外枠の口（me・scopes・approvals/queue・bridge/devices）は最小の答え。本人の Bridge（127.0.0.1:38617）は届かせない。
@@ -251,6 +252,11 @@ export async function mockDetail(page: Page, o: Partial<DetailAnswer> & { status
               ...m.a,
             });
     else if (p === `/api/v1/tickets/${TID}/runs`) r = ok([]);
+    // やり取り（K-392 の口）：K-1454 でパネルの既定のタブが「やり取り」になり、詳細を開くと読む。空の答え（書き込み 0 件）を返す
+    else if (p === `/api/v1/tickets/${TID}/timeline`)
+      r = ok([], { post_count: 0, new_count: 0, mine_count: 0, older_count: 0 });
+    else if (p === `/api/v1/tickets/${TID}/timeline/seen`)
+      r = { status: 201, body: { data: { ticket_id: TID, seen_at: "2026-11-21T00:00:00Z" } } };
     await route.fulfill({ status: r.status, contentType: "application/json", body: JSON.stringify(r.body) });
   });
   return m;

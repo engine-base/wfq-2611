@@ -7,10 +7,10 @@
 //   差し込み口（パネルの担当者の値・題名の下の帯・表の行の種類）の先（features/F8/handover/detail-slots.tsx）に、画面の葉が features/F8 の部品を入れる
 //   状態の持ち主（ticket）は画面の葉の番号（K-411〜K-415・招く葉 K-420）。本物にする葉はこのモックを正の絵にして本番をつなぐ
 //   上へ上げる（A112）は今回切らない。キャンバスに在るのは承認待ちの絞り込みの札（上位の承認・判断を仰がれた）だけで、今の本線どおりグレー
-import { Bot, PanelRight } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
-import { Button, Checkbox, DocTools, Prose, Shell, Toaster, useNotify, type Crumb, type Group } from "@/components/k";
-import { DetailMeta, DetailTitle, InertButton } from "@/features/F4/create-ticket/detail-head";
+import { Button, Checkbox, Prose, Shell, Toaster, useNotify, type Crumb, type Group } from "@/components/k";
+import { InertButton } from "@/features/F4/create-ticket/detail-head";
+import { NotionDetailPage } from "@/features/F4/doc/notion/notion-parts";
 import "@/features/F4/create-ticket/ticket-detail.css";
 import "@/features/F5/approve-complete/approve.css";
 import {
@@ -41,6 +41,7 @@ import { StepUpDialog } from "@/features/F1/security/views";
 import type { RoleId } from "@/lib/nav";
 import type { Theme } from "@/lib/theme";
 import { MEMBERS } from "./people";
+import { NotionBody } from "../f5/states/notion-frame";
 
 export interface MockEntry {
   id: string;
@@ -212,8 +213,6 @@ const TICKET = {
   start_on: "2026-11-20",
   due_on: "2026-11-27",
 };
-const KIND = { name: "タスク", color: "#22345C" };
-const STAGE = { key: "doing", name: "作業中" };
 const SECTIONS = [
   { key: "goal", label: "目的", text: "山田様の問い合わせ（保守の範囲）に、今日中に一次返信する" },
   { key: "done", label: "完了の条件", text: "山田様に一次返信のメールが届いている\n詳しい回答の期日を伝えている" },
@@ -287,72 +286,6 @@ function Toast({ title }: { title: string }) {
   return null;
 }
 
-/** 詳細の右のパネル（今の detail-panel.tsx と同じクラスと並び。担当者の値だけ F8 の部品） */
-function Panel({ assignee, viewer }: { assignee: ReactNode; viewer: Viewer }) {
-  const rows: [string, ReactNode][] = [
-    ["担当者", assignee],
-    ["承認する人", ""],
-  ];
-  return (
-    <aside aria-label="チケットのパネル" className="k-detail-panel">
-      <button type="button" className="k-detail-panel-close" aria-label="パネルを閉じる" title="パネルを閉じる">
-        <PanelRight size={16} aria-hidden="true" />
-      </button>
-      <nav aria-label="パネルのタブ" className="k-detail-tabs">
-        <button type="button" aria-current="page">
-          属性
-        </button>
-        <button type="button" aria-disabled="true" tabIndex={-1} title="まだ使えません">
-          やり取り
-        </button>
-        <button type="button" aria-disabled="true" tabIndex={-1} title="まだ使えません">
-          <Bot size={14} aria-hidden="true" />
-          {`${VIEWER[viewer].name}のAI`}
-        </button>
-      </nav>
-      <div className="k-detail-panel-body">
-        <section aria-label="担当" className="k-detail-panel-sec">
-          <h2>担当</h2>
-          <dl className="k-detail-fields">
-            {rows.map(([k, val]) => (
-              <div key={k} className="k-detail-field">
-                <dt>{k}</dt>
-                <dd>{val}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-        <section aria-label="日付と時間" className="k-detail-panel-sec">
-          <h2>日付と時間</h2>
-          <dl className="k-detail-fields">
-            <div className="k-detail-field">
-              <dt>開始日</dt>
-              <dd>11/20（金）</dd>
-            </div>
-            <div className="k-detail-field">
-              <dt>期限</dt>
-              <dd>11/27（金）</dd>
-            </div>
-          </dl>
-        </section>
-        <section aria-label="分類" className="k-detail-panel-sec">
-          <h2>分類</h2>
-          <dl className="k-detail-fields">
-            <div className="k-detail-field">
-              <dt>グループ</dt>
-              <dd>営業（EG）</dd>
-            </div>
-            <div className="k-detail-field">
-              <dt>優先度</dt>
-              <dd>中</dd>
-            </div>
-          </dl>
-        </section>
-      </div>
-    </aside>
-  );
-}
-
 interface DetailProps {
   theme: Theme;
   viewer?: Viewer;
@@ -364,6 +297,8 @@ interface DetailProps {
 }
 
 function Detail({ theme, viewer = "takamoto", band, assignee, approvals = 1, dialog, toast }: DetailProps) {
+  // K-1454 の本番の詳細（Notion の頁の作法）と同じ器：担当者 ▾ は題名の下の属性の並びの「担当者」の行の値、帯は属性の並びの下、
+  //   子チケット・つながりはチケット 1 枚の下（K-1454 の範囲の回 4 回目・PM の決め：下絵の詳細の枠を本番の形に）
   return (
     <Frame
       theme={theme}
@@ -378,36 +313,36 @@ function Detail({ theme, viewer = "takamoto", band, assignee, approvals = 1, dia
         </>
       }
     >
-      <div className="k-detail">
-        <section className="k-root k-page" aria-labelledby="ticket-title">
-          <article className="k-detail-card">
-            <DetailMeta ticket={TICKET} kind={KIND} stage={STAGE} />
-            <DetailTitle title={TICKET.title} me={VIEWER[viewer].name} />
-            {band ? <div className="k-detail-bands">{band}</div> : null}
-            <DocTools label="本文の道具" note="「/」で部品を入れる ・ 本文の版 1">
-              <InertButton size="sm" className="k-detail-versions">
-                版と差分
-              </InertButton>
-            </DocTools>
-            <div className="k-detail-doc">
+      <NotionDetailPage
+        title={TICKET.title}
+        slots={{
+          values: {
+            assignee: assignee ?? <AssigneeValue name="高本 聖斗" id="taka" mode="can" />,
+            start: <span>11/20（金）</span>,
+            due: <span>11/27（金）</span>,
+          },
+          ...(band ? { band } : {}),
+          doc: (
+            <NotionBody>
               {SECTIONS.map((s) => (
                 <section key={s.key} className="k-section" aria-label={s.label}>
                   <h2 id={`sec-${s.key}`}>{s.label}</h2>
                   <Prose>{s.text}</Prose>
                 </section>
               ))}
-            </div>
-          </article>
-          <section className="k-detail-links" aria-label="子チケット・つながり">
-            <div className="k-detail-links-head">
-              <h2>子チケット・つながり</h2>
-              <InertButton size="sm">子を足す</InertButton>
-              <InertButton size="sm">つながりを足す</InertButton>
-            </div>
-          </section>
-        </section>
-        <Panel viewer={viewer} assignee={assignee ?? <AssigneeValue name="高本 聖斗" id="taka" mode="can" />} />
-      </div>
+            </NotionBody>
+          ),
+          after: (
+            <section className="k-detail-links" aria-label="子チケット・つながり">
+              <div className="k-detail-links-head">
+                <h2>子チケット・つながり</h2>
+                <InertButton size="sm">子を足す</InertButton>
+                <InertButton size="sm">つながりを足す</InertButton>
+              </div>
+            </section>
+          ),
+        }}
+      />
     </Frame>
   );
 }

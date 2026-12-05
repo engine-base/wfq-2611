@@ -113,6 +113,15 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+/* 右のパネルに置いた属性の並び（開発用の頁 /dev/f4-items/detail）：名前の列はどの幅でも下絵 f4v2 の項目の並び（.k-detail-fields）と同じ幅。
+   値の列（その場で直す欄）の幅を下絵の編集の欄にそろえる（K1153-UI-022・023。幅 375 だけでなく 768・1440 も） */
+.k-detail-panel .k-prop-row:not([data-full]) {
+  grid-template-columns: var(--k-c-detail-fields-label-width) minmax(0, 1fr);
+}
+.k-detail-panel .k-prop-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 /* 必須の印（名前の字の後・読み上げない・K-1454） */
 .k-prop-req {
   margin-left: calc(var(--k-s-xs) * -1);
@@ -415,15 +424,6 @@
   }
   .k-prop-row {
     grid-template-columns: calc(var(--k-s-2xl) - var(--k-s-xs)) minmax(0, 1fr);
-  }
-  /* 右のパネルに置いた属性の並び（開発用の頁 /dev/f4-items/detail）：名前の列は下絵 f4v2 の項目の並び（.k-detail-fields）と同じ幅。
-     値の列（その場で直す欄）の幅を下絵の編集の欄にそろえる（K1153-UI-022・023） */
-  .k-detail-panel .k-prop-row:not([data-full]) {
-    grid-template-columns: var(--k-c-detail-fields-label-width) minmax(0, 1fr);
-  }
-  .k-detail-panel .k-prop-name {
-    min-width: 0;
-    overflow-wrap: anywhere;
   }
 }
 

@@ -16,7 +16,7 @@ import {
   VersionsView,
 } from "@/features/F4/doc/detail-views";
 import "@/features/F4/create-ticket/create-ticket.css";
-import { renderMore } from "./more-mocks";
+import { editDetail, renderMore } from "./more-mocks";
 import { AutoThread } from "./auto-thread";
 import { SpecsItemV3 } from "@/features/F4/doc/detail-extra";
 
@@ -163,7 +163,8 @@ export function MockView({ id, theme }: { id: string; theme: Theme }) {
     case "f4v2-detail-worked":
       return detail(<Results />);
     case "f4v2-detail-editing":
-      return detail(undefined, undefined, true, <></>);
+      // 本文を直している形は本番と同じ K-1454 の詳細の器（./more-mocks.tsx の editDetail・K-1454 の範囲の回 4 回目）
+      return editDetail({ theme, writing: true, above: <EditBand /> });
     // 確認項目の行は作り直した形（文を押して直す・SpecsItemV3）。f4v2-spec-edit と同じ並び（K-450）
     case "f4v2-specs":
       return detail(undefined, undefined, false, undefined, SPEC_DETAIL, true, "attr", SPECS_V3);

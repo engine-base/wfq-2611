@@ -6,6 +6,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { idOf, mockList, open as openList, rowsOf } from "./list-mock";
 import { MATCH_WIDTHS, matchMock } from "./stage2-match";
+import { cloneMe } from "./room-mock";
+import { EMPTY_SESSION } from "./ticket-talk-mock";
 import {
   CREATED,
   KEN_W,
@@ -161,7 +163,16 @@ test("K392-UI-004 新しい印：最後に開いた時刻より後のほかの�
   await expect(postOf(page, "佐藤 花子", "10:41").locator(".k-talk-new")).toHaveText("新しい");
   await expect(postOf(page, "鈴木 一郎", "10:20").locator(".k-talk-new")).toHaveCount(0);
   await expect(talkTab(page).locator(".k-talk-count")).toHaveText("1");
-  // K-1454：ほかのタブ（「項目」は無くなったので AI のタブ）へ替えて戻っても、最後に開いた時刻は書き直さない
+  // K-1454：ほかのタブ（「項目」は無くなったので AI のタブ）へ替えて戻っても、最後に開いた時刻は書き直さない。
+  //   AI のタブが読む口（会話・自分の分身）を会話なしの答えで置く（置かないと土台の受け口の配列が返り、タブが落ちて詳細を読み直す）
+  await page.route(new RegExp(`/api/v1/tickets/${TICKET}/agent-session$`), (route, req) =>
+    req.method() === "GET"
+      ? route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: EMPTY_SESSION }) })
+      : route.fallback(),
+  );
+  await page.route(/\/api\/v1\/clones\/me$/, (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: cloneMe("live") }) }),
+  );
   await tabs(page).getByRole("button", { name: /のAI$/ }).click();
   await talkTab(page).click();
   await expect(feed(page)).toBeVisible();

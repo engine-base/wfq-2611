@@ -9,13 +9,9 @@
 import {
   Bold,
   Bot,
-  Building2,
-  CalendarDays,
   ChevronDown,
-  CircleDot,
   Code,
   Copy,
-  Flag,
   GripVertical,
   Heading1,
   Heading2,
@@ -27,7 +23,6 @@ import {
   List,
   ListChecks,
   ListOrdered,
-  Milestone,
   Minus,
   PanelRight,
   Pilcrow,
@@ -38,12 +33,9 @@ import {
   Subscript,
   Superscript,
   Table,
-  Tag,
   TextAlignStart,
   Underline,
   Undo2,
-  User,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -56,10 +48,11 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { Button, Checkbox, DateField, KSelect, type KOption } from "@/components/k";
+import { Button, Checkbox } from "@/components/k";
 import { InertButton } from "@/features/F4/create-ticket/detail-head";
 import { BillTable, Img } from "../views";
 import { TalkBody } from "../thread-views";
+import { PropList, type OpenProp, type PropValues } from "./notion-props";
 import "@/features/F4/create-ticket/ticket-detail.css";
 import "../doc.css";
 import "../thread.css";
@@ -256,153 +249,9 @@ function LiveTitle({
   );
 }
 
-// ---------------------------------------------------------------- 属性の並び
-export interface PropRowProps {
-  icon: LucideIcon;
-  name: string;
-  children: ReactNode;
-  /** 必須の項目：名前の字の後に印「*」（読み上げない・K-1454） */
-  required?: boolean;
-  /** 全幅の行：名前を上・値を下（長い字の会社の項目・K-1454） */
-  full?: boolean;
-  /** 行の鍵（data-prop。試験とほかの葉の当て所・K-1454） */
-  propKey?: string;
-}
-/** 属性の 1 行：左に印と名前・右に値（値の部品が押して開く） */
-export function PropRow({ icon: Icon, name, children, required = false, full = false, propKey }: PropRowProps) {
-  return (
-    <div className="k-prop-row" data-prop={propKey} data-required={required || undefined} data-full={full || undefined}>
-      <span className="k-prop-name">
-        <Icon size={14} aria-hidden="true" />
-        {name}
-        {required ? (
-          <span className="k-prop-req" aria-hidden="true">
-            *
-          </span>
-        ) : null}
-      </span>
-      <span className="k-prop-value">{children}</span>
-    </div>
-  );
-}
-
-const STAGES: KOption[] = ["未着手", "作業中", "確認中", "承認待ち", "実行中", "完了"].map((n) => ({
-  value: n,
-  label: n,
-  look: { kind: "stage", name: n },
-}));
-const PEOPLE: KOption[] = [
-  { id: "m-takamoto", name: "高本" },
-  { id: "m-sato", name: "佐藤" },
-  { id: "m-suzuki", name: "鈴木" },
-  { id: "m-tanaka", name: "田中" },
-].map((p) => ({ value: p.id, label: p.name, look: { kind: "person", id: p.id, name: p.name } }));
-const PRIORITIES: KOption[] = [
-  { key: "high", name: "高" },
-  { key: "mid", name: "中" },
-  { key: "low", name: "低" },
-].map((p) => ({ value: p.key, label: p.name, look: { kind: "priority", key: p.key, name: p.name } }));
-const KINDS: KOption[] = ["タスク", "依頼", "問い合わせ"].map((n) => ({
-  value: n,
-  label: n,
-  look: { kind: "kind", name: n },
-}));
-const MILESTONES: KOption[] = [
-  { value: "m11", label: "11月 締め", look: { kind: "milestone", name: "11月 締め", due: "11/30" } },
-  { value: "m12", label: "12月 締め", look: { kind: "milestone", name: "12月 締め", due: "12/31" } },
-];
-const GROUPS: KOption[] = [
-  { value: "eg", label: "営業", look: { kind: "plain", name: "営業" } },
-  { value: "jd", label: "受託開発", look: { kind: "plain", name: "受託開発" } },
-  { value: "kr", label: "経理", look: { kind: "plain", name: "経理" } },
-];
-
-/** 属性の並びで開いた形にする欄（下絵） */
-export type OpenProp = "stage" | "due" | "kind" | null;
-
-/** 下絵の今日（時計は読まない） */
-const TODAY = "2026-12-02";
-
-export function PropList({ open = null }: { open?: OpenProp }) {
-  return (
-    <section className="k-props" aria-label="属性">
-      <PropRow icon={CircleDot} name="状態">
-        <KSelect
-          label="状態"
-          labelHidden
-          name="prop-stage"
-          size="row"
-          options={STAGES}
-          value="作業中"
-          {...(open === "stage" ? { defaultOpen: true } : {})}
-        />
-      </PropRow>
-      <PropRow icon={User} name="担当者">
-        <KSelect
-          label="担当者"
-          labelHidden
-          name="prop-assignee"
-          size="row"
-          options={PEOPLE}
-          value="m-takamoto"
-          searchable
-        />
-      </PropRow>
-      <PropRow icon={Flag} name="優先度">
-        <KSelect label="優先度" labelHidden name="prop-priority" size="row" options={PRIORITIES} value="mid" />
-      </PropRow>
-      <PropRow icon={Tag} name="種別">
-        <KSelect
-          label="種別"
-          labelHidden
-          name="prop-kind"
-          size="row"
-          options={KINDS}
-          value="タスク"
-          {...(open === "kind" ? { defaultOpen: true } : {})}
-        />
-      </PropRow>
-      <PropRow icon={CalendarDays} name="期限">
-        <DateField
-          label="期限"
-          name="prop-due"
-          value="2026-12-10"
-          today={TODAY}
-          min={TODAY}
-          other={{ ymd: "2026-12-01", role: "start" }}
-          {...(open === "due" ? { defaultOpen: true } : {})}
-        />
-      </PropRow>
-      <PropRow icon={CalendarDays} name="開始日">
-        <DateField
-          label="開始日"
-          name="prop-start"
-          value="2026-12-01"
-          today={TODAY}
-          clearable
-          other={{ ymd: "2026-12-10", role: "due" }}
-        />
-      </PropRow>
-      <PropRow icon={Milestone} name="節目">
-        <KSelect label="節目" labelHidden name="prop-milestone" size="row" options={MILESTONES} value="m12" />
-      </PropRow>
-      <PropRow icon={Users} name="グループ">
-        <KSelect label="グループ" labelHidden name="prop-group" size="row" options={GROUPS} value="eg" />
-      </PropRow>
-      <PropRow icon={Building2} name="PJコード">
-        <span
-          className="k-prop-text"
-          contentEditable
-          suppressContentEditableWarning
-          role="textbox"
-          aria-label="PJコード"
-        >
-          SK-2026-12
-        </span>
-      </PropRow>
-    </section>
-  );
-}
+// ---------------------------------------------------------------- 属性の並び（notion-props.tsx）
+export { PropList, PropRow } from "./notion-props";
+export type { OpenProp, PropKey, PropListProps, PropRowProps, PropValues } from "./notion-props";
 
 // ---------------------------------------------------------------- 本文の行
 /** 本文の 1 行（部品 1 つ）。ホバーで左に「＋」（下に足す・「/」の小窓）と「⋮⋮」（つかんで動かす・メニュー） */
@@ -671,7 +520,7 @@ export function PanelClose() {
 
 /** 右のパネル：今の詳細の右のパネルの形のまま、やり取りと AI だけを持つ（属性は題名の下へ移した・answer=995d11b3a16a）。
  *  1023 以下は今の詳細と同じく本文の下に回る（ticket-detail.css の .k-detail の決まり） */
-export function NotionPanel() {
+export function NotionPanel({ children }: { children?: ReactNode } = {}) {
   return (
     <aside aria-label="チケットのパネル" className="k-detail-panel">
       <PanelClose />
@@ -684,9 +533,28 @@ export function NotionPanel() {
           高本のAI
         </button>
       </nav>
-      <TalkBody />
+      {children ?? <TalkBody />}
     </aside>
   );
+}
+
+/** 前の段の下絵の枠（f4・f7・f8・f4v2・F11 の詳細）が本番の詳細（ticket-detail.tsx）と同じ置き場に差し込む口（K-1454 の範囲の回 4 回目）。
+ *  どれも渡さなければ今のまま（見本の操作・見本の属性・本文の見本・帯もつながりも無し） */
+export interface NotionSlots {
+  /** 上の行の操作（本番の .k-ntop-acts の中身・既定は PageTop の並び） */
+  acts?: ReactNode;
+  /** 属性の値の差し替え（担当者・期限などの行の値） */
+  values?: PropValues;
+  /** 属性の並びに足す class（期限の小窓の重ね先 k-f7-due-anchor・K-599） */
+  propsClass?: string;
+  /** 属性の並びの終わりに置く物（重ね先に開いた期限の小窓） */
+  propsAfter?: ReactNode;
+  /** 属性の並びの下・本文の上の帯（本番の .k-detail-bands。null は空の帯の場所） */
+  band?: ReactNode;
+  /** 本文の差し替え（既定は NotionDoc の見本） */
+  doc?: ReactNode;
+  /** 列の後（チケット 1 枚の下・本番の子チケット・つながりのカード）。NotionDetailPage だけが置く */
+  after?: ReactNode;
 }
 
 /** 詳細の頁（広い画面は 2 列：左に題名・属性・本文、右にやり取りと AI のパネル。1023 以下は 1 列でパネルが本文の下） */
@@ -694,24 +562,45 @@ export function NotionDetailPage({
   mode = "read",
   open = null,
   titleEditing = false,
+  title,
+  extra,
+  talk,
+  slots,
 }: {
   mode?: DocMode;
   open?: OpenProp;
   titleEditing?: boolean;
+  /** 題名（既定は TITLE） */
+  title?: string;
+  /** 左の列の本文の後に足す区画（下絵 f11 の「ゲストに見せる」・本番の詳細の確認項目の後と同じ置き場） */
+  extra?: ReactNode;
+  /** 右のパネルのやり取りの中身（既定は TalkBody） */
+  talk?: ReactNode;
+  /** 前の段の下絵の枠の差し込み口（既定は今のまま） */
+  slots?: NotionSlots;
 }) {
   return (
     <div className="k-detail k-nsplit">
       <section className="k-root k-nsplit-main" aria-label="チケットの本文">
-        <NotionTicket mode={mode} open={open} activity={false} titleEditing={titleEditing} />
+        <NotionTicket
+          mode={mode}
+          open={open}
+          activity={false}
+          titleEditing={titleEditing}
+          extra={extra}
+          {...(title ? { title } : {})}
+          {...(slots ? { slots } : {})}
+        />
+        {slots?.after}
       </section>
-      <NotionPanel />
+      <NotionPanel>{talk}</NotionPanel>
     </div>
   );
 }
 
 // ---------------------------------------------------------------- 頁の組み立て
 /** 頁の上の行：番号と操作（題名の上・小さく）。操作は今の詳細と同じ並び */
-export function PageTop({ compact = false }: { compact?: boolean }) {
+export function PageTop({ compact = false, acts }: { compact?: boolean; acts?: ReactNode }) {
   return (
     <div className="k-ntop">
       <span className="k-ntop-id">
@@ -723,18 +612,22 @@ export function PageTop({ compact = false }: { compact?: boolean }) {
       </span>
       {compact ? null : (
         <span className="k-ntop-acts">
-          <InertButton size="sm">複製</InertButton>
-          <InertButton size="sm">版と差分</InertButton>
-          <InertButton size="sm">
-            <Bot size={13} aria-hidden="true" />
-            AI に任せる
-          </InertButton>
-          <Button size="sm" className="k-f4d-done">
-            完了にする
-          </Button>
-          <InertButton size="sm" label="ほかの操作" className="k-detail-more">
-            …
-          </InertButton>
+          {acts ?? (
+            <>
+              <InertButton size="sm">複製</InertButton>
+              <InertButton size="sm">版と差分</InertButton>
+              <InertButton size="sm">
+                <Bot size={13} aria-hidden="true" />
+                AI に任せる
+              </InertButton>
+              <Button size="sm" className="k-f4d-done">
+                完了にする
+              </Button>
+              <InertButton size="sm" label="ほかの操作" className="k-detail-more">
+                …
+              </InertButton>
+            </>
+          )}
         </span>
       )}
     </div>
@@ -756,6 +649,8 @@ export function NotionTicket({
   creating = false,
   titleEditing = false,
   foot,
+  extra,
+  slots = {},
 }: {
   mode?: DocMode;
   open?: OpenProp;
@@ -768,13 +663,24 @@ export function NotionTicket({
   foot?: ReactNode;
   /** 下絵：題名を直している最中の形 */
   titleEditing?: boolean;
+  /** 本文の後に足す区画（頁だけ・本番の詳細の「ゲストに見せる」の置き場） */
+  extra?: ReactNode;
+  /** 前の段の下絵の枠の差し込み口（上の行の操作・属性の値・帯・本文。既定は今のまま） */
+  slots?: NotionSlots;
 }) {
   return (
     <article className="k-nticket" data-compact={compact || undefined}>
-      {creating ? null : <PageTop compact={compact} />}
+      {creating ? null : <PageTop compact={compact} acts={slots.acts} />}
       <InlineTitle value={titleEditing ? EDITING_TITLE : title} editing={titleEditing} level={compact ? 2 : 1} />
-      <PropList open={open} />
-      <NotionDoc mode={mode} />
+      <PropList
+        open={open}
+        {...(slots.values ? { values: slots.values } : {})}
+        className={slots.propsClass}
+        after={slots.propsAfter}
+      />
+      {slots.band !== undefined ? <div className="k-detail-bands">{slots.band}</div> : null}
+      {slots.doc ?? <NotionDoc mode={mode} />}
+      {extra}
       {activity ? (
         <section className="k-nactivity" aria-label="やり取り">
           <h2 className="k-nactivity-title">やり取り・更新の記録</h2>

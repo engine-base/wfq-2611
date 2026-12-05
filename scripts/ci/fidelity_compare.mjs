@@ -159,22 +159,30 @@ export async function readVals(page, pairs, side) {
           const b = e.getBoundingClientRect();
           return b.width > 0 && b.height > 0;
         };
+        // 画面に固定の箱（自分か親が position:fixed・小窓など）は頁のスクロールで動かない。位置は画面の上端・左端から読む
+        //   （頁の上端から読むと、開く前に頁が動いた量だけ y がずれる・K-1454 で 375・768 のやり取りが本文の下へ移った）
+        const fixedIn = (e) => {
+          for (let n = e; n && n !== document.body; n = n.parentElement)
+            if (getComputedStyle(n).position === "fixed") return true;
+          return false;
+        };
         const els = [...document.querySelectorAll(sel)].filter(seen);
         const el = els[0];
         if (!el) return { __count: 0 };
         const cs = getComputedStyle(el);
         const r = el.getBoundingClientRect();
         const px = (n) => `${Math.round(n)}px`;
+        const fixed = fixedIn(el);
         const one = (k) => {
           if (k === "width") return px(r.width);
           if (k === "height") return px(r.height);
-          if (k === "x") return px(r.left + window.scrollX);
+          if (k === "x") return px(r.left + (fixed ? 0 : window.scrollX));
           if (k === "y") {
             if (yFrom && window.innerWidth <= yFrom.max) {
               const box = [...document.querySelectorAll(yFrom.sel)].find(seen);
               return box ? px(r.top - box.getBoundingClientRect().top) : null;
             }
-            return px(r.top + window.scrollY);
+            return px(r.top + (fixed ? 0 : window.scrollY));
           }
           // innerText：見えている要素の中の隠れた子（display:none・visibility:hidden）の字を数えない
           if (k === "texts") return els.map((e) => (e.innerText ?? "").replace(/\s+/g, " ").trim());
