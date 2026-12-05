@@ -48,6 +48,10 @@
   width: var(--k-c-avatar-sm-width);
   height: var(--k-c-avatar-sm-height);
 }
+/* 選ぶ欄の行の中の人の丸（Avatar の inPick）：頭文字は字の中身に持たず、ここで描く（見た目は字で持つ丸と同じ） */
+.k-person-avatar[data-initial]::before {
+  content: attr(data-initial);
+}
 
 .k-face {
   display: inline-flex;
