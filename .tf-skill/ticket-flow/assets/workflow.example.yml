@@ -1,0 +1,96 @@
+# ticket-flow の CI の雛形（references/ci-contract.md）。<…> をプロジェクトの命令に置き換える
+name: ci
+on:
+  workflow_dispatch:
+    inputs:
+      scope:  { description: "full（段の全部の CI）か ticket（お試しだけ）", required: true, default: full }
+      ticket: { description: "チケットの番号（scope=ticket のとき）", required: false }
+      base:   { description: "比べる元（本線の先頭の 40 桁）", required: false }
+      leaves: { description: "段の葉の番号（空白区切り・scope=full）", required: false }
+jobs:
+  build:                               # 組み立ては最初の 1 段で 1 回だけ（型の検査と画面の組み立て）。赤なら画面の組は始まらない
+    runs-on: [self-hosted, linux-vm]   # vm.label（組ごとの Linux の VM・scripts/vm.py）
+    steps:
+      - uses: actions/checkout@v4
+      # 道具と部品は台に残す（毎回ゼロから入れない）。例：<部品を入れる命令（前の回の置き場を使う）>
+      - name: 組み立て
+        run: <型の検査と画面の組み立ての命令>
+      - uses: actions/upload-artifact@v4
+        with: { name: build, path: <組み立てた物の置き場> }
+  check:                               # 組み立てを使わない検査と試験（build と並べて走る）
+    runs-on: [self-hosted, linux-vm]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: 範囲を決める（full は毎回全部・ticket はお試しのチケットの中身だけ）
+        id: scope
+        env: { SCOPE: "${{ inputs.scope }}", TICKET: "${{ inputs.ticket }}", BASE: "${{ inputs.base }}", LEAVES: "${{ inputs.leaves }}" }
+        run: <範囲を決める台本が、流す試験と検査を出す。決められないなら止める>
+      - name: 検査（変えたファイルに関係するものだけ）
+        run: <検査の命令>
+      - name: 写しの検出（同じ数行が 2 つ以上のファイルに無いか・理由つきの台帳の物だけ通す・assets/ci/dup_check.py を ci/ に写す）
+        run: python3 ci/dup_check.py --config ci/dup-check.json --junit junit/dup-check.xml
+      - name: 試験（JUnit を junit/ に出す）
+        run: <試験の命令 --reporter=junit --outputFile=junit/check.xml>
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: junit-check, path: junit/ }
+  screens:                             # 画面の組は build の成果物を使う（組み立て直さない）。台を N 台立て、どの台も「まだ流していない
+    needs: build                       #   試験のファイル」を取り台から 1 本ずつ取って流す（組を前もって決めない・assets/ci/ci_pull.py）
+    runs-on: [self-hosted, linux-vm]
+    permissions: { contents: write }   # 取り台の印（refs/tf-claim/…）を push で作る
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: ${{ fromJSON(vars.SCREEN_WORKERS_LIST || '[1]') }}   # 台の数は置き場の変数（例 [1,2,…,30]）
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: build, path: <組み立てた物の置き場> }
+      - name: 並びを作る（どの台も同じ版から同じ並び・1 行 1 ファイル・重そうな物を上に）
+        run: <試験のファイルの一覧を出す命令（例 playwright test --list の JSON から file）> > ci/queue.txt
+      - name: 画面の試験（取りに行く・ファイルごとの記録を junit/ に出す）
+        run: |
+          rc=0
+          while f=$(python3 ci/ci_pull.py take --list ci/queue.txt --part w${{ matrix.worker }}); do
+            <その 1 ファイルだけを流す命令 "$f" --reporter=junit --outputFile=junit/screens-$(echo "$f" | tr '/' '_').xml>; r=$?
+            python3 ci/ci_pull.py done --list ci/queue.txt --part w${{ matrix.worker }} --item "$f" --rc $r --out pull-results
+            [ $r -eq 0 ] || rc=1
+          done
+          exit $rc
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-screens-${{ matrix.worker }}
+          path: |
+            junit/
+            pull-results/
+      - if: failure()                  # 赤の台だけ、立てた口（API）と画面のサーバーの記録を残す。照らしには使わない（赤の訳を後から読むため）
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-screens-${{ matrix.worker }}   # junit-* に入れない（記録をまとめる junit の組が拾わない）
+          path: |
+            <口の記録の置き場（例 ${{ runner.temp }}/api.log）>
+            <画面のサーバーの記録の置き場（例 ${{ runner.temp }}/web.log）>
+          if-no-files-found: warn
+          retention-days: 7
+  screens-check:                       # 落ちも二重も無いかを確かめ、取り台の印を消す
+    needs: screens
+    if: ${{ !cancelled() }}
+    runs-on: [self-hosted, linux-vm]
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "junit-screens-*", merge-multiple: true }
+      - run: <並びを作る命令（screens と同じ）> > ci/queue.txt
+      - run: python3 ci/ci_pull.py check --list ci/queue.txt --out pull-results
+      - if: always()
+        run: python3 ci/ci_pull.py release --list ci/queue.txt
+  junit:                               # 記録を 1 つの artifact（ci.artifact）にまとめる。組み立てが赤でも出す
+    needs: [check, screens, screens-check]
+    if: always()
+    runs-on: [self-hosted, linux-vm]
+    steps:
+      - uses: actions/upload-artifact/merge@v4
+        with: { name: junit, pattern: "junit-*" }

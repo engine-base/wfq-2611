@@ -1,0 +1,21 @@
+{
+ "tree": "bc213dc1f692f6f7d59ddf868529d40954ea70ca",
+ "sha": "f19d2750d9f45f387173b7aecb168be9c54d09ae",
+ "ticket": "K-430",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44977431885",
+ "rows": {
+  "K430-DC-001": "pass",
+  "K430-DC-002": "pass",
+  "K430-DC-003": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-22T12:12:49+09:00",
+ "seconds": 1751,
+ "run_seconds": 1730,
+ "web": false,
+ "base": "2b10750e0881f8130394b3d45ed5f43faf31a7f4",
+ "ref": "t/K-430",
+ "deferred": []
+}

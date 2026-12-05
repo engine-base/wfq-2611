@@ -1,0 +1,22 @@
+{
+ "tree": "6114a42b3fc5f9a2248b0b509352cc7a5a27dafc",
+ "sha": "b81dffda9aa9f01551a793dd7c54e20906ff8a88",
+ "ticket": "K-189",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43381413825",
+ "rows": {
+  "K189-API-001": "pass",
+  "K189-API-002": "pass",
+  "K189-API-003": "pass",
+  "K189-API-004": "pass",
+  "K189-API-005": "pass",
+  "K189-API-006": "pass",
+  "K189-API-007": "pass",
+  "K189-API-008": "pass",
+  "K189-API-009": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-13T16:01:54+09:00",
+ "seconds": 726
+}

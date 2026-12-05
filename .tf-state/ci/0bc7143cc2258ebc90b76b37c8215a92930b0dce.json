@@ -1,0 +1,33 @@
+{
+ "tree": "0bc7143cc2258ebc90b76b37c8215a92930b0dce",
+ "sha": "9a852babd89584c9c49c0d9f6857047b4e0c534f",
+ "ticket": "K-252",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44020142799",
+ "rows": {},
+ "reason": "",
+ "at": "2026-11-17T14:03:07+09:00",
+ "seconds": 644,
+ "base": "d010adf38667632967055c24d13044ce69175f8d",
+ "deferred": [
+  "K252-UI-001",
+  "K252-UI-002",
+  "K252-UI-003",
+  "K252-UI-004",
+  "K252-UI-005",
+  "K252-UI-006",
+  "K252-UI-007",
+  "K252-UI-008",
+  "K252-UI-009",
+  "K252-UI-010",
+  "K252-UI-011",
+  "K252-UI-012",
+  "K252-UI-013",
+  "K252-UI-014",
+  "K252-UI-015",
+  "K252-UI-016",
+  "K252-UI-017",
+  "K252-UI-018"
+ ]
+}

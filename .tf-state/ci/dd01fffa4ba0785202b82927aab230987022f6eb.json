@@ -1,0 +1,29 @@
+{
+ "tree": "dd01fffa4ba0785202b82927aab230987022f6eb",
+ "sha": "0459bce1e1747b7c4096bfb27f092f174b764e80",
+ "ticket": "K-1106",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45180669593",
+ "rows": {
+  "K1106-API-001": "pass",
+  "K1106-API-002": "pass",
+  "K1106-API-003": "pass",
+  "K1106-API-004": "pass",
+  "K1106-API-005": "pass",
+  "K1106-API-006": "pass",
+  "K1106-API-007": "pass",
+  "K1106-API-008": "pass",
+  "K1106-API-009": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-23T23:03:33+09:00",
+ "seconds": 3419,
+ "run_seconds": 3408,
+ "web": false,
+ "base": "a6b29152fc978dc9e33825c81704b30f491cbd58",
+ "ref": "t/K-1106",
+ "deferred": [],
+ "target": "wfr",
+ "jobs": 4
+}

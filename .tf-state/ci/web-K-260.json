@@ -1,0 +1,13 @@
+{
+ "ticket": "K-260",
+ "sha": "ed80246f1b75849be046a091a964c08cc081e0c2",
+ "ran_on": "7f4f0ff7905cc76c3dcc509ab54d19fed12ea710",
+ "by": "full",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44086615379",
+ "rows": {
+  "K260-UI-001": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-17T22:08:57+09:00"
+}

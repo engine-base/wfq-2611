@@ -1,0 +1,13 @@
+{
+ "ticket": "K-265",
+ "sha": "7f4f0ff7905cc76c3dcc509ab54d19fed12ea710",
+ "ran_on": "7f4f0ff7905cc76c3dcc509ab54d19fed12ea710",
+ "by": "full",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44086615379",
+ "rows": {
+  "K265-UI-001": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-17T22:08:57+09:00"
+}

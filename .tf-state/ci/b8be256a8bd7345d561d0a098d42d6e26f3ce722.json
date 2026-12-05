@@ -1,0 +1,24 @@
+{
+ "tree": "b8be256a8bd7345d561d0a098d42d6e26f3ce722",
+ "sha": "e0296b9452555033e778d0bc09ed3c8a2fd5ed40",
+ "ticket": "K-780",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45084836685",
+ "rows": {
+  "K780-DC-001": "pass",
+  "K780-DC-002": "pass",
+  "K780-DC-003": "pass",
+  "K780-DC-004": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-23T08:56:43+09:00",
+ "seconds": 766,
+ "run_seconds": 753,
+ "web": false,
+ "base": "b2fe1a07903daa01c17f2264d7acba2161016f8b",
+ "ref": "q/K-780",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 6
+}

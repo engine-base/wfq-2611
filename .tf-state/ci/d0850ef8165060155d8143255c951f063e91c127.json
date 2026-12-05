@@ -1,0 +1,25 @@
+{
+ "tree": "d0850ef8165060155d8143255c951f063e91c127",
+ "sha": "abdd255ee35783f1a9ed8e769749ab4886332847",
+ "ticket": "K-212",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43681091878",
+ "rows": {
+  "K212-FR-001": "pass",
+  "K212-FR-002": "pass",
+  "K212-FR-003": "pass",
+  "K212-FR-004": "pass",
+  "K212-FR-005": "pass",
+  "K212-FR-006": "pass",
+  "K212-FR-007": "pass",
+  "K212-FR-008": "pass",
+  "K212-FR-009": "pass",
+  "K212-FR-010": "pass",
+  "K212-FR-011": "pass",
+  "K212-FR-012": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-15T14:45:51+09:00",
+ "seconds": 1163
+}

@@ -1,0 +1,15 @@
+{
+ "tree": "4de6fda27e71fd9ab7a23c2de667ab649e2dae49",
+ "sha": "c7e89f02ca366bd49bccbbc2376ce5e8fd7dde49",
+ "ticket": "K-173",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43167125154",
+ "rows": {
+  "K173-CI-001": "pass",
+  "K173-CI-002": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-12T15:31:26+09:00",
+ "seconds": 827
+}

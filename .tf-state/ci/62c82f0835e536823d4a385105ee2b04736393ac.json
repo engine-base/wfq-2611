@@ -1,0 +1,24 @@
+{
+ "tree": "62c82f0835e536823d4a385105ee2b04736393ac",
+ "sha": "be0f926b0fd36bc4fa87618e3b1294893403bbac",
+ "ticket": "K-780",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45090337963",
+ "rows": {
+  "K780-DC-001": "pass",
+  "K780-DC-002": "pass",
+  "K780-DC-003": "pass",
+  "K780-DC-004": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-23T09:55:26+09:00",
+ "seconds": 807,
+ "run_seconds": 783,
+ "web": false,
+ "base": "23f6ee45efbf78aaeb79ad1251623a85b3ea061e",
+ "ref": "q/K-780",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 6
+}

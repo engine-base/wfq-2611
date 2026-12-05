@@ -1,0 +1,28 @@
+{
+ "tree": "08ddbe0dc847b5403f79c5a41ff0fb0ace907eea",
+ "sha": "4df34754a1876350fe419098df08135515728531",
+ "ticket": "K-1105",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45106396961",
+ "rows": {
+  "K1105-CS-001": "pass",
+  "K1105-CS-002": "pass",
+  "K1105-CS-003": "pass",
+  "K1105-CS-004": "pass",
+  "K1105-CS-005": "pass",
+  "K1105-CS-006": "pass",
+  "K1105-CS-007": "pass",
+  "K1105-CS-008": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-23T13:10:50+09:00",
+ "seconds": 4745,
+ "run_seconds": 2412,
+ "web": false,
+ "base": "6b713cd801a3904c9ef75b0e476520619ce93718",
+ "ref": "t/K-1105",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 6
+}

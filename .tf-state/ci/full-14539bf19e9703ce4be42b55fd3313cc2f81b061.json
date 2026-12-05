@@ -1,0 +1,41 @@
+{
+ "tree": "14539bf19e9703ce4be42b55fd3313cc2f81b061",
+ "sha": "869e0d847a72585091e32228fe3b465d044dedf4",
+ "scope": "full",
+ "stage": "c/v1.0.5-ci-stage",
+ "leaves": [
+  "K-1500"
+ ],
+ "ok": false,
+ "conclusion": "failure",
+ "url": "https://github.com/engine-base-ci/wfe-2611/actions/runs/47324499881",
+ "rows": {
+  "K1500-SS-001": "pass",
+  "K1500-SS-002": "pass",
+  "K1500-SS-003": "pass",
+  "K1500-SS-004": "pass",
+  "K1500-SS-005": "pass",
+  "K1500-SS-006": "pass",
+  "K1500-SS-007": "pass",
+  "K1500-SS-008": "pass",
+  "K1500-SS-009": "pass",
+  "K1500-SS-010": "pass",
+  "K1500-SS-011": "pass",
+  "K1500-SS-012": "pass",
+  "K1500-SS-013": "pass",
+  "K1500-SS-014": "pass",
+  "K1500-SS-015": "pass",
+  "K1500-SS-016": "pass",
+  "K1500-SS-017": "pass",
+  "K1500-SS-018": "pass"
+ },
+ "red_by": {},
+ "outside": [],
+ "failed_steps": [
+  "static › G44 部品の弱点（本番で使う部品に high 以上の弱点が無い）"
+ ],
+ "at": "2026-12-04T20:43:29+09:00",
+ "run_seconds": 1315,
+ "web": true,
+ "ref": "i/v1.0.5-ci-stage"
+}

@@ -1,0 +1,22 @@
+{
+ "tree": "199575f4d338e66bc6f5d778be7605d62207247a",
+ "sha": "132f0c302a199e5eb54817de10e18b3bb35d014b",
+ "ticket": "K-631",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44982637729",
+ "rows": {
+  "K631-CI-001": "pass",
+  "K631-CI-002": "pass",
+  "K631-CI-003": "pass",
+  "K631-CI-004": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-22T13:30:23+09:00",
+ "seconds": 2231,
+ "run_seconds": 2210,
+ "web": false,
+ "base": "9432c9714fea735bc00fe35a6c6cf12054c5a0b1",
+ "ref": "t/K-631",
+ "deferred": []
+}

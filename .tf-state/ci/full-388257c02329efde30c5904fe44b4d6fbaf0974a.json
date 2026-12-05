@@ -1,0 +1,12 @@
+{
+ "tree": "388257c02329efde30c5904fe44b4d6fbaf0974a",
+ "sha": "7095e78037971f94758b5b06455362add3a5a127",
+ "ticket": "",
+ "scope": "full",
+ "ok": false,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45373119320",
+ "at": "2026-11-24T20:11:55+09:00",
+ "run_seconds": 3357,
+ "web": true,
+ "ref": "i/段9-bisect"
+}

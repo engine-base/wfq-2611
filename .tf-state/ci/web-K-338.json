@@ -1,0 +1,17 @@
+{
+ "ticket": "K-338",
+ "sha": "86eeb111cf4a2ac5bd86c805aa01c2c1aa987074",
+ "ran_on": "86eeb111cf4a2ac5bd86c805aa01c2c1aa987074",
+ "tree": "bf03db27afae3886165b11fb5bbc5a6f810574a4",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44408954085",
+ "rows": {
+  "K338-UI-001": "pass"
+ },
+ "reason": "",
+ "conclusion": "success",
+ "web": true,
+ "at": "2026-11-19T07:22:36+09:00",
+ "seconds": 1951,
+ "run_seconds": 733
+}

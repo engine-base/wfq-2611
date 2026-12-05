@@ -1,0 +1,14 @@
+{
+ "ticket": "K-259",
+ "sha": "d7c3a776d769995bcb750ed975d2362f70d4e67d",
+ "ran_on": "7f4f0ff7905cc76c3dcc509ab54d19fed12ea710",
+ "by": "full",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44086615379",
+ "rows": {
+  "K259-UI-001": "pass",
+  "K259-UI-002": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-17T22:08:57+09:00"
+}

@@ -1,0 +1,28 @@
+{
+ "tree": "d4e9d1bd9a2e8cde1a3c8f221081f653562bfd5d",
+ "sha": "f9258cc38cd97604b3f815ded6a77af03cc177e4",
+ "ticket": "K-381",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44732318934",
+ "rows": {},
+ "reason": "",
+ "at": "2026-11-20T21:11:54+09:00",
+ "seconds": 632,
+ "run_seconds": 630,
+ "web": false,
+ "base": "d2937549da7915abd9eb12c4bbc9eb78a78ff2ba",
+ "ref": "q/K-381",
+ "deferred": [
+  "K381-DS-001",
+  "K381-SRC-001",
+  "K381-SRC-002",
+  "K381-TK-001",
+  "K381-TK-002",
+  "K381-UI-001",
+  "K381-UI-002",
+  "K381-UI-003",
+  "K381-UI-004",
+  "K381-UI-005"
+ ]
+}

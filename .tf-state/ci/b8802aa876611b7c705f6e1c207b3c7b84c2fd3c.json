@@ -1,0 +1,31 @@
+{
+ "tree": "b8802aa876611b7c705f6e1c207b3c7b84c2fd3c",
+ "sha": "c446ea509edf432137976e13745f8f0e25a326e3",
+ "ticket": "K-1116",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45123235496",
+ "rows": {
+  "K1116-API-001": "missing",
+  "K1116-API-002": "missing",
+  "K1116-API-003": "missing",
+  "K1116-API-004": "missing",
+  "K1116-CT-001": "missing",
+  "K1116-CT-002": "missing",
+  "K1116-CT-003": "missing",
+  "K1116-CT-004": "missing",
+  "K1116-CT-005": "missing",
+  "K1116-CT-006": "missing",
+  "K1116-CT-007": "missing"
+ },
+ "reason": "CI が failure ／ K1116-API-001：流れていない ／ K1116-API-002：流れていない ／ K1116-API-003：流れていない ／ K1116-API-004：流れていない ／ K1116-CT-001：流れていない ／ K1116-CT-002：流れていない ／ K1116-CT-003：流れていない ／ K1116-CT-004：流れていない ／ K1116-CT-005：流れていない ／ K1116-CT-006：流れていない ／ K1116-CT-007：流れていない",
+ "at": "2026-11-23T15:30:11+09:00",
+ "seconds": 716,
+ "run_seconds": 693,
+ "web": false,
+ "base": "14896746c11ef71863e2fb9e1e51c548953dec3e",
+ "ref": "t/K-1116",
+ "deferred": [],
+ "target": "wfr",
+ "jobs": 4
+}

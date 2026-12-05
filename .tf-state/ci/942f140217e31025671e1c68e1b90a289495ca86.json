@@ -1,0 +1,31 @@
+{
+ "tree": "942f140217e31025671e1c68e1b90a289495ca86",
+ "sha": "93bd18c6ebb7b1b0140ef8a053fb57d559fef30d",
+ "ticket": "K-389",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45021848594",
+ "rows": {
+  "K389-API-001": "pass",
+  "K389-API-002": "pass",
+  "K389-API-003": "pass",
+  "K389-API-004": "pass",
+  "K389-API-005": "pass",
+  "K389-API-006": "pass",
+  "K389-API-007": "pass",
+  "K389-API-008": "failure",
+  "K389-API-009": "pass",
+  "K389-API-010": "pass",
+  "K389-API-011": "pass",
+  "K389-API-012": "pass",
+  "K389-API-013": "failure"
+ },
+ "reason": "CI が failure ／ K389-API-008：failure ／ K389-API-013：failure",
+ "at": "2026-11-22T21:38:10+09:00",
+ "seconds": 1014,
+ "run_seconds": 1006,
+ "web": false,
+ "base": "3f938155dad1aa11f0272017835036ab0127c191",
+ "ref": "t/K-389",
+ "deferred": []
+}

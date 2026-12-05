@@ -1,0 +1,22 @@
+{
+ "ticket": "K-257",
+ "sha": "7384913796bf8763c58b10dd46e47e752f60d970",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43919198979",
+ "rows": {
+  "K257-UI-011": "pass",
+  "K257-UI-012": "pass",
+  "K257-UI-013": "pass",
+  "K257-UI-014": "pass",
+  "K257-UI-015": "pass",
+  "K257-UI-016": "pass",
+  "K257-UI-017": "pass",
+  "K257-UI-018": "pass",
+  "K257-UI-019": "pass",
+  "K257-UI-020": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-17T07:05:29+09:00",
+ "seconds": 0,
+ "note": "ci.py web の見張りが 60 分で切れた後に、同じ回の記録から判定した"
+}

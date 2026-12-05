@@ -1,0 +1,35 @@
+{
+ "tree": "7be5a14a326a491629e54f725308484baef52af4",
+ "sha": "7808c26ec6dafa97a8111d298fa32a4d50400249",
+ "ticket": "K-725",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45108947901",
+ "rows": {
+  "K725-API-001": "missing",
+  "K725-API-002": "missing",
+  "K725-API-003": "missing",
+  "K725-API-004": "missing",
+  "K725-API-005": "missing",
+  "K725-API-006": "missing",
+  "K725-API-007": "missing",
+  "K725-API-008": "missing",
+  "K725-API-009": "missing",
+  "K725-API-010": "missing"
+ },
+ "reason": "CI が failure ／ K725-API-001：流れていない ／ K725-API-002：流れていない ／ K725-API-003：流れていない ／ K725-API-004：流れていない ／ K725-API-005：流れていない ／ K725-API-006：流れていない ／ K725-API-007：流れていない ／ K725-API-008：流れていない ／ K725-API-009：流れていない ／ K725-API-010：流れていない",
+ "at": "2026-11-23T13:12:02+09:00",
+ "seconds": 906,
+ "run_seconds": 882,
+ "web": false,
+ "base": "31461f1ecce8debe391eaceb3df0d917c8e66604",
+ "ref": "t/K-725",
+ "deferred": [
+  "K725-UI-001",
+  "K725-UI-002",
+  "K725-UI-003",
+  "K725-UI-004"
+ ],
+ "target": "wfr",
+ "jobs": 4
+}

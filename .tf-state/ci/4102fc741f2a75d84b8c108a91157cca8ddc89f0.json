@@ -1,0 +1,30 @@
+{
+ "tree": "4102fc741f2a75d84b8c108a91157cca8ddc89f0",
+ "sha": "28c7e37516edb653edf9a70227b6e31c15aa8400",
+ "ticket": "K-384",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45003653920",
+ "rows": {
+  "K384-API-001": "pass",
+  "K384-API-002": "pass",
+  "K384-API-003": "pass",
+  "K384-API-004": "pass",
+  "K384-API-005": "pass",
+  "K384-API-006": "pass",
+  "K384-API-007": "pass",
+  "K384-API-008": "pass",
+  "K384-API-009": "pass",
+  "K384-API-010": "pass",
+  "K384-API-011": "failure",
+  "K384-API-012": "pass"
+ },
+ "reason": "CI が failure ／ K384-API-011：failure",
+ "at": "2026-11-22T18:00:24+09:00",
+ "seconds": 2252,
+ "run_seconds": 1394,
+ "web": false,
+ "base": "7483f981b3a27e7e675de32ecf179cd68d3835b4",
+ "ref": "t/K-384",
+ "deferred": []
+}

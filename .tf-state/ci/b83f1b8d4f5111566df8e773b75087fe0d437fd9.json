@@ -1,0 +1,30 @@
+{
+ "tree": "b83f1b8d4f5111566df8e773b75087fe0d437fd9",
+ "sha": "19a872c4187d2cdc3e49c320c0bf2d05dcfbe05f",
+ "ticket": "K-328",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44438000168",
+ "rows": {
+  "K328-PAR-001": "pass",
+  "K328-PAR-002": "pass",
+  "K328-PAR-003": "pass",
+  "K328-PAR-004": "pass",
+  "K328-PAR-005": "pass",
+  "K328-PAR-006": "pass",
+  "K328-SEC-001": "pass",
+  "K328-SEC-002": "pass",
+  "K328-SEC-003": "pass",
+  "K328-SEC-004": "pass",
+  "K328-SEC-005": "pass",
+  "K328-SEC-006": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-19T11:16:58+09:00",
+ "seconds": 2529,
+ "run_seconds": 2512,
+ "web": false,
+ "base": "546c583579883fdc420d61be69fc3d9035031300",
+ "ref": "t/K-328",
+ "deferred": []
+}

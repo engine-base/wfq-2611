@@ -1,0 +1,25 @@
+{
+ "tree": "5d411968939567ecd390239c08315fe9d0bae202",
+ "sha": "f01c41595f04c8deca0e663862056caf9ebb467a",
+ "ticket": "K-622",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44973944152",
+ "rows": {
+  "K622-TOOL-001": "pass",
+  "K622-TOOL-002": "pass",
+  "K622-TOOL-003": "pass",
+  "K622-TOOL-004": "pass",
+  "K622-TOOL-005": "pass",
+  "K622-TOOL-006": "pass",
+  "K622-TOOL-007": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-22T11:42:38+09:00",
+ "seconds": 2632,
+ "run_seconds": 2610,
+ "web": false,
+ "base": "0597f82b0b4488b631f247d823e40e7c68233b24",
+ "ref": "t/K-622",
+ "deferred": []
+}

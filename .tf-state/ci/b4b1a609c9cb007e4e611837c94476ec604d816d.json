@@ -1,0 +1,25 @@
+{
+ "tree": "b4b1a609c9cb007e4e611837c94476ec604d816d",
+ "sha": "2254f3170d759534f1636e249c19e5fff2c77897",
+ "ticket": "K-172",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43152885067",
+ "rows": {
+  "K172-CI-001": "pass",
+  "K172-CI-002": "pass",
+  "K172-CI-003": "pass",
+  "K172-CI-004": "pass",
+  "K172-CI-005": "pass",
+  "K172-CI-006": "pass",
+  "K172-CI-007": "pass",
+  "K172-CI-008": "pass",
+  "K172-CI-009": "pass",
+  "K172-CI-010": "pass",
+  "K172-CI-011": "pass",
+  "K172-CI-012": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-12T13:16:11+09:00",
+ "seconds": 428
+}

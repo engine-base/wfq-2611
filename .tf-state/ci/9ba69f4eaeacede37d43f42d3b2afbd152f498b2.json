@@ -1,0 +1,33 @@
+{
+ "tree": "9ba69f4eaeacede37d43f42d3b2afbd152f498b2",
+ "sha": "d0170fea26947eb1f50697a4b99c01335ac2aea2",
+ "ticket": "K-587",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45237424357",
+ "rows": {
+  "K587-UN-001": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-24T03:41:04+09:00",
+ "seconds": 1218,
+ "run_seconds": 1204,
+ "web": false,
+ "base": "525283c9412969af71ff4497d71789a03721b6a3",
+ "ref": "t/K-587",
+ "deferred": [
+  "K587-UI-001",
+  "K587-UI-002",
+  "K587-UI-003",
+  "K587-UI-004",
+  "K587-UI-005",
+  "K587-UI-006",
+  "K587-UI-007",
+  "K587-UI-008",
+  "K587-UI-009",
+  "K587-UI-010",
+  "K587-UI-011"
+ ],
+ "target": "wfr",
+ "jobs": 4
+}

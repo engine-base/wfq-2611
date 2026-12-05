@@ -1,0 +1,22 @@
+{
+ "tree": "76f6ebd2cf699cdb71e3d558dd20f1ad82a1cf80",
+ "sha": "85e87fc94c6a840763ae78a618b341c426d6867f",
+ "ticket": "K-644",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45068815855",
+ "rows": {
+  "K644-CI-001": "pass",
+  "K644-CI-002": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-23T06:08:27+09:00",
+ "seconds": 1010,
+ "run_seconds": 1002,
+ "web": false,
+ "base": "11b3b63d819db8ba2f00249d82c94343058ab121",
+ "ref": "q/K-644",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 5
+}

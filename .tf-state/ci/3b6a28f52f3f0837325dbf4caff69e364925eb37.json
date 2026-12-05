@@ -1,0 +1,31 @@
+{
+ "tree": "3b6a28f52f3f0837325dbf4caff69e364925eb37",
+ "sha": "84914932a5a1a4113f6c017babe106f4a9551500",
+ "ticket": "K-204",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43601455074",
+ "rows": {
+  "K204-CI-001": "pass",
+  "K204-CI-002": "pass",
+  "K204-CI-003": "pass",
+  "K204-CI-004": "pass",
+  "K204-CI-005": "pass",
+  "K204-CI-006": "pass",
+  "K204-CI-007": "pass",
+  "K204-CI-008": "pass",
+  "K204-CI-009": "pass",
+  "K204-CI-010": "pass",
+  "K204-CI-011": "pass",
+  "K204-CI-012": "pass",
+  "K204-CI-013": "pass",
+  "K204-CI-014": "pass",
+  "K204-CI-015": "pass",
+  "K204-CI-016": "pass",
+  "K204-CI-017": "pass",
+  "K204-CI-018": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-14T22:50:18+09:00",
+ "seconds": 222
+}

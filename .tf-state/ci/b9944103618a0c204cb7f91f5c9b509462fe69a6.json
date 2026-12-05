@@ -1,0 +1,24 @@
+{
+ "tree": "b9944103618a0c204cb7f91f5c9b509462fe69a6",
+ "sha": "7e1eb3fae9a9e9f1aacec9fa973cf3f2724f57bc",
+ "ticket": "K-630",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44796618952",
+ "rows": {},
+ "reason": "",
+ "at": "2026-11-21T04:35:18+09:00",
+ "seconds": 2679,
+ "run_seconds": 2662,
+ "web": false,
+ "base": "0597f82b0b4488b631f247d823e40e7c68233b24",
+ "ref": "t/K-630",
+ "deferred": [
+  "K630-UI-001",
+  "K630-UI-002",
+  "K630-UI-003",
+  "K630-UI-004",
+  "K630-UI-005",
+  "K630-UI-006"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "ticket": "K-340",
+ "sha": "c93019c7676c98b36d028d2fdb502aaac0a31d4c",
+ "ran_on": "c93019c7676c98b36d028d2fdb502aaac0a31d4c",
+ "tree": "0d8bd4874970123e3f3a3bfa1700fec4a4c8cf4c",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44438730276",
+ "rows": {
+  "K340-UI-001": "pass",
+  "K340-UI-002": "pass",
+  "K340-UI-003": "pass"
+ },
+ "reason": "",
+ "conclusion": "success",
+ "web": true,
+ "at": "2026-11-19T11:38:24+09:00",
+ "seconds": 3456,
+ "run_seconds": 3446
+}

@@ -1,0 +1,33 @@
+{
+ "tree": "6708c08cf693a89bb78eb333c771c26e100a3cc9",
+ "sha": "b4a06c8428a7385e9f3622c14163cb27f430ca27",
+ "ticket": "K-403",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45227979692",
+ "rows": {
+  "K403-API-001": "pass",
+  "K403-API-002": "pass",
+  "K403-API-003": "pass",
+  "K403-API-004": "pass",
+  "K403-API-005": "pass",
+  "K403-API-006": "pass",
+  "K403-API-007": "pass",
+  "K403-API-008": "pass",
+  "K403-API-009": "pass",
+  "K403-API-010": "pass",
+  "K403-API-011": "pass",
+  "K403-API-012": "pass",
+  "K403-API-013": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-24T03:00:13+09:00",
+ "seconds": 1957,
+ "run_seconds": 1932,
+ "web": false,
+ "base": "449c3a1e0038133cc93156aea78453c18e94f366",
+ "ref": "t/K-403",
+ "deferred": [],
+ "target": "wfr",
+ "jobs": 5
+}

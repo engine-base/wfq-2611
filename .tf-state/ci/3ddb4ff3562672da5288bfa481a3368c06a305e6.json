@@ -1,0 +1,32 @@
+{
+ "tree": "3ddb4ff3562672da5288bfa481a3368c06a305e6",
+ "sha": "99acab48b15ec116f3b0b70a25e36eab2c5d0cc0",
+ "ticket": "K-469",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45079708424",
+ "rows": {
+  "K469-API-001": "pass",
+  "K469-API-002": "pass",
+  "K469-API-003": "pass",
+  "K469-API-004": "pass",
+  "K469-API-005": "pass",
+  "K469-API-006": "pass",
+  "K469-API-007": "pass",
+  "K469-API-008": "pass",
+  "K469-API-009": "pass",
+  "K469-API-010": "pass",
+  "K469-API-011": "pass",
+  "K469-API-012": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-23T08:01:31+09:00",
+ "seconds": 822,
+ "run_seconds": 814,
+ "web": false,
+ "base": "d7edc1a13cee8251df3d56b2e554c270f772e67f",
+ "ref": "q/K-469",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 6
+}

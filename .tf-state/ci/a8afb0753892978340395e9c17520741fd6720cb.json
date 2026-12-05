@@ -1,0 +1,30 @@
+{
+ "tree": "a8afb0753892978340395e9c17520741fd6720cb",
+ "sha": "6c0fad95d0059a5db180c7d824ed994932e28b52",
+ "ticket": "K-453",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base-ci/wfe-2611/actions/runs/45358405318",
+ "rows": {},
+ "reason": "CI が failure",
+ "at": "2026-11-24T18:33:03+09:00",
+ "seconds": 3567,
+ "run_seconds": 3061,
+ "web": false,
+ "base": "7be77d14512dbadd85b9e03f76bc933035e131b3",
+ "ref": "t/K-453",
+ "deferred": [
+  "K453-UI-001",
+  "K453-UI-002",
+  "K453-UI-003",
+  "K453-UI-004",
+  "K453-UI-005",
+  "K453-UI-006",
+  "K453-UI-007",
+  "K453-UI-008",
+  "K453-UI-009",
+  "K453-UI-010"
+ ],
+ "target": "wfe",
+ "jobs": 2
+}
