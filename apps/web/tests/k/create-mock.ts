@@ -92,7 +92,7 @@ export interface CreateMock {
   creates: Record<string, unknown>[];
   draftSaves: Record<string, unknown>[];
   draftDeletes: number;
-  /** 下書きの一覧の口（GET /me/ticket-drafts）を読んだ回数（K-1470：?new=1 では呼ばない・下書きから開いたときだけ 1 回） */
+  /** 下書きの一覧の口（GET /me/ticket-drafts）を読んだ回数（?new=1 は頭の［下書き N］の件数のために 1 回・K-1472。下書きから開いたときも 1 回・K-1470） */
   draftGets: number;
   /** 作るときに使った下書きの id（本物と同じく、作った後にその id へ保存が来ても残さず、body と saved_at が null の 201 を返す・K-1470） */
   usedDrafts: string[];
