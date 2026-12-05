@@ -13,6 +13,8 @@ ci:
   workflow: v3-gate.yml
   artifact: junit
   timeout_min: 30
+  # 段の範囲の回（K-1500）：stageq が先に scope=stage・leaves・base で流し、緑のときだけ scope=full を 1 回
+  stage_range_scope: stage
   # leaves：段の全部の CI の段の葉（stageq が渡す・K-1305）・leaf_files：統合の枝の回の葉ごとの持ち物（JSON・integq が渡す・K-1368）・rerun・since：赤を直した回（K-1156）
   inputs:
     scope: scope

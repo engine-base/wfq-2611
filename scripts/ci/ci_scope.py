@@ -4,7 +4,7 @@
   決める（workflow の static の段 G0）:
     python3 scripts/ci/ci_scope.py --base <40 桁の sha> --head HEAD --scope auto|full
         [--rules scripts/ci/ci_scope.json] [--tickets 11_tickets] [--github-output FILE] [--json] [--no-vitest] [--repo .]
-      scope の既定は workflow の入力の既定と同じ full（全部）。auto のときだけ絞る。
+      scope の既定は workflow の入力の既定と同じ full（全部）。auto のときだけ絞る。stage は段の範囲の回（K-1500：--leaves の葉が変えた所に関わる試験だけ・選び方は ci_scope_stage.py）
       終わり方：チケットとの食い違い・試験の無いコード・範囲を決められない理由があれば 1（そのときは --github-output に組を流さない値を書く・K-170）、ほかは 0
   組の中で流す（外から来る値は env の JSON で受け取り、shell を通さずに引数の並びで流す）:
     run-unit --shard <i>   env CI_UNIT_FILES・CI_COVERAGE_ARGS・CI_UNIT_SHARDS
@@ -808,8 +808,8 @@ def with_web_selection(p: dict, sel: dict) -> dict:
 def plan(repo: str, base: str, head: str, scope: str, rules: dict, tickets_dir: str,
          list_tests: Callable[[list[str]], dict], db_tests: Callable[[], list], ticket: str = "", leaves: str | None = None,
          rerun: str = "", since: str = "", _pick: dict | None = None) -> dict:
-    if scope == "ticket":
-        scope = "auto"   # K-172：ticket-flow の入口の名前。絞り方は auto と同じ
+    if scope == "stage": return __import__("ci_scope_stage").plan(sys.modules[__name__], repo, base, head, rules, tickets_dir, list_tests, leaves)  # 段の範囲の回（K-1500）
+    scope = "auto" if scope == "ticket" else scope   # K-172：ticket-flow の入口の名前。絞り方は auto と同じ
     if _pick is None and scope != "full" and (rerun or "").split() and since:
         return _rerun_plan(repo, base, head, scope, rules, tickets_dir, list_tests, db_tests, ticket, rerun, since)
     p: dict = {"mode": "scoped", "full_reasons": [], "wide_reasons": [], "reasons": [], "spec_only": [], "date_only": [], "web_ticket_rows": [], "base": base if isinstance(base, str) else "",
