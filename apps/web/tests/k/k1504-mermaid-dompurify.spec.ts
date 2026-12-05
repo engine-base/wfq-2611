@@ -13,14 +13,16 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB = join(HERE, "../..");
 const ROOT = join(WEB, "../..");
 
-/** apps/web から mermaid を、mermaid の置き場から dompurify を解く（束ねる道具と同じ順） */
+/** apps/web から mermaid を、mermaid の置き場から dompurify を解く（束ねる道具と同じ順）。
+ *  dompurify の exports に ./package.json が無いので、exports に在る dist/purify.min.js で解き、package.json はファイルとして読む */
 function purifyOfMermaid(): { version: string; dir: string } {
   const fromWeb = createRequire(join(WEB, "package.json"));
   const mermaidPkg = fromWeb.resolve("mermaid/package.json");
   const fromMermaid = createRequire(mermaidPkg);
-  const pkgPath = fromMermaid.resolve("dompurify/package.json");
-  const version = (JSON.parse(readFileSync(pkgPath, "utf8")) as { version: string }).version;
-  return { version, dir: dirname(pkgPath) };
+  const minJs = fromMermaid.resolve("dompurify/dist/purify.min.js"); // exports に在る道
+  const dir = dirname(dirname(minJs)); // <pkg>/dist/purify.min.js → <pkg>
+  const version = (JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as { version: string }).version;
+  return { version, dir };
 }
 
 /** "3.5.1" → [3, 5, 1]。形が違えば投げる（黙って通さない） */
