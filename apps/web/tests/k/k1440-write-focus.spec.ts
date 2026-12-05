@@ -62,22 +62,19 @@ async function focusDiff(page: Page, scope = "body"): Promise<FocusDiff> {
       });
       const bad: string[] = [];
       const names: string[] = [];
-      for (const el of fields) {
-        const name =
-          el.getAttribute("aria-label") ||
-          el.getAttribute("name") ||
-          el.getAttribute("placeholder") ||
-          el.className.toString().slice(0, 40);
-        names.push(name);
+      const nameOf = (el: HTMLElement) =>
+        el.getAttribute("aria-label") ||
+        el.getAttribute("name") ||
+        el.getAttribute("placeholder") ||
+        el.className.toString().slice(0, 40);
+      /** 焦点の外れた el に焦点を入れ、前と後を比べる。焦点が el に残らなければ、今焦点のある要素を返す（測らない） */
+      const measure = async (el: HTMLElement, name: string): Promise<Element | null> => {
         (document.activeElement as HTMLElement | null)?.blur();
         await frame();
         const before = look(el);
         el.focus();
         await frame();
-        if (document.activeElement !== el) {
-          bad.push(`${name}：焦点が入らない`);
-          continue;
-        }
+        if (document.activeElement !== el) return document.activeElement;
         const after = look(el);
         const c = getComputedStyle(el);
         if (c.outlineStyle !== "none" && c.outlineWidth !== "0px")
@@ -85,7 +82,28 @@ async function focusDiff(page: Page, scope = "body"): Promise<FocusDiff> {
         before.forEach((b, i) => {
           if (b !== after[i]) bad.push(`${name}：祖先 ${i} 段の縁・輪・影が焦点で変わる（${b} → ${after[i]}）`);
         });
-        el.blur();
+        return null;
+      };
+      for (const el of fields) {
+        const name = nameOf(el);
+        names.push(name);
+        const moved = await measure(el, name);
+        if (moved === null) {
+          el.blur();
+          continue;
+        }
+        // 焦点を受けると別の書く欄へ焦点を渡す欄（広い幅の頭の探す欄 q は開いた探す箱の入力へ渡す・K-471 の決め）は、
+        //   渡された先の書く欄（字を打つ所）を同じ物差しで測り、Esc で箱を閉じる。渡した先が書く欄でなければ「焦点が入らない」
+        if (!(moved instanceof HTMLElement) || !moved.matches(WRITE)) {
+          bad.push(`${name}：焦点が入らない`);
+          continue;
+        }
+        const handed = `${name}→${nameOf(moved)}`;
+        names.push(handed);
+        if ((await measure(moved, handed)) !== null) bad.push(`${handed}：焦点が入らない`);
+        moved.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+        await frame();
+        (document.activeElement as HTMLElement | null)?.blur();
       }
       return { n: fields.length, names, bad };
     },
@@ -301,10 +319,11 @@ test("K1440-UI-008 誤りの出ている欄に焦点（本番・幅 1440）：�
 
 /** 本番の部品で描いた置き場の書く欄（探す欄・グループの人を探す欄・やり取りの書く欄・確認のコードの箱） */
 const PLACES = [
-  { path: "/dev/mock/f10/lg-list", what: "探す欄（SearchField・.k-search-field）", min: 1 },
-  { path: "/dev/mock/f10/gr-add", what: "グループの人を探す欄（.k-f10m-pick）", min: 1 },
-  { path: "/dev/mock/f6/talk-list", what: "やり取りの書く欄（.k-talk-box）", min: 1 },
-  { path: "/dev/mock/f1/login-m", what: "確認のコードの箱（.k-login-code-box）", min: 6 },
+  { path: "/dev/mock/f10/lg-list", what: "探す欄（SearchField・.k-search-field）", min: 1, scope: "[data-mock]" },
+  // gr-add は小窓（共通の Dialog）を開いた形。小窓は body の直下に描かれ [data-mock] の外にあるので、小窓の中を測る
+  { path: "/dev/mock/f10/gr-add", what: "グループの人を探す欄（.k-f10m-pick）", min: 1, scope: ".k-dialog" },
+  { path: "/dev/mock/f6/talk-list", what: "やり取りの書く欄（.k-talk-box）", min: 1, scope: "[data-mock]" },
+  { path: "/dev/mock/f1/login-m", what: "確認のコードの箱（.k-login-code-box）", min: 6, scope: "[data-mock]" },
 ] as const;
 for (const p of PLACES)
   for (const w of [1440, 375] as const)
@@ -316,7 +335,8 @@ for (const p of PLACES)
       expect((await page.goto(p.path))?.status()).toBe(200);
       await expect(page.locator("[data-mock]").first()).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
-      const r = await focusDiff(page, "[data-mock]");
+      await expect(page.locator(p.scope).first()).toBeVisible();
+      const r = await focusDiff(page, p.scope);
       test.info().annotations.push({ type: "測った書く欄", description: r.names.join("・") });
       expect(r.n, r.names.join("・")).toBeGreaterThanOrEqual(p.min);
       expect(r.bad, r.bad.join("\n")).toEqual([]);
