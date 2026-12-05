@@ -17,11 +17,32 @@ export function Chip({ tone, children, dot = true }: { tone: Tone; children: Rea
   );
 }
 
-/** 人の丸（頭文字・人の色の塗り・白い字） */
-export function Avatar({ id, name, size = "md" }: { id: string; name: string; size?: "sm" | "md" }) {
+/**
+ * 人の丸（頭文字・人の色の塗り・白い字）。
+ * inPick：選ぶ欄の一覧の行の中。頭文字を字の中身（textContent）に入れず、chip.css の ::before（data-initial）で描く。
+ *   行の字が名前だけになり（K1435-UI-009・018）、見た目の丸と頭文字は同じ。ほかの所では今までどおり字で持つ
+ */
+export function Avatar({
+  id,
+  name,
+  size = "md",
+  inPick = false,
+}: {
+  id: string;
+  name: string;
+  size?: "sm" | "md";
+  inPick?: boolean;
+}) {
+  const initial = initialOf(name);
   return (
-    <span className="k-person-avatar" data-size={size} data-f7-tone={personTone(id)} aria-hidden="true">
-      {initialOf(name)}
+    <span
+      className="k-person-avatar"
+      data-size={size}
+      data-f7-tone={personTone(id)}
+      data-initial={inPick ? initial : undefined}
+      aria-hidden="true"
+    >
+      {inPick ? null : initial}
     </span>
   );
 }
@@ -44,8 +65,9 @@ const ARROW = { up2: ChevronsUp, up: ArrowUp, flat: Minus, down: ArrowDown } as 
 
 /**
  * 選ぶ物 1 つの顔（選ぶ欄の行・選んだ形・札で同じ物を使う）。
- * inPick：選ぶ欄の一覧の行の中（KSelect の Row が渡す）。節目の期日を目に見せるだけにし、項目の読み上げの名前を節目の名前だけにする
- *   （KOption.label＝読み上げの名前・K-1442「顔の字だけの名前」）。ほかの所（マスタの表 K-1493 ほか）では期日も読み上げる
+ * inPick：選ぶ欄の一覧の行の中（KSelect の Row が渡す）。節目の期日・人の添え字（「自分」）・plain の添え字（グループの接頭辞）を目に見せるだけにし、
+ *   項目の読み上げの名前を節目・人・グループの名前だけにする（KOption.label＝読み上げの名前・K-1442「顔の字だけの名前」）。人の丸の頭文字は行の字に入れない（Avatar の inPick）。
+ *   ほかの所（マスタの表 K-1493・選んだ形ほか）では今までどおり
  */
 export function Face({ look, inPick = false }: { look: Look; inPick?: boolean }) {
   switch (look.kind) {
@@ -82,16 +104,24 @@ export function Face({ look, inPick = false }: { look: Look; inPick?: boolean })
     case "person":
       return (
         <span className="k-face">
-          <Avatar id={look.id} name={look.name} size="sm" />
+          <Avatar id={look.id} name={look.name} size="sm" inPick={inPick} />
           <span className="k-face-text">{look.name}</span>
-          {look.sub ? <span className="k-face-sub">{look.sub}</span> : null}
+          {look.sub ? (
+            <span className="k-face-sub" aria-hidden={inPick ? "true" : undefined}>
+              {look.sub}
+            </span>
+          ) : null}
         </span>
       );
     default:
       return (
         <span className="k-face">
           <span className="k-face-text">{look.name}</span>
-          {look.sub ? <span className="k-face-sub">{look.sub}</span> : null}
+          {look.sub ? (
+            <span className="k-face-sub" aria-hidden={inPick ? "true" : undefined}>
+              {look.sub}
+            </span>
+          ) : null}
         </span>
       );
   }
