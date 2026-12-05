@@ -1053,7 +1053,7 @@ class RealRepoTest(unittest.TestCase):
         on = wf.get("on", wf.get(True))   # PyYAML は on を True と読む
         inputs = on["workflow_dispatch"]["inputs"]
         self.assertEqual(inputs["scope"]["default"], "full")   # GitHub で手で押したとき・入力を渡さないときは全部
-        self.assertEqual(set(inputs["scope"]["options"]), {"full", "ticket"})   # K-172：ticket-flow の入口
+        self.assertEqual(set(inputs["scope"]["options"]), {"full", "stage", "ticket"})   # K-172：ticket-flow の入口・stage は段の範囲の回（K-1500）
         self.assertIn("base", inputs)
         jobs = wf["jobs"]
         # ★外から来る値（inputs・組の出力）を run の命令の文字に直に入れない。env に渡し、台本が読む（命令の注入を防ぐ）

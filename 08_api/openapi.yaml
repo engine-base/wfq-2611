@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Kaname API
   version: 1.0.0
-  description: Mock-Driven Contract Generation。2026-12-04 凍結。信頼源は 08_api/endpoints.json。x-acts / x-screens / x-choke-points / x-source で行為・画面・関門・決定に辿れる
+  description: Mock-Driven Contract Generation。2026-12-05 凍結。信頼源は 08_api/endpoints.json。x-acts / x-screens / x-choke-points / x-source で行為・画面・関門・決定に辿れる
 servers:
 - url: /api/v1
 components:
@@ -51037,7 +51037,7 @@ paths:
       - D-152.31
       - D-152.32
       - D-152.36
-      x-permission: member
+      x-permission: read
       x-permission-scope: 会社のメンバー全員が読む（作る面・詳細・検索条件の帯・ガントの選ぶ欄と旗）。使っている数は ticket_milestones の edit を持つ人にだけ返す
       x-step-up: false
       security:
@@ -51383,13 +51383,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '422':
-          description: VALIDATION_ERROR（契約に書けない値の決まり：move_to と clear を両方送った（問い合わせの組み合わせは契約の値域で書けない））
+          description: VALIDATION_ERROR
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          x-unexpressible-422:
-          - move_to と clear を両方送った（問い合わせの組み合わせは契約の値域で書けない）
         '409':
           description: E-MIL-004／E-MIL-005
           content:
@@ -51520,7 +51518,7 @@ paths:
       - D-152.31
       - D-152.32
       - D-152.36
-      x-permission: member
+      x-permission: read
       x-permission-scope: 会社のメンバー全員が読む（作る面・詳細の選ぶ欄と顔）。使っている数は ticket_priorities の edit を持つ人にだけ返す
       x-step-up: false
       security:
