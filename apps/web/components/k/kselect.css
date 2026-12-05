@@ -33,6 +33,8 @@
 }
 .k-root .k-kselect-trigger:focus-visible {
   outline: 0;
+  /* 焦点が入った時点で地を --k-select にする（globals.css の地の移りを焦点では掛けない） */
+  transition-property: box-shadow;
   background: var(--k-select);
   box-shadow: inset 0 calc(var(--k-s-xs) / -2) 0 var(--k-primary);
 }
