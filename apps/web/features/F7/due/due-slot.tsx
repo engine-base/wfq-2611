@@ -3,7 +3,7 @@
 //   期限が今日より前で完了でなければ炎（LateMark・読み上げ「期限切れ」）。炎は読むだけの印なので書けない人にも出す。
 //   getTicket の can.due が真のときだけ日付の欄 DateField（K-1436・今日より前は選べない・なくせない）。偽・無しなら今の字（children）のまま。
 //   日を選ぶと欄は閉じ、口は呼ばずに今の小窓 DuePopover がその日を選んだ形で開いて理由を求める（理由が必須の決まりは変えない）。
-//   今の期限と同じ日なら開かない。小窓は属性の並び（.k-f7-due-anchor）の直下に重ねる。閉じ方は Esc・外を押す・やめる。
+//   今の期限と同じ日なら開かない。小窓は属性の並び（.k-f7-due-anchor）の直下に重ねる。閉じ方は Esc（右の窓の中でも小窓だけ）・外を押す・やめる。
 //   閉じると書きかけは捨て、焦点は日付の欄に戻る。頁と右の窓の両方で同じ
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -80,18 +80,22 @@ function DueChanger(p: ChangerProps) {
       close();
       trigger()?.focus();
     };
+    // Esc はこの小窓だけを閉じる。右の窓（ticket-peek・Base UI の Dialog）は document の泡の段で Esc を聞いて窓ごと閉じるので、
+    //   先に捕まえの段で受けて先へ流さない（K1455-UI-019・窓の中で小窓を Esc で閉じても窓は開いたまま）。書きかけの変換中は受けない
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") shut();
+      if (e.key !== "Escape" || e.isComposing) return;
+      e.stopPropagation();
+      shut();
     };
     const onDown = (e: PointerEvent) => {
       const t = e.target as Node | null;
       if (t && (pop.current?.contains(t) || trigger()?.contains(t))) return;
       shut();
     };
-    document.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey, true);
     document.addEventListener("pointerdown", onDown);
     return () => {
-      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey, true);
       document.removeEventListener("pointerdown", onDown);
     };
   }, [open, close]);

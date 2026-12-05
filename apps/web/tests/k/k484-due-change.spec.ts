@@ -100,7 +100,6 @@ test("K484-UI-001 期限の日付の欄で今日を選ぶと小窓が開く：�
     開始日: mdw("2026-10-30"),
     期限: `${mdw(OVERDUE)}1 日過ぎ`,
     予定時間: "",
-    実績時間: "",
   });
   await expect(flame(page)).toHaveCount(1);
   expect(d.patches).toEqual([]);

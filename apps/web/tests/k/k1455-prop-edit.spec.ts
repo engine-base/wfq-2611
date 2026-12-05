@@ -9,12 +9,12 @@
 //   テストはチケットを作る人が書き、実装する人は変えない（D-128.125）
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { errorText } from "../../components/k/error-of";
+import { expectDisabled } from "../_lib/hydrated";
 import { kList, kPick } from "../_lib/kselect";
 import { mockPriorities } from "./priorities-mock";
 import { mockList } from "./list-mock";
 import { expectPeek, peek } from "./peek-kit";
 import { ME, err, mockNotion, ok, openNotion, propValue, props, ticketPart } from "./notion-detail-mock";
-import { expectDisabled } from "../_lib/hydrated";
 
 const JST = 9 * 3_600_000;
 const todayJst = (): string => new Date(Date.now() + JST).toISOString().slice(0, 10);
@@ -95,7 +95,8 @@ test("K1455-UI-003 保留を選ぶ：口は呼ばずに今の小窓「保留に�
   const dlg = page.getByRole("dialog", { name: "保留にします" });
   await expect(dlg).toBeVisible();
   expect(m.patches).toEqual([]);
-  await expect(stageBox(page)).toContainText("未着手");
+  // 保留の小窓は modal で、開いている間は背の頁が読み上げの木から外れる（role では当たらない）。同じ「状態」の行の選ぶ欄を data-prop と role の属性で当てる
+  await expect(page.locator('section.k-props .k-prop-row[data-prop="stage"] [role="combobox"]')).toContainText("未着手");
   // 今の HoldDialog は「保留の理由」が TextArea・「再開の条件」が TextField（k395 と同じ当て方）
   await dlg.getByRole("textbox", { name: /保留の理由/ }).fill("先方の返事待ち");
   await dlg.getByRole("textbox", { name: /再開の条件/ }).fill("返事が来たら");
