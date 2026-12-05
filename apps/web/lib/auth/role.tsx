@@ -35,11 +35,16 @@ export function useMyRoleId(): { roleId: string | null | undefined } {
   return { roleId: q.data?.role_id ?? "owner" };
 }
 
+/** /me の role_id → 画面の役割（R1〜R6）。role_id が無い・知らない値は管理者（useMyRoleId と同じ見分け）。session を読まない所が使う（K-1442） */
+export function rolesOfRoleId(roleId: string | null | undefined): string[] {
+  return ROLE_OF[roleId ?? "owner"] ?? ["R1", "R2"];
+}
+
 export function useMyRoles(): { roles: string[] | undefined; isGuest: boolean } {
   const { roleId } = useMyRoleId();
   if (roleId === undefined) return { roles: undefined, isGuest: false };
   if (roleId === null) return { roles: [], isGuest: false };
-  return { roles: ROLE_OF[roleId] ?? ["R1", "R2"], isGuest: roleId === GUEST_ROLE };
+  return { roles: rolesOfRoleId(roleId), isGuest: roleId === GUEST_ROLE };
 }
 
 /** その画面を見られる役割のときだけ中身を出す。見られないなら理由と導線 */
