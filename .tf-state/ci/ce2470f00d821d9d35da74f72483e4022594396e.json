@@ -1,0 +1,25 @@
+{
+ "tree": "ce2470f00d821d9d35da74f72483e4022594396e",
+ "sha": "af42d550f76eed080e33040007f02d7a11ff6c78",
+ "ticket": "K-625",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/44998182857",
+ "rows": {
+  "K625-LAY-001": "pass",
+  "K625-LAY-002": "pass",
+  "K625-LAY-003": "pass",
+  "K625-LAY-004": "pass",
+  "K625-LAY-005": "pass",
+  "K625-LAY-006": "pass",
+  "K625-LAY-007": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-22T16:39:42+09:00",
+ "seconds": 856,
+ "run_seconds": 843,
+ "web": false,
+ "base": "f2c9eceedb612795a2e0122e719dd3922570d4e4",
+ "ref": "t/K-625",
+ "deferred": []
+}

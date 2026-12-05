@@ -1,0 +1,27 @@
+{
+ "tree": "b1582c48c62c8f00239204517bdf2017b0f7310c",
+ "sha": "11b3b63d819db8ba2f00249d82c94343058ab121",
+ "ticket": "K-643",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45068816405",
+ "rows": {
+  "K643-CI-001": "pass",
+  "K643-CI-002": "pass",
+  "K643-CI-003": "pass",
+  "K643-CI-004": "pass",
+  "K643-CI-005": "pass",
+  "K643-CI-006": "pass",
+  "K643-CI-007": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-23T06:09:29+09:00",
+ "seconds": 1072,
+ "run_seconds": 1064,
+ "web": false,
+ "base": "6d207b5d6210aad373a077f8f14764bb795149c2",
+ "ref": "q/K-643",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 5
+}

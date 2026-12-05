@@ -1,0 +1,133 @@
+wip: 450   # 2026-12-04 16:2x 代表の答え answer=b75ce3f991d9：チケットの上限は 450 に戻す（段の枝に入った葉まで数えて 84 本の版が 50 本目で止まった）。担当の 50 人は PM が起こす数で守る。前の注： 2026-12-03 代表の決め（answer=6422b6cbb732・台帳 R-091）：同時に動かす担当の上限は 50。前：450（2026-11-24 answer=599a466bce1c・c8779570c3ea）
+drift: .ticket-flow/drift.md   # 2026-11-20 代表：決めごとの変更の控え帳。当たる葉は start --cut と build → verify が止める
+ci:
+  needs_ok: [auto-merge, task-gate]   # 2026-12-05 PM10：R-247。auto-merge は全部の組が緑のときだけ本線に入れる組・task-gate は前の組の結果を集める組なので、前の組の成功に頼るのが正しい
+  # R-004：範囲の回 → 緑なら全部。workflow（v3-gate.yml）の scope に stage がある版（K-1500）でだけ回が出る
+  stage_range_scope: stage
+  place: {visibility: public, runner: github, why: '2026-11-24 代表の決め：CI の置き場は公開の使い捨て（wfr-2611・wfq-2611・wfe-2611）で GitHub の台も使う（11-22 から）。本物のリポジトリは非公開。2026-12-03 代表「そのプロジェクトの都度で決めよう」（answer=bee4b9a2585a・台帳 R-084・R-085）'}
+  infra_testcase: '台の赤 '   # 2026-11-29 PM：testcase の名前（judge の字は「<classname> <name>：failure」・K-1359 は「台の赤 <組> <段>」）で当てる。K-1359 の台の赤の testcase がある回は葉を戻さない（スキル 42d8ec4）
+  record_parts: ['(^|/)web\.xml$']   # 2026-11-30 PM（代表の決め「欠けた記録で判定しない」）：画面の記録が無い回は判定に使わず CI の回の失敗にする
+  stall_min: 50   # 2026-11-27 0:15 50 に戻した（K-1304 が本線に入った）
+  api_budget_per_hour: 700   # 2026-11-23 22:25：gh run view（jobs つき）は 1 回で数回分の API を使う。待つ回が 37 本で 10 分 1200 回使い上限に当たったので、聞く回数の予算を 2000→700 に下げる（PM）
+  remote: ci   # 2026-11-22：CI を GitHub の台で流す（今回だけ）。チケットの CI は masato214/wfr-2611
+  repo: masato214/wfr-2611
+  queue_remote: ci2   # 取り込みの列の CI は engine-base/wfq-2611（同時 20＋20 組）
+  queue_repo: engine-base/wfq-2611
+  # 2026-11-22 22:05：置き場 2 つを組（job）で数える（スキル 4695d8a）。1 回は約 12 組だが同時には動かないので、
+  # 枠は置き場ごとに 40 組（GitHub の上限 20 の倍）で多めに出す。あふれた分は GitHub の側で待つ（待ちは時間切れに数えない・75ba05a）
+  targets:
+    - {name: wfe, remote: ci3, repo: engine-base-ci/wfe-2611, capacity: 300}   # 2026-11-24 17:00：Enterprise のお試し（組織 engine-base-ci・同時の上限は実測で決め直す）。チケットの CI を先にここへ
+    - {name: wfr, remote: ci,  repo: masato214/wfr-2611,  capacity: 100}   # 2026-11-23 16:50：40 でも動いていた組は 5（回は最後の 1 組を待つ間も重さ 10 で数える）。数え方の直し（スキル）が入るまで 100 にして GitHub の側で並ばせる。前：16:05：1 回は約 10 組を終わるまで持つが、同時に動くのは短い間だけ（実測で 40 組の枠のうち動いていたのは 13 組）。容量を上げ、GitHub の側で回が待ち始めたら waiting_runs が止める形にした（代表「40 台を漏れなく回せ」）。前：2026-11-23 11:25：GitHub の実の同時 20 組に合わせた（60 だと出し過ぎて台待ちになり、列の CI がもう片方へあふれなかった）
+    - {name: wfq, remote: ci2, repo: engine-base/wfq-2611, capacity: 100, queue: true}   # 同上（140→24）。列の CI は wfq を先に使い、埋まれば wfr へあふれる
+  queue_reserve: 12   # 2026-11-23 11:25：wfq の頭の 12 組は列の CI に空けておく（列の 1 回が約 12 組）
+  queue_wait_min: 45   # 2026-11-23 06:25：GitHub の側で pending のまま 1.5 時間止まった回があった（K-424）。台に空きがあるのに 45 分出ない回は止めて出し直す
+  parallel: 24   # 2026-11-22 16:15：GitHub の台（流す用 2 つ・同時 20＋20 組）。1 回の CI は同時に 6 組ほどなので、チケットの CI を 8 回まで同時に出す（余りは GitHub の側で待つ）。前の値 4： 2026-11-20 11:00：Docker を 4GB にし下絵のサーバーを止めて記憶の空きが 40% に戻ったので、この Mac の VM を 2 台に戻す（重くなったら 1 台に）
+  max_load: 24   # 2026-11-20 18:10：関門 18 では負荷 15〜23 で CI が 50 分出られなかった。手元の検査（出す前の速い検査）が一度に重ならない程度に 24
+  inputs: {scope: scope, ticket: ticket, base: base, web: web, target: target, leaves: leaves}   # 2026-11-26 21:10 leaves を足した（K-1305：段の葉の一覧を段の全部の CI に渡す。流す版の workflow が受けるときだけ渡る）（PM）
+  timeout_min: 60   # 2026-11-27 0:15 60 に戻した（K-1304 が本線に入った・段の CI は分けて約 21 分）
+  web_tests: '\.spec\.ts$'
+# 2026-11-18：戻りの調べ（.ticket-flow/research/returns.md）から。新しい口・migration・部品を足すと必ず要る登録先
+test_registries:
+  - scripts/ci/contract_shape_test.py
+touch_rules:
+  - {when: {field: apis, rows: '-API-\d'}, needs: ['apps/api/src/hooks/**', 'scripts/ci/contract_shape.d/**', '07_qa/test-plan/ears-elsewhere.d/**', 'scripts/ci/ci_scope.d/**', '05_flow/screen_api.d/**'], why: 新しい口 → 口の登録（hooks の register・K-326 から）・契約の形の表・EARS の対応・CI の範囲の地図・契約（K-325 から .d/ のチケットごとのファイル）}
+  - {when: {changes: "packages/db/migrations/**"}, needs: [packages/db/src/migrations.generated.ts], why: migration → 一覧（作り手の生成物・K-327 から）}
+  - {when: {field: ci_wide, match: lockfile}, needs: [pnpm-lock.yaml], why: 部品 → lock（21 日の例外の pnpm-workspace.yaml は新しすぎる版を入れるときだけ）}
+  - {when: {tests: "apps/*/test/k*.test.ts"}, needs: ['scripts/ci/ci_scope.d/**'], why: '新しい字の検査（repo のファイルを読む試験）→ CI の範囲の地図（ci_scope.d/K-<番号>.json の data_links か reads_ok・K107-CS-032／K248-G57-002 が止める。2026-11-29 v1.0.1 で 6 本漏れた・PM）'}
+  - {when: {tests: "scripts/ci/k*_test.py"}, needs: ['scripts/ci/g65.d/**'], why: 新しい自己試験 → G65 の置き場（g65.d/K-<番号>.txt に 1 行 1 命令・G47 は g47.d/。作り手の G65 の字はもう無い・K-376 から）}
+# 段 3 の切る段の検査（K-330 が ticket-flow.yaml に運ぶまでの写し・c/段3 の版と同じ）
+cut:
+  ci_workflow: .ticket-flow/ci/cutcheck.yml   # 2026-12-05 PM10：--check の台の枝 cc/ をスキルが作るときに載せる workflow（手の台本 cutcheck_batch.sh の代わり・R-245）
+  ci_root_files: [01_hearing/decider-answers.jsonl]   # 主の作業場所の手元の記録（版に入れる前の答えも台で読む）
+  lanes: true   # 2026-12-05 PM10：係の枝 c/<版>-<名前> を merge.py --queue が来た順に c/<版> へ入れる（R-243・㉔ を入れたのに設定が無く、係の枝が入らなかった）
+  # R-228：口と試験の持ち主は版の中で 1 本（screens・mock・acts は葉どうしで分け持つので入れない）
+  owned_fields:
+  - apis
+  - tests
+  # R-229：版の全部の葉を合わせた下書きの木で作り手を全部流す（.d の断片の鍵の二重・番号の重なりで赤）
+  integration_check: export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:/opt/homebrew/bin:$PATH"; python3 scripts/ci/build_registries.py && python3 scripts/tickets/regen_all.py
+  # R-235：葉の試験（{files}）に出た disabled_wait の赤だけ（木の全部は見ない）
+  test_shape_checks:
+  - 'python3 -c "import subprocess,sys;fs=set(sys.argv[1:]);r=subprocess.run([sys.executable,''scripts/ci/disabled_wait.py'',''--root'',''.''],capture_output=True,text=True);bad=[l for l in r.stdout.splitlines() if l.split('':'',1)[0] in fs];print(chr(10).join(bad) if bad else ''disabled_wait: 葉の試験 %d 本に赤なし'' % len(fs));print(r.stderr.strip()) if r.returncode>1 else None;sys.exit(1 if bad or r.returncode>1 else 0)" {files}'
+  check_on: ci   # 2026-12-04 代表の決め（R-223・R-225）：cut-review --check は手元で流さず台へ出す。組の数＝min(ci.targets の容量の一番大きい置き場＝今は wfe 300, 本数)。記録（--report）は台の結果で書く。台は kaname-pm-2 の GH-1（.ticket-flow/out/v1.0.4/gh-cutcheck.md）。枝 cc/<sha8> を先に上げておく
+  lock_files: [pnpm-lock.yaml, pnpm-workspace.yaml]   # 2026-12-05 PM8：試験の準備で依存の錠を置くとき、overrides を持つ pnpm-workspace.yaml も同じ元から置く（K-1491・K-1504 の dompurify ^3.5.0 で宣言と錠が食い違った・スキル ⑯ の lock_files の口。本物の 19:35 版は読まない）
+  check_cmd: 'gh workflow run cutcheck.yml -R {repo} --ref cc/$(git rev-parse --short=8 {cut}) -f ids={ids}'   # 1 組＝{ids} を 1 つの job で流す
+  check_result: {artifact: 'cutcheck-{id}', file: 'cutcheck-{id}.txt'}
+  shapes:   # 2026-11-30 代表の決め：見えた物から裏の終わりを推す試験を切る段で止める（スキル check_shapes）。移った先の URL は 2026-11-30 根本から直す決め：全部 expectArrived に替え、生の形を禁止（K-1385）
+    - {files: "apps/web/tests/[!_]*.spec.ts", rx: '\.goto\(`[^`\n]*\?do=[^`\n]*`\);[ \t]*\n[ \t]*await expect\(\w+\(page\)\)\.toBeVisible\(\);[ \t]*\n(?![ \t]*await (?:expect\(page\)\.toHaveURL\(|expectArrived\(page,)[^\n]*\n[ \t]*await expect\(\w+\(page\)\)\.toBeVisible)', why: "?do= で開いた小窓は URL の do が消えた後にもう一度見えるのを確かめる（K-1375 ②）"}
+    - {files: "apps/web/tests/[!_]*.spec.ts", rx: '^(?:"(?:[^"\\\n]|\\.)*"|''(?:[^''\\\n]|\\.)*''|\x60(?:[^\x60\\\n]|\\.)*\x60|\\.|/(?![/*])|[^\n"''\x60\\/])*[;{}][ \t]*(?://[^\n]*)?\n(?=(?!(?:(?!(?:"(?:[^"\\\n]|\\.)*"|''(?:[^''\\\n]|\\.)*''|\x60(?:[^\x60\\\n]|\\.)*\x60|\\.|/(?![/*])|[^\n"''\x60\\/])*[;{}][ \t]*(?://[^\n]*)?\n)[^\n]*\n)*?(?:"(?:[^"\\\n]|\\.)*"|''(?:[^''\\\n]|\\.)*''|\x60(?:[^\x60\\\n]|\\.)*\x60|\\.|/(?![/*])|[^\n"''\x60\\/])*\.goto\()(?:(?!(?:"(?:[^"\\\n]|\\.)*"|''(?:[^''\\\n]|\\.)*''|\x60(?:[^\x60\\\n]|\\.)*\x60|\\.|/(?![/*])|[^\n"''\x60\\/])*[;{}][ \t]*(?://[^\n]*)?\n)[^\n]*\n)*(?:"(?:[^"\\\n]|\\.)*"|''(?:[^''\\\n]|\\.)*''|\x60(?:[^\x60\\\n]|\\.)*\x60|\\.|/(?![/*])|[^\n"''\x60\\/])*[;{}][ \t]*(?://[^\n]*)?\n(?:[ \t]*(?://[^\n]*)?\n)*[ \t]*await expect\(\w+(?:\.\w+)*(?:,[^\n]*?)?\)\.toHaveURL\()', why: "spec の生の toHaveURL は goto の直後と not.toHaveURL だけ。ほかは expectArrived で着いて落ち着くのを待つ（K-1385）"}
+    - {files: "apps/web/tests/[!_]*.spec.ts", rx: '\.finish\([^\n]*\n[ \t]*await \w+\(page\)\.click\(\)', why: "後ろの仕事を終えた直後に押さない（画面が済みを読んだ印を待つ・K-1376 WT-002）"}
+  answers: {file: 01_hearing/decider-answers.jsonl, ref: 'answer=([0-9a-f]{12})', backup: .ticket-flow/decider-answers.pending.jsonl}   # 2026-11-27 3:20 スキル 1fb86dc（決定の答えを控えから足す）の設定（PM）
+  carry_field: carry
+  # 2026-11-24 夜 代表「段の設計図を机に全部置く・徹底して」（SK2）：葉の作業場所に、本線にまだ入っていない全部の段の切る段の枝から合わせて置く。
+  #   止まった物から決めた：決定ログ（K4）・答えの記録・ER図（作り手の表）・チケットの md（K6・作り直し）・機能の文書。コード・試験・下絵・生成物は入れない
+  shared: ["01_hearing/決定ログ_進行中.md", "01_hearing/decider-answers.jsonl", "03_architecture/ER図.md", "11_tickets/*.md", "07_functional/**/*.md"]
+  scope_cmd: "python3 scripts/ci/cut_check.py scope --ticket {ticket} --files {files} && python3 scripts/ci/cut_check.py wait --files {files}"   # 2026-12-02 v1.0.2 が本線に入ったので wait の有無の条件を外した。2026-11-30 類 ① の決まり (b) は字の形で表せないので正本（K-1379 readNow）を切る段で流して止める
+  scope_fields: [affects, ci_wide]
+  # prior_tests_cmd：2026-12-03 PM（台帳 R-040）空の上書きを外し、ticket-flow.yaml の命令（cut_check.py prior）を流す
+  prior_heading: 前からの試験を替えた所
+  smoke: "python3 scripts/ci/cut_check.py smoke --junit {junit} --tests {tests}"
+  setup_red: 'duplicate key|violates (foreign key|not-null|check|unique)|syntax error at|invalid input syntax'
+  # 2026-11-23 22:55：持ち込みの台本は本線の版（主の作業場所＝本線の先頭）で動かす。重ねる元の枝が本線より遅れていると、
+  # 直す前の cut_take.py が動いて止まる（K-581 が t/K-437 の古い cut_take.py で止まった・PM）
+  take: "python3 '/Users/masato0420/Downloads/受託開発/自社事業/kaname/scripts/tickets/cut_take.py' {ticket} {ref}"
+catch_up:   # 2026-11-27 15:10 check を足した（解いた・合わせたファイルの形の確かめ・スキル 0919192 の catch_up.check・PM）。2026-11-23 14:20 lists を足した（並びの行の衝突をスキルの merge driver で解く・スキル 6bce175）
+  lists: ["11_tickets/K-*.md"]
+  check: 'export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:/opt/homebrew/bin:$PATH"; node /Users/masato0420/Downloads/受託開発/自社事業/kaname/.ticket-flow/tools/form_check.mjs {files}'
+  # 2026-11-20 23:00：始めたばかりの作業場所（依存の枝を合わせる時）は部品が無く、作り直しの Node の道具が落ちた。部品を入れてから作り直す
+  union: ["01_hearing/decider-answers.jsonl"]
+  regen: 'export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:/opt/homebrew/bin:$PATH"; [ -d node_modules ] || pnpm install --offline --frozen-lockfile --silent; python3 scripts/ci/build_registries.py && python3 scripts/tickets/regen_all.py'
+vm:
+  slots: 2   # 2026-11-20 11:00：1 → 2 に戻した（記憶の空き 40%）
+
+
+
+
+
+overlap_ok: ['11_tickets/K-50.md', '11_tickets/K-55.md', '11_tickets/K-74.md', '11_tickets/K-75.md', '11_tickets/K-76.md', '11_tickets/K-324.md', '11_tickets/K-56.md', '11_tickets/K-66.md', '11_tickets/K-68.md', '11_tickets/K-89.md', '11_tickets/K-90.md', '11_tickets/K-91.md', '05_flow/screen_api.py', '08_api/db-columns.json', 'apps/api/test/_fake/secrets.ts', 'apps/web/test/_fake/secrets.ts', 'apps/bridge/test/_fake/secrets.ts', 'apps/e2e/_fake/secrets.ts', '.gitleaks.toml', 'packages/db/src/migrations.generated.ts', '11_tickets/K-70.md', '08_api/phase1/01_チケット.md', 'scripts/ci/row_rules.mjs', '03_architecture/ER図.md', 'scripts/ci/ci_scope.d/_base.json', '11_tickets/K-67.md', '11_tickets/K-69.md', '11_tickets/K-65.md', '11_tickets/K-59.md', '07_qa/test-specs/errors.d/_base.json', '07_qa/test-plan/ears-elsewhere.d/_base.json', '05_flow/rls_policies.py', '03_architecture/db-catalog.json', '08_api/phase1/03_分身の部屋.md', '08_api/phase1/02_承認待ち.md', '08_api/phase1/07_ワークスペースの管理.md', 'scripts/ci/contract_shape_test.py', '01_hearing/決定ログ_進行中.md', '01_hearing/要件一覧.md', '05_flow/build_api.py', '04_design/DESIGN-kaname.md', 'design-gate.json', '05_flow/screen_api.d/K-387.py', 'apps/web/tests/k/detail-kit.ts', 'apps/web/tests/k/k226-ticket-detail.spec.ts', 'spec-dependencies.yaml', 'scripts/ci/schemathesis.toml', 'apps/api/src/contract/authz.test.ts', 'apps/api/src/features/F4/create-ticket/hooks.ts', 'apps/web/app/(dev)/dev/mock/f9/frame.tsx', 'apps/web/features/F9/knowledge/page-slots.ts', 'apps/web/features/F9/knowledge/page-views.tsx', 'apps/web/features/F9/knowledge/knowledge.css', 'apps/web/features/F9/knowledge/knowledge-page.tsx', '08_api/phase1/09_ナレッジ.md', 'apps/api/test/features/F9/settings.harness.ts', 'apps/web/features/F9/settings/settings.css', 'apps/web/features/F9/settings/tab-panels.tsx', 'apps/web/features/F9/settings/views.tsx', 'apps/web/tests/k/k138-shell.spec.ts', 'apps/api/src/contract/op.ts', '11_tickets/K-61.md', '11_tickets/K-72.md', 'apps/api/src/features/F7/notifications/kinds.ts', 'packages/config/src/index.ts', '.env.example', 'pnpm-lock.yaml', 'apps/web/features/F12/ops/views-list.tsx', 'apps/web/features/F12/ops/ws-list-screen.tsx', '11_tickets/K-71.md', '08_api/phase1/08_取引先とクライアントの場所.md', '05_flow/screen_api.d/K-995.py', 'apps/web/features/F12/ops/ops-shell.tsx', 'apps/web/components/k/k.css', 'apps/api/src/features/F12/billing/read.ts', 'apps/api/src/features/F12/ops/invoices-issue.ts', 'apps/api/src/features/F12/ops/invoices-pdf.ts', 'apps/api/src/features/F12/ops/pwned.ts', 'apps/api/src/hooks/ops-invoices-issue.ts', 'apps/api/src/hooks/ops-pwned.ts', 'apps/api/test/features/F12/billing-ops.harness.ts', 'apps/web/features/F12/ops2/bills-screen.tsx', 'apps/web/features/F12/ops2/templates-screen.tsx', 'apps/web/features/F12/ops2/views-bills.tsx', 'apps/web/features/F12/ops2/views-skills.tsx', 'apps/web/features/F7/notice/notice-text.ts', 'apps/web/tests/k/k994-templates.spec.ts', '08_api/phase1/10_運営と困ったとき.md', '02_tech_stack/selected-stack.json', 'apps/api/test/k237_perf_budget.test.ts', 'apps/api/test/k234_one_transaction.test.ts', 'apps/api/test/features/F4/create-ticket.test.ts', '05_flow/phase1.py', '05_flow/flow.json', '08_api/phase1/05_自分の設定とPC.md', 'apps/api/src/hooks/f10-admin.ts', 'apps/api/src/features/F4/ticket-list/hooks.ts', 'apps/web/components/k/ops-shell.tsx', 'packages/db/migrations/**']   # 子が親のチケットから自分の行を外すだけ。packages/db/migrations/** は 2026-11-24 RR2：migration は時刻の名前の新しいファイルを葉ごとに 1 本足すだけで前からのファイルは替えない（K-327）。フォルダの指定と別の葉の新しいファイルが重なって見えるだけ（K-1190 と K-731：別のファイル・別の関数）
+
+
+stage:
+  # R-230：入れた後の版で写しの検出。前の先頭に無かった写しだけ赤
+  copy_cmd: python3 "/Users/masato0420/Downloads/受託開発/自社事業/kaname/.ticket-flow/tools/tf_checks.py" copy {sha} {files}
+  # R-236：入れた後の版で CI と同じ型（tsc -b・e2e・next typegen＋web の tsc）。前の先頭に無かった赤だけ
+  # entry_check は外した（2026-12-05 answer=20f21e2b6951：確かめは GitHub の台で・この Mac で 1 本ずつ型を流さない）
+  staging: none   # 2026-12-03 代表の決め（answer=6422b6cbb732・台帳 R-070 の例外・期限 2026-12-31）：作るまでの間の例外。作る仕事は .ticket-flow/followups.md。前の訳： 2026-11-24 代表の決め（C）：段の枝を staging で試す形（Vercel の Preview＋枝ごとの DB）ができるまでは、staging の統合テストは本線の後に回す
+  staging_branch: claude/modest-lamport-77ue02   # 2026-12-02 PM：staging（Vercel）の元は origin のこの枝。本線を入れたら同じ版をここにも上げる（v1.0.1・v1.0.2 で配りが漏れた・スキル a84eefd）
+  integration: true   # 2026-11-28 PM：段から本線は統合の枝（adopt_int.py で int/m1128 を引き継いだ）
+  integration_skip: [PM-choice, PM-sync, PM-rerun, 段1-デザイン, 段13-別, v1.0.1, v1.0.2, v1.0.3, v1.0.4, v1.0.5-ci-stage]   # 統合の枝に入れず段ごとに本線へ（別に持つ段）。v1.0.4 は 2026-12-04 15:40 代表の OK で足した（前の版と同じ）
+  integration_build: 'bash "/Users/masato0420/Downloads/受託開発/自社事業/kaname/.ticket-flow/tools/int_build.sh" {sha}'   # 段が統合の枝に入るたびに組み立てだけの検査（赤ならその段の段リーダーが段の側で直す）
+  hold: [PM-rerun, 段1-デザイン, 段13-別, v1.0.4]   # 代表の決め：今は本線にも統合の枝にも入れずに置く。入れるときはここから外す（2026-11-29 PM-choice・PM-sync を外した：代表がスキルに合わせて入れると決めた・pm-decisions-2026-11-29.md）。2026-12-04 19:5x PM6：v1.0.4 を置いた（代表「まずは範囲だけ」：範囲の回 K-1500 が本線に入るまで全部の CI を出さない）
+  pm_stage: 段1-デザイン   # 2026-11-24 代表（answer=003e24dc096c）：段に属さない葉は使う葉の段へ。使う葉がいなければこの段
+
+human_check:
+  when: before_main   # 2026-12-03 代表の決め（台帳 R-070・answer=6422b6cbb732）：人の確認は決まりどおり本線の前。前：after_main（2026-11-28 00:35 決める人）
+
+# 2026-11-29 スキル ticket-flow 62eae5d：本線に入った後の直しは版の段（v1.0.1 など）に新しいチケット（代表の決め answer=8a71fd030939）
+fix: {stage_rx: '^v\d+\.\d+\.\d+$', kind_field: fix_kind, answer_field: answer}
+# 写しの検出（代表の決め answer=c851f3b6fcee）。今の本線は本人確認の写し 20 か所などで赤になるので、v1.0.1 の葉で Kaname の CI に入れて台帳を作るまで止めておく
+# copy_check：2026-12-03 PM（台帳 R-080）"none" の上書きを外し、ticket-flow.yaml の ci/dup-check.json（workflow の G75 と同じ）にそろえた
+
+# コミットの文の形（2026-12-03 PM・台帳 R-169）：「K-番号 type: 説明」。合わない自分のコミットは段の枝に入れるとき・確かめの段に進むときに赤
+commit:
+  pattern: '^{id} [a-z]+(\([^)]*\))?: '
+
+start:
+  # R-231：葉の作業場所に部品を置く（置けなければ始めない）
+  prepare: export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:/opt/homebrew/bin:$PATH"; pnpm install --frozen-lockfile --offline --silent || pnpm install --frozen-lockfile --silent
+
+build:
+  # R-232：葉の持ち物の変えを段の枝の先頭＋まだ入っていない依存の上に 3 方向で置き、増えた型の赤と prettier --check（前からの赤・依存の作りかけでは止めない）
+  self_checks:
+  - bash "/Users/masato0420/Downloads/受託開発/自社事業/kaname/.ticket-flow/tools/self_light.sh"   # PM9 12-05：手元で重い物を流さない（代表 08:2x）。型は台で見る。重い形は tf_checks.py self
+rules_off:
+  R-236: "answer=20f21e2b6951 段の入口の型の検査をこの Mac で流さない。型の赤は範囲の回（GitHub の台）で見る（代表 12-05 11:1x『GitHub でやるって話だったよね。なんでいちいち PC でやるわけ』）"
+# PM11 12-05：手元（この Mac）で重い確かめを流さない（R-250・代表 answer=20f21e2b6951「確かめは GitHub の台だけ」・11:2x「機械でやれや」）。命令の頭の形だけ（grep の中の字は当てない）
+local_heavy:
+  - '(^|[;&|(]\s*)(npx\s+|pnpm\s+(exec\s+|-C\s+\S+\s+)?)?(tsc|vitest|jest|playwright)\b'
+  - '(^|[;&|(]\s*)pnpm\s+(-C\s+\S+\s+|--filter\s+\S+\s+)?(run\s+)?(build|test|typecheck|e2e|lint)\b'
+  - '(^|[;&|(]\s*)(npx\s+)?next\s+build\b'
+  - '(^|[;&|(]\s*)docker\s+(build|compose\s+up|run)\b'
+  - 'regen_all\.py'      # PM11 12-05：列の作り直しも手元で流さない（代表「列も GitHub」）
+  - 'pnpm\s+install\b'
+  - 'build_registries\.py'

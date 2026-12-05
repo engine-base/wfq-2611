@@ -1,0 +1,24 @@
+{
+ "tree": "4d39d128a37868f505d367f98171969f098f8f38",
+ "sha": "c8529fcd961291c9f8236f4a91900f09f5e11e22",
+ "ticket": "K-428",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44774414846",
+ "rows": {
+  "K428-DB-001": "pass",
+  "K428-DB-002": "pass",
+  "K428-DB-003": "pass",
+  "K428-DB-004": "pass",
+  "K428-DB-005": "pass",
+  "K428-DB-007": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-21T02:02:23+09:00",
+ "seconds": 1855,
+ "run_seconds": 1791,
+ "web": false,
+ "base": "1f20555a9b4c2970722a1e710eb6dfb974890e3a",
+ "ref": "t/K-428",
+ "deferred": []
+}

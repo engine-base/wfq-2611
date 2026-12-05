@@ -1,0 +1,26 @@
+{
+ "tree": "20a3b915c59dc30be3fa476bc35b7da3c7d90db9",
+ "sha": "8232f4aec05bba0135680058576e33a4238cf992",
+ "ticket": "K-416",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45127211701",
+ "rows": {},
+ "reason": "CI が failure",
+ "at": "2026-11-23T16:11:42+09:00",
+ "seconds": 1169,
+ "run_seconds": 1089,
+ "web": false,
+ "base": "bb22ed75af84454b18e594cf225e5898c84fa193",
+ "ref": "t/K-416",
+ "deferred": [
+  "K416-M1-01",
+  "K416-M1-02",
+  "K416-M1-03",
+  "K416-M1-04",
+  "K416-M1-05",
+  "K416-M1-06"
+ ],
+ "target": "wfq",
+ "jobs": 4
+}

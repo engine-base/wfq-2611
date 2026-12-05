@@ -1,0 +1,7 @@
+{
+ "_doc": "プロジェクトの足し分の見本。プロジェクトの根（例 07_qa/test-patterns.local.json）に写して使う。他のプロジェクトでも効く型は、スキルの patterns.json に戻す",
+ "categories": {},
+ "patterns": [
+  {"id": "TP-REG-L01", "category": "REG", "axis": "入口", "branch": "（例）QR コードから登録の画面を開く", "expect": "（例）紹介元が残る", "levels": "単体", "source": "プロジェクト名 日付・どんな抜けから"}
+ ]
+}

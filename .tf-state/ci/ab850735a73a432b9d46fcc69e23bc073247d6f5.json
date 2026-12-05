@@ -1,0 +1,29 @@
+{
+ "tree": "ab850735a73a432b9d46fcc69e23bc073247d6f5",
+ "sha": "dc3caebf0ac7ddc6b3d1e16aba0825369c62be0b",
+ "ticket": "K-172",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43156559381",
+ "rows": {
+  "K172-CI-001": "missing",
+  "K172-CI-002": "missing",
+  "K172-CI-003": "missing",
+  "K172-CI-004": "missing",
+  "K172-CI-005": "missing",
+  "K172-CI-006": "missing",
+  "K172-CI-007": "missing",
+  "K172-CI-008": "missing",
+  "K172-CI-009": "missing",
+  "K172-CI-010": "missing",
+  "K172-CI-011": "missing",
+  "K172-CI-012": "missing",
+  "K172-CI-013": "missing",
+  "K172-CI-014": "missing",
+  "K172-CI-015": "missing",
+  "K172-CI-016": "missing"
+ },
+ "reason": "CI が failure ／ K172-CI-001：流れていない ／ K172-CI-002：流れていない ／ K172-CI-003：流れていない ／ K172-CI-004：流れていない ／ K172-CI-005：流れていない ／ K172-CI-006：流れていない ／ K172-CI-007：流れていない ／ K172-CI-008：流れていない ／ K172-CI-009：流れていない ／ K172-CI-010：流れていない ／ K172-CI-011：流れていない ／ K172-CI-012：流れていない ／ K172-CI-013：流れていない ／ K172-CI-014：流れていない ／ K172-CI-015：流れていない ／ K172-CI-016：流れていない",
+ "at": "2026-11-12T13:45:26+09:00",
+ "seconds": 174
+}

@@ -1,0 +1,31 @@
+{
+ "tree": "0ff2a0a7a1b9257f2cbf08c35d06f12307962ee4",
+ "sha": "af99a29f19c4aa862a9eb79e9c364e388c649b2a",
+ "scope": "full",
+ "stage": "c/PM-shard",
+ "leaves": [
+  "K-1307"
+ ],
+ "ok": true,
+ "conclusion": "success",
+ "url": "https://github.com/engine-base-ci/wfe-2611/actions/runs/45849357449",
+ "rows": {
+  "K1307-CI-001": "pass",
+  "K1307-CI-002": "pass",
+  "K1307-CI-003": "pass",
+  "K1307-CI-004": "pass",
+  "K1307-CI-005": "pass",
+  "K1307-CI-006": "pass",
+  "K1307-CI-007": "pass",
+  "K1307-CI-008": "pass",
+  "K1307-CI-009": "pass",
+  "K1307-CI-010": "pass",
+  "K1307-CI-011": "pass",
+  "K1307-CI-012": "pass"
+ },
+ "red_by": {},
+ "at": "2026-11-27T00:41:34+09:00",
+ "run_seconds": 816,
+ "web": true,
+ "ref": "i/PM-shard"
+}

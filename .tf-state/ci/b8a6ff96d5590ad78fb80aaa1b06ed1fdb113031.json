@@ -1,0 +1,22 @@
+{
+ "tree": "b8a6ff96d5590ad78fb80aaa1b06ed1fdb113031",
+ "sha": "f09ad3c9b6c3a0fdcb1da6b294b71adae8a0741e",
+ "ticket": "K-673",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45022092215",
+ "rows": {
+  "K673-DC-001": "pass",
+  "K673-DC-002": "pass",
+  "K673-DC-003": "pass",
+  "K673-DC-004": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-22T21:58:13+09:00",
+ "seconds": 2060,
+ "run_seconds": 2039,
+ "web": false,
+ "base": "0ff7a5821d2dcffedbded172255e1204ed870938",
+ "ref": "t/K-673",
+ "deferred": []
+}

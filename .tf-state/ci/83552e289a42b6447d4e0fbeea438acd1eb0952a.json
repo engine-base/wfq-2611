@@ -1,0 +1,28 @@
+{
+ "tree": "83552e289a42b6447d4e0fbeea438acd1eb0952a",
+ "sha": "ce8c03fdbaf5068d0d525a6a3cc9920729d515b8",
+ "ticket": "K-718",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45123281013",
+ "rows": {
+  "K718-BRG-001": "missing",
+  "K718-BRG-002": "missing",
+  "K718-BRG-003": "missing",
+  "K718-BRG-004": "missing",
+  "K718-BRG-005": "missing",
+  "K718-BRG-006": "missing",
+  "K718-BRG-007": "missing",
+  "K718-BRG-008": "missing"
+ },
+ "reason": "CI が failure ／ K718-BRG-001：流れていない ／ K718-BRG-002：流れていない ／ K718-BRG-003：流れていない ／ K718-BRG-004：流れていない ／ K718-BRG-005：流れていない ／ K718-BRG-006：流れていない ／ K718-BRG-007：流れていない ／ K718-BRG-008：流れていない",
+ "at": "2026-11-23T15:36:12+09:00",
+ "seconds": 1077,
+ "run_seconds": 1029,
+ "web": false,
+ "base": "6b713cd801a3904c9ef75b0e476520619ce93718",
+ "ref": "t/K-718",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 3
+}

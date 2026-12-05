@@ -1,0 +1,30 @@
+{
+ "tree": "4cf573899445ec0b3c11f0448512db0a70dc7004",
+ "sha": "b09bba07596dd3a2fb27f8d5700720a93e74e17a",
+ "ticket": "K-627",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45022321208",
+ "rows": {
+  "K627-FRESH-001": "pass",
+  "K627-FRESH-002": "pass",
+  "K627-FRESH-003": "pass",
+  "K627-FRESH-004": "pass",
+  "K627-FRESH-005": "pass",
+  "K627-FRESH-006": "pass",
+  "K627-FRESH-007": "pass",
+  "K627-FRESH-008": "pass",
+  "K627-FRESH-009": "pass",
+  "K627-FRESH-010": "pass",
+  "K627-FRESH-011": "pass",
+  "K627-FRESH-012": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-22T21:38:28+09:00",
+ "seconds": 695,
+ "run_seconds": 693,
+ "web": false,
+ "base": "a7b1750af9c8eae6fae229da6b67d059d6cbb3b2",
+ "ref": "q/K-627",
+ "deferred": []
+}

@@ -1,0 +1,32 @@
+{
+ "tree": "75d850ed566da60f2768fbc8a1502f3ff7486c1d",
+ "sha": "e36802319c28cef411148763fb56ee653c4e3a46",
+ "ticket": "K-423",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45000287157",
+ "rows": {},
+ "reason": "CI が failure",
+ "at": "2026-11-22T17:11:35+09:00",
+ "seconds": 1079,
+ "run_seconds": 1067,
+ "web": false,
+ "base": "56e651ca16432405080d01820caa51d427385f92",
+ "ref": "t/K-423",
+ "deferred": [
+  "K423-UI-001",
+  "K423-UI-002",
+  "K423-UI-003",
+  "K423-UI-004",
+  "K423-UI-005",
+  "K423-UI-006",
+  "K423-UI-007",
+  "K423-UI-008",
+  "K423-UI-009",
+  "K423-UI-010",
+  "K423-UI-011",
+  "K423-UI-012",
+  "K423-UI-013",
+  "K423-UI-014"
+ ]
+}

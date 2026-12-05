@@ -1,0 +1,17 @@
+{
+ "tree": "cf298b0b79c17309f3fe407a478b47c53148e50c",
+ "sha": "cd69b64df8cae677cc042c1256d2fb43a07dce84",
+ "ticket": "K-213",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43687000307",
+ "rows": {
+  "K213-DP-001": "pass",
+  "K213-DP-002": "pass",
+  "K213-DP-003": "pass",
+  "K213-DP-004": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-15T15:56:44+09:00",
+ "seconds": 585
+}

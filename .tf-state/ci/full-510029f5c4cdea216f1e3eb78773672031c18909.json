@@ -1,0 +1,39 @@
+{
+ "tree": "510029f5c4cdea216f1e3eb78773672031c18909",
+ "sha": "1a46752477f98c15a1894b2b0ab2e72a1ef2cbf5",
+ "scope": "full",
+ "stage": "c/PM-choice",
+ "leaves": [
+  "K-1303",
+  "K-642"
+ ],
+ "ok": false,
+ "conclusion": "failure",
+ "url": "https://github.com/engine-base-ci/wfe-2611/actions/runs/46004450907",
+ "rows": {
+  "K1303-CI-001": "pass",
+  "K1303-CI-002": "pass",
+  "K1303-CI-003": "pass",
+  "K1303-CI-004": "pass",
+  "K642-AL-001": "pass",
+  "K642-AL-002": "pass",
+  "K642-DS-001": "pass",
+  "K642-SRC-001": "pass",
+  "K642-SRC-002": "pass",
+  "K642-TK-001": "pass",
+  "K642-UI-001": "pass",
+  "K642-UI-002": "pass",
+  "K642-UI-003": "pass",
+  "K642-UI-004": "pass",
+  "K642-UI-005": "pass",
+  "K642-UI-006": "pass",
+  "K642-UI-007": "pass",
+  "K642-UI-008": "pass",
+  "K642-UI-009": "pass"
+ },
+ "red_by": {},
+ "at": "2026-11-27T22:20:49+09:00",
+ "run_seconds": 775,
+ "web": true,
+ "ref": "i/PM-choice"
+}

@@ -1,0 +1,32 @@
+{
+ "tree": "61f6aa517a14b9169222a148e9bffc37ac8949ea",
+ "sha": "32f83a98441763ad92899c79340fea399ee586ae",
+ "ticket": "K-577",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45173590045",
+ "rows": {},
+ "reason": "",
+ "at": "2026-11-23T21:44:57+09:00",
+ "seconds": 1396,
+ "run_seconds": 1384,
+ "web": false,
+ "base": "0402eeb51057e086bce5122c1d7fc44029d9f04b",
+ "ref": "t/K-577",
+ "deferred": [
+  "K577-UI-001",
+  "K577-UI-002",
+  "K577-UI-003",
+  "K577-UI-004",
+  "K577-UI-005",
+  "K577-UI-006",
+  "K577-UI-007",
+  "K577-UI-008",
+  "K577-UI-009",
+  "K577-UI-010",
+  "K577-UI-011",
+  "K577-UI-012"
+ ],
+ "target": "wfq",
+ "jobs": 4
+}

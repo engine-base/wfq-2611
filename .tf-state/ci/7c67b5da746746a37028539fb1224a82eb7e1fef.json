@@ -1,0 +1,19 @@
+{
+ "tree": "7c67b5da746746a37028539fb1224a82eb7e1fef",
+ "sha": "4212180c938f32139848d3e0694d57d8eea0a18e",
+ "ticket": "K-337",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44512812483",
+ "rows": {
+  "K337-API-001": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-19T20:34:10+09:00",
+ "seconds": 1268,
+ "run_seconds": 1261,
+ "web": false,
+ "base": "673486b1e99696229845cc85b0adb41cda3fdc08",
+ "ref": "t/K-337",
+ "deferred": []
+}

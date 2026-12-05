@@ -1,0 +1,32 @@
+{
+ "tree": "c71e304a6004d15afe536612edcb1ea8ce384976",
+ "sha": "b011cd592484857eff69a096ad44c443c43b9af6",
+ "ticket": "K-396",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45172512683",
+ "rows": {},
+ "reason": "",
+ "at": "2026-11-23T22:04:34+09:00",
+ "seconds": 2990,
+ "run_seconds": 2968,
+ "web": false,
+ "base": "1ce1be0c5ad517753d0f458470b1dc4d56f20252",
+ "ref": "t/K-396",
+ "deferred": [
+  "K396-UI-001",
+  "K396-UI-002",
+  "K396-UI-003",
+  "K396-UI-004",
+  "K396-UI-005",
+  "K396-UI-006",
+  "K396-UI-007",
+  "K396-UI-008",
+  "K396-UI-009",
+  "K396-UI-010",
+  "K396-UI-011",
+  "K396-UI-012"
+ ],
+ "target": "wfr",
+ "jobs": 2
+}

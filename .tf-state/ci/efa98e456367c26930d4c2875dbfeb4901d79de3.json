@@ -1,0 +1,31 @@
+{
+ "tree": "efa98e456367c26930d4c2875dbfeb4901d79de3",
+ "sha": "c4f7bf66e8245e03b07cc7ca7d282493a3500ce9",
+ "ticket": "K-1120",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45172933097",
+ "rows": {
+  "K1120-CT-001": "pass",
+  "K1120-CT-002": "pass",
+  "K1120-CT-003": "pass",
+  "K1120-CT-004": "pass",
+  "K1120-CT-005": "pass",
+  "K1120-CT-006": "pass",
+  "K1120-CT-007": "pass",
+  "K1120-CT-008": "pass",
+  "K1120-CT-009": "pass",
+  "K1120-CT-010": "pass",
+  "K1120-CT-011": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-23T21:37:25+09:00",
+ "seconds": 1207,
+ "run_seconds": 1179,
+ "web": false,
+ "base": "1032f6037f8266e471aeb91ce969e0d342dc342b",
+ "ref": "t/K-1120",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 5
+}

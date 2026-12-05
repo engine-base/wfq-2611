@@ -1,0 +1,16 @@
+{
+ "tree": "9ad49804d8c467e2d0756744441b5e19cf265f15",
+ "sha": "ed80246f1b75849be046a091a964c08cc081e0c2",
+ "ticket": "K-260",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44040459583",
+ "rows": {},
+ "reason": "",
+ "at": "2026-11-17T16:52:15+09:00",
+ "seconds": 736,
+ "base": "0b9bb2463d8b4605f300d26b1ee0f96e0bba4ac7",
+ "deferred": [
+  "K260-UI-001"
+ ]
+}

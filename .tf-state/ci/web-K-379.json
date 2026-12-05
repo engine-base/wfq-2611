@@ -1,0 +1,19 @@
+{
+ "ticket": "K-379",
+ "sha": "485de1b3d13298d0ce611116f6ce1076459ee302",
+ "ran_on": "485de1b3d13298d0ce611116f6ce1076459ee302",
+ "tree": "275d60216c82dbc758f3e2debab70b08d1c9f7e9",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44650874001",
+ "rows": {
+  "K379-BRG-001": "pass",
+  "K379-BRG-002": "pass",
+  "K379-BRG-003": "pass"
+ },
+ "reason": "",
+ "conclusion": "success",
+ "web": true,
+ "at": "2026-11-20T10:39:51+09:00",
+ "seconds": 2116,
+ "run_seconds": 2107
+}

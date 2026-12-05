@@ -1,0 +1,30 @@
+{
+ "tree": "a7b539b0d27e2c1bcd0615767363ea25788661f8",
+ "sha": "ef3452adefa85b7503a805ba02d24209f78297f6",
+ "ticket": "K-627",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45024047457",
+ "rows": {
+  "K627-FRESH-001": "pass",
+  "K627-FRESH-002": "pass",
+  "K627-FRESH-003": "pass",
+  "K627-FRESH-004": "pass",
+  "K627-FRESH-005": "pass",
+  "K627-FRESH-006": "pass",
+  "K627-FRESH-007": "pass",
+  "K627-FRESH-008": "pass",
+  "K627-FRESH-009": "pass",
+  "K627-FRESH-010": "pass",
+  "K627-FRESH-011": "pass",
+  "K627-FRESH-012": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-22T21:58:56+09:00",
+ "seconds": 725,
+ "run_seconds": 723,
+ "web": false,
+ "base": "0ff7a5821d2dcffedbded172255e1204ed870938",
+ "ref": "q/K-627",
+ "deferred": []
+}

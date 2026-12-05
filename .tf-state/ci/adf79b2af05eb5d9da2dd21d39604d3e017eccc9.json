@@ -1,0 +1,25 @@
+{
+ "tree": "adf79b2af05eb5d9da2dd21d39604d3e017eccc9",
+ "sha": "f2c9eceedb612795a2e0122e719dd3922570d4e4",
+ "ticket": "K-622",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/44995515167",
+ "rows": {
+  "K622-TOOL-001": "pass",
+  "K622-TOOL-002": "pass",
+  "K622-TOOL-003": "pass",
+  "K622-TOOL-004": "pass",
+  "K622-TOOL-005": "pass",
+  "K622-TOOL-006": "pass",
+  "K622-TOOL-007": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-22T16:01:19+09:00",
+ "seconds": 664,
+ "run_seconds": 661,
+ "web": false,
+ "base": "b28054588e488a49807ccaa1659e1fe32e0ecdcd",
+ "ref": "q/K-622",
+ "deferred": []
+}

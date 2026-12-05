@@ -1,0 +1,38 @@
+{
+ "tree": "16a5ccf550f975f232ff3019d7c0928fb4d8b31c",
+ "sha": "a8ddefa2122df6ab8b5de6a47a364a3974a41b3e",
+ "ticket": "K-257",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43893181854",
+ "rows": {
+  "K257-CV-001": "pass",
+  "K257-CV-002": "pass",
+  "K257-CV-003": "pass",
+  "K257-CV-004": "pass",
+  "K257-CV-005": "pass",
+  "K257-CV-006": "pass",
+  "K257-CV-007": "pass",
+  "K257-CV-008": "pass",
+  "K257-CV-009": "pass",
+  "K257-CV-011": "pass",
+  "K257-CV-012": "pass",
+  "K257-CV-013": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-17T00:14:39+09:00",
+ "seconds": 369,
+ "base": "9f534910cb57df7bcec53b8ba008ad91941347c2",
+ "deferred": [
+  "K257-UI-011",
+  "K257-UI-012",
+  "K257-UI-013",
+  "K257-UI-014",
+  "K257-UI-015",
+  "K257-UI-016",
+  "K257-UI-017",
+  "K257-UI-018",
+  "K257-UI-019",
+  "K257-UI-020"
+ ]
+}

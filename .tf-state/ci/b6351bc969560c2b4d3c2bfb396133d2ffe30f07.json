@@ -1,0 +1,20 @@
+{
+ "tree": "b6351bc969560c2b4d3c2bfb396133d2ffe30f07",
+ "sha": "8cd9ad30eecf1581ac3929afe79a0d927c3a604a",
+ "ticket": "K-64",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43414755044",
+ "rows": {
+  "K64-M3-01": "missing",
+  "K64-M3-02": "missing",
+  "K64-M3-03": "missing",
+  "K64-M3-04": "missing",
+  "K64-M3-05": "missing",
+  "K64-M3-06": "missing",
+  "K64-M3-07": "missing"
+ },
+ "reason": "CI が failure ／ K64-M3-01：流れていない ／ K64-M3-02：流れていない ／ K64-M3-03：流れていない ／ K64-M3-04：流れていない ／ K64-M3-05：流れていない ／ K64-M3-06：流れていない ／ K64-M3-07：流れていない",
+ "at": "2026-11-13T20:12:43+09:00",
+ "seconds": 206
+}

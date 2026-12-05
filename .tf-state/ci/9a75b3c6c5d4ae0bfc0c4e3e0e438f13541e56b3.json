@@ -1,0 +1,30 @@
+{
+ "tree": "9a75b3c6c5d4ae0bfc0c4e3e0e438f13541e56b3",
+ "sha": "74120f76832121ff019200670ffad3ebc065fa5a",
+ "ticket": "K-404",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45130860965",
+ "rows": {
+  "K404-DB-001": "missing",
+  "K404-DB-002": "missing",
+  "K404-DB-003": "missing",
+  "K404-DB-004": "missing",
+  "K404-DB-005": "missing",
+  "K404-DB-006": "missing",
+  "K404-DB-007": "missing",
+  "K404-DB-008": "missing",
+  "K404-DB-009": "missing",
+  "K404-DB-010": "missing"
+ },
+ "reason": "CI が failure ／ K404-DB-001：流れていない ／ K404-DB-002：流れていない ／ K404-DB-003：流れていない ／ K404-DB-004：流れていない ／ K404-DB-005：流れていない ／ K404-DB-006：流れていない ／ K404-DB-007：流れていない ／ K404-DB-008：流れていない ／ K404-DB-009：流れていない ／ K404-DB-010：流れていない",
+ "at": "2026-11-23T16:53:38+09:00",
+ "seconds": 1998,
+ "run_seconds": 1750,
+ "web": false,
+ "base": "a2b2d7d92458937b6415a87d3e36c4125cb460d6",
+ "ref": "t/K-404",
+ "deferred": [],
+ "target": "wfr",
+ "jobs": 3
+}

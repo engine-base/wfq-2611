@@ -1,0 +1,24 @@
+{
+ "tree": "cc01d58163832cfa2f908576f88a2c01f4c6ce9e",
+ "sha": "6b446b1fc3c1c087eaf8387d1dd6be5a7d62eeaf",
+ "ticket": "K-388",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45023777849",
+ "rows": {
+  "K388-API-001": "pass",
+  "K388-API-002": "pass",
+  "K388-API-003": "pass",
+  "K388-API-004": "pass",
+  "K388-API-005": "pass",
+  "K388-API-006": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-22T22:39:01+09:00",
+ "seconds": 3351,
+ "run_seconds": 3316,
+ "web": false,
+ "base": "0ff7a5821d2dcffedbded172255e1204ed870938",
+ "ref": "t/K-388",
+ "deferred": []
+}

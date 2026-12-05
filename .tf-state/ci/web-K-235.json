@@ -1,0 +1,19 @@
+{
+ "ticket": "K-235",
+ "sha": "b799c648695b4ac075f9c1cc5dc24d90514f7e71",
+ "ran_on": "7f4f0ff7905cc76c3dcc509ab54d19fed12ea710",
+ "by": "full",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44086615379",
+ "rows": {
+  "K235-UI-001": "pass",
+  "K235-UI-002": "pass",
+  "K235-UI-003": "pass",
+  "K235-UI-004": "pass",
+  "K235-UI-005": "pass",
+  "K235-UI-006": "pass",
+  "K235-UI-007": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-17T22:08:56+09:00"
+}
