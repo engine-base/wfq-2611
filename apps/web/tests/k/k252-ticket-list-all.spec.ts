@@ -25,6 +25,7 @@ import {
   table,
 } from "./list-mock";
 import { expectDisabled as expectHydratedDisabled } from "../_lib/hydrated";
+import { mockPriorities } from "./priorities-mock";
 
 const PATHS = ["/tickets?view=all", `/tickets?scope=${SALES}`] as const;
 // 行を押して開く詳細は、v1.0.4 で一覧の右の横の詳細から窓（features/F4/ticket-peek・K-1411）に替わった。押した後の動き・URL・幅の行は K-1411 の試験が持つ
@@ -108,6 +109,8 @@ for (const path of PATHS) {
     page,
   }) => {
     const m = await mockList(page);
+    // 優先度の選ぶ欄は会社の優先度のマスタ（GET /api/v1/ticket_priorities・K-1446）を読めたときだけ押せる（K1446-UI-009）。マスタの口を差し替える
+    await mockPriorities(page);
     await open(page, path);
     const box = page.getByRole("region", { name: "検索条件" });
     await expect(box.getByRole("searchbox", { name: "題名か番号で絞る" })).toBeEnabled();
@@ -154,7 +157,8 @@ test("K252-UI-009 幅 375・1440：本文の押せるもの（行のリンク・
     await open(page, "/tickets?view=all", w);
     await expect(rowsOf(page)).toHaveCount(50);
     const small = await page.$$eval(
-      "#k-main a[href], #k-main button:not([disabled]), #k-main input:not([type=checkbox])",
+      // 選ぶ欄（KSelect・base-ui の Select.Root）が必ず描く隠れた input（aria-hidden・tabindex=-1・1×1）は押せる物でないので数えない
+      '#k-main a[href], #k-main button:not([disabled]), #k-main input:not([type=checkbox]):not([aria-hidden="true"])',
       (els) =>
         els
           .filter((e) => {

@@ -1,6 +1,6 @@
 "use client";
 // 検索条件の帯の容れ物（K-1446・D-128.195）。URL の絞りの組（extra）と帯の部品（filter-bar.tsx）をつなぐ。一覧・カレンダー（K-1447）・ガント（K-1448）が置く。
-//   読む口：人・種別（useListNames・外枠と同じ鍵）・段（札を押したときだけ）・/me（外枠と同じ鍵）・優先度のマスタ（useTicketPriorities・作る面と同じ鍵）。
+//   読む口：人・種別（useListNames・外枠と同じ鍵）・段（札を押したときだけ）・/me（外枠と同じ鍵）・優先度のマスタ（useTicketPriorities・作る面と同じ鍵・本番の帯だけ。下絵〈onExtra 無し〉は呼ばない＝口 0 回）。
 //   状態＝すべて→stage_id と done を外す／完了以外→done=false／ほか→段の名前から stage_id。種別・担当者→並びの欄（kind_ids・assignee_ids）。優先度→priority（コンマ）。
 //   マスタに無くなった優先度の key は、マスタを読み終えたとき URL から外す（読めなかったときは外さない）。
 //   選ぶ物に無い種別・人の id は外さない（口は 0 件で返す・帯は「見つからない」の顔）。名前を読めないときは押せない形と「指定あり」（URL の id は口へ送る）
@@ -106,18 +106,31 @@ function prioritiesOf(data: unknown): FilterPriority[] {
   }));
 }
 
-/** 優先度のマスタ（作る面・詳細と同じ鍵）と、マスタに無くなった key を URL から外す */
-function usePriorityChoices(extra: ListExtra, onExtra: (next: ListExtra) => void, live: boolean) {
+interface PriorityBand {
+  master: FilterPriority[];
+  failed: boolean;
+  chosen: string[];
+}
+
+/** 優先度のマスタ（作る面・詳細と同じ鍵）と、マスタに無くなった key を URL から外す。本番の帯（onExtra あり）だけが呼ぶ */
+function usePriorityChoices(extra: ListExtra, onExtra: (next: ListExtra) => void): PriorityBand {
   const q = useTicketPriorities("tickets");
   const master = useMemo(() => prioritiesOf(q.data), [q.data]);
   const chosen = split(extra["priority"]);
   const known = q.isSuccess ? keepKnown(chosen, master) : chosen;
-  const stale = live && q.isSuccess && !sameList(known, chosen);
+  const stale = q.isSuccess && !sameList(known, chosen);
   useEffect(() => {
     if (stale) onExtra(withParams(extra, { priority: known.join(",") || null }));
   }, [stale, known, extra, onExtra]);
   return { master, failed: q.isError, chosen: known };
 }
+
+/** 下絵（onExtra 無し）の優先度：マスタの口を呼ばない（下絵の頁は口 0 回）。選んだ key は URL のまま */
+const sketchPriorities = (extra: ListExtra): PriorityBand => ({
+  master: [],
+  failed: false,
+  chosen: split(extra["priority"]),
+});
 
 export interface MilestoneChoice {
   id: string;
@@ -174,7 +187,27 @@ export interface FilterBandProps {
 
 const NOOP = () => undefined;
 
-export function FilterBand({ where, extra, onExtra, query = "", onQuery, head, groups }: FilterBandProps) {
+/** 本番の帯（onExtra あり）は優先度のマスタを読む。下絵は読まない（口 0 回） */
+export function FilterBand(props: FilterBandProps) {
+  const { onExtra, extra } = props;
+  return onExtra ? <LiveBand {...props} onExtra={onExtra} /> : <BandBody {...props} prio={sketchPriorities(extra)} />;
+}
+
+function LiveBand(props: FilterBandProps & { onExtra: (next: ListExtra) => void }) {
+  const prio = usePriorityChoices(props.extra, props.onExtra);
+  return <BandBody {...props} prio={prio} />;
+}
+
+function BandBody({
+  where,
+  extra,
+  onExtra,
+  query = "",
+  onQuery,
+  head,
+  groups,
+  prio,
+}: FilterBandProps & { prio: PriorityBand }) {
   const live = onExtra !== undefined;
   const set = onExtra ?? NOOP;
   const [q, setQ] = useState(query);
@@ -182,7 +215,6 @@ export function FilterBand({ where, extra, onExtra, query = "", onQuery, head, g
   const { people, kinds } = useListNames(live);
   const who = useQuery({ queryKey: ["me"], queryFn: me, enabled: live, ...ONCE, retryOnMount: false });
   const stage = useStagePick(extra, set, live);
-  const prio = usePriorityChoices(extra, set, live);
   const ms = useMilestoneBand(extra, set);
   const value: FilterValue = {
     stage: stageOf(extra, stage.stages),
