@@ -1,0 +1,33 @@
+{
+ "tree": "552f7ec3b9cf1b2cd2fe34ad6358264ba8301f04",
+ "sha": "ba992c86baf9ee9291b578e5cdded9fc9916cf3d",
+ "ticket": "K-255",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43862619279",
+ "rows": {
+  "K255-UI-001": "pass",
+  "K255-UI-002": "pass",
+  "K255-UI-003": "pass",
+  "K255-UI-004": "pass",
+  "K255-UI-005": "pass",
+  "K255-UI-006": "pass",
+  "K255-UI-007": "pass",
+  "K255-UI-008": "pass",
+  "K255-UI-009": "pass",
+  "K255-UI-010": "pass",
+  "K255-UI-011": "pass",
+  "K255-UI-012": "pass",
+  "K255-UI-013": "pass",
+  "K255-UI-014": "pass",
+  "K255-UI-015": "pass",
+  "K255-UI-016": "pass",
+  "K255-UI-017": "pass",
+  "K255-UI-018": "pass",
+  "K255-UI-019": "pass",
+  "K255-UI-020": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-16T21:27:32+09:00",
+ "seconds": 1651
+}

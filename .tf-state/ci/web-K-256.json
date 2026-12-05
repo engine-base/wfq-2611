@@ -1,0 +1,24 @@
+{
+ "ticket": "K-256",
+ "sha": "b4f39c850732f3c7a506e29bf3358d25cea7d672",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43895639100",
+ "rows": {
+  "K256-UI-001": "pass",
+  "K256-UI-002": "pass",
+  "K256-UI-003": "pass",
+  "K256-UI-004": "pass",
+  "K256-UI-005": "pass",
+  "K256-UI-006": "pass",
+  "K256-UI-007": "pass",
+  "K256-UI-008": "pass",
+  "K256-UI-009": "pass",
+  "K256-UI-010": "pass",
+  "K256-UI-011": "pass",
+  "K256-UI-012": "pass",
+  "K256-UI-013": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-17T00:39:05+09:00",
+ "seconds": 995
+}

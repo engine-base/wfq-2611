@@ -1,0 +1,33 @@
+{
+ "tree": "9b583d6510d42ee9572378be307d00d5f626492d",
+ "sha": "a60dfac5a59907527781b4be76098bce127b074f",
+ "ticket": "K-587",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45132817289",
+ "rows": {
+  "K587-UN-001": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-23T17:07:00+09:00",
+ "seconds": 2513,
+ "run_seconds": 1592,
+ "web": false,
+ "base": "995aeaac4d3c88697ed25cabf5ebee98d341ec29",
+ "ref": "t/K-587",
+ "deferred": [
+  "K587-UI-001",
+  "K587-UI-002",
+  "K587-UI-003",
+  "K587-UI-004",
+  "K587-UI-005",
+  "K587-UI-006",
+  "K587-UI-007",
+  "K587-UI-008",
+  "K587-UI-009",
+  "K587-UI-010",
+  "K587-UI-011"
+ ],
+ "target": "wfq",
+ "jobs": 3
+}

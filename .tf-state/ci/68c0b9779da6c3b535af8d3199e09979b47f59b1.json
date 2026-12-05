@@ -1,0 +1,26 @@
+{
+ "tree": "68c0b9779da6c3b535af8d3199e09979b47f59b1",
+ "sha": "9f2281c490fdaa615081a409666be00e5c062afa",
+ "ticket": "K-581",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45185359010",
+ "rows": {
+  "K581-API-001": "pass",
+  "K581-API-002": "pass",
+  "K581-API-003": "pass",
+  "K581-API-004": "pass",
+  "K581-API-005": "pass",
+  "K581-API-006": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-23T23:09:42+09:00",
+ "seconds": 2086,
+ "run_seconds": 2078,
+ "web": false,
+ "base": "b6212a895e66997c3695c9fe61f3a26b94aeef0c",
+ "ref": "t/K-581",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 3
+}

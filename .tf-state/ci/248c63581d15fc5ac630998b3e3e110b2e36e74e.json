@@ -1,0 +1,29 @@
+{
+ "tree": "248c63581d15fc5ac630998b3e3e110b2e36e74e",
+ "sha": "ac8577725dbb75661af7e19d093cb1332ef20c54",
+ "ticket": "K-407",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44727633552",
+ "rows": {
+  "K407-API-001": "pass",
+  "K407-API-002": "pass",
+  "K407-API-003": "pass",
+  "K407-API-004": "pass",
+  "K407-API-005": "pass",
+  "K407-API-006": "pass",
+  "K407-API-007": "pass",
+  "K407-API-008": "pass",
+  "K407-API-009": "pass",
+  "K407-API-010": "pass",
+  "K407-API-011": "failure"
+ },
+ "reason": "CI が failure ／ K407-API-011：failure",
+ "at": "2026-11-20T20:56:58+09:00",
+ "seconds": 1842,
+ "run_seconds": 1827,
+ "web": false,
+ "base": "d128159a49a5d17ae4656876dc37b7c6550e9c03",
+ "ref": "t/K-407",
+ "deferred": []
+}

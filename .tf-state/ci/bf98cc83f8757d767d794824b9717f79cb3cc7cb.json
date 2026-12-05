@@ -1,0 +1,32 @@
+{
+ "tree": "bf98cc83f8757d767d794824b9717f79cb3cc7cb",
+ "sha": "cfa3f90b6b416d76f114c8c8c9b82ad03bfbac3e",
+ "ticket": "K-582",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base-ci/wfe-2611/actions/runs/45356381589",
+ "rows": {
+  "K582-API-001": "pass",
+  "K582-API-002": "pass",
+  "K582-API-003": "pass",
+  "K582-API-004": "pass",
+  "K582-API-005": "pass",
+  "K582-API-006": "pass",
+  "K582-API-007": "pass",
+  "K582-API-008": "pass",
+  "K582-API-009": "pass",
+  "K582-API-010": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-24T18:22:25+09:00",
+ "seconds": 3407,
+ "run_seconds": 3251,
+ "web": false,
+ "base": "ad97c3b002f4ed38df8186d5e4e8aae1f3e41845",
+ "ref": "t/K-582",
+ "deferred": [],
+ "target": "wfe",
+ "jobs": 7,
+ "rerun_of": "7a4709d8715f5944d4dff7ce36c67707a7a26a03",
+ "carried": []
+}

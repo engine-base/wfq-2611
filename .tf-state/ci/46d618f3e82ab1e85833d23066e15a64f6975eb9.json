@@ -1,0 +1,24 @@
+{
+ "tree": "46d618f3e82ab1e85833d23066e15a64f6975eb9",
+ "sha": "1b1b8c14f5a7fd497f8d43749c601fddccc708b3",
+ "ticket": "K-940",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45130859409",
+ "rows": {
+  "K940-DC-001": "pass",
+  "K940-DC-002": "pass",
+  "K940-DC-003": "pass",
+  "K940-DC-004": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-23T17:12:11+09:00",
+ "seconds": 2974,
+ "run_seconds": 2864,
+ "web": false,
+ "base": "064a4819b1a7b351e73340e653139ba74ca57243",
+ "ref": "t/K-940",
+ "deferred": [],
+ "target": "wfr",
+ "jobs": 5
+}

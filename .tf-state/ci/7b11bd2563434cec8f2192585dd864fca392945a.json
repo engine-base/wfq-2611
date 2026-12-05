@@ -1,0 +1,17 @@
+{
+ "tree": "7b11bd2563434cec8f2192585dd864fca392945a",
+ "sha": "80ac209065c14804fd2ccfd2ea3333d6fdd9b337",
+ "ticket": "K-171",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43177880198",
+ "rows": {
+  "K171-DB-001": "pass",
+  "K171-DB-002": "pass",
+  "K171-DB-003": "pass",
+  "K171-DB-004": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-12T16:58:06+09:00",
+ "seconds": 631
+}

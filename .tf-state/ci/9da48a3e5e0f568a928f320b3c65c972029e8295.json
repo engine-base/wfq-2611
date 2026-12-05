@@ -1,0 +1,29 @@
+{
+ "tree": "9da48a3e5e0f568a928f320b3c65c972029e8295",
+ "sha": "14c0c282fc337dc8fde08d85f62f34d37583a34b",
+ "ticket": "K-399",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45203053175",
+ "rows": {},
+ "reason": "",
+ "at": "2026-11-24T00:33:13+09:00",
+ "seconds": 1120,
+ "run_seconds": 1108,
+ "web": false,
+ "base": "918211b2a9ee7cf06a37c3b6261ee5272812b33f",
+ "ref": "t/K-399",
+ "deferred": [
+  "K399-T1-001",
+  "K399-T1-002",
+  "K399-T1-003",
+  "K399-T1-004",
+  "K399-T1-005",
+  "K399-T1-006",
+  "K399-X-001",
+  "K399-X-002",
+  "K399-X-003"
+ ],
+ "target": "wfr",
+ "jobs": 4
+}

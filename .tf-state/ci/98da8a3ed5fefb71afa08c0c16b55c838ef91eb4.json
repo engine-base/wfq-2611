@@ -1,0 +1,32 @@
+{
+ "tree": "98da8a3ed5fefb71afa08c0c16b55c838ef91eb4",
+ "sha": "c937afa8ee9bbd1c137e6bc394f65c8a6218ed58",
+ "ticket": "K-234",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43882409618",
+ "rows": {
+  "K234-API-001": "pass",
+  "K234-API-002": "pass",
+  "K234-API-003": "pass",
+  "K234-API-004": "pass",
+  "K234-API-005": "pass",
+  "K234-API-006": "pass",
+  "K234-API-007": "pass",
+  "K234-API-008": "pass",
+  "K234-API-009": "pass",
+  "K234-API-010": "pass",
+  "K234-API-011": "pass",
+  "K234-API-012": "pass",
+  "K234-API-013": "pass",
+  "K234-API-014": "pass",
+  "K234-API-015": "pass",
+  "K234-API-016": "pass",
+  "K234-API-017": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-16T23:17:11+09:00",
+ "seconds": 608,
+ "base": "1883ea381a15956bbb0107b375d9f1bada827845",
+ "deferred": []
+}

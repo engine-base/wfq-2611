@@ -1,0 +1,27 @@
+{
+ "tree": "92377dd6323e33d3016e36cba6678f47e4c2ab16",
+ "sha": "8793741be503ec94191f85997efda0a0f57c42d0",
+ "ticket": "K-626",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45108061852",
+ "rows": {
+  "K626-PAU-001": "pass",
+  "K626-PAU-002": "pass",
+  "K626-PAU-003": "pass",
+  "K626-PAU-004": "pass",
+  "K626-PAU-005": "pass",
+  "K626-PAU-006": "pass",
+  "K626-PAU-007": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-23T13:03:58+09:00",
+ "seconds": 1342,
+ "run_seconds": 972,
+ "web": false,
+ "base": "ffb080108d98c977413589f8727cde745edd08fa",
+ "ref": "q/K-626",
+ "deferred": [],
+ "target": "wfr",
+ "jobs": 6
+}

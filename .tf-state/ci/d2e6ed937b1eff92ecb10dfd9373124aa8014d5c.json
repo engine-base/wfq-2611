@@ -1,0 +1,26 @@
+{
+ "tree": "d2e6ed937b1eff92ecb10dfd9373124aa8014d5c",
+ "sha": "3c7b08e19f17f2c7cd1bdf0bbce98d852aff2657",
+ "ticket": "K-388",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45047621436",
+ "rows": {
+  "K388-API-001": "pass",
+  "K388-API-002": "pass",
+  "K388-API-003": "pass",
+  "K388-API-004": "pass",
+  "K388-API-005": "pass",
+  "K388-API-006": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-23T02:21:01+09:00",
+ "seconds": 849,
+ "run_seconds": 829,
+ "web": false,
+ "base": "308e95a2b041a47243cd30a3a99a17485503ec8c",
+ "ref": "q/K-388",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 9
+}

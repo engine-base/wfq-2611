@@ -1,0 +1,22 @@
+{
+ "tree": "b8bd589f76ced9ca77b4cd0b25eff2c8548a3db3",
+ "sha": "3321d6142602ab3a8150ef8b55868414f9a45989",
+ "ticket": "K-644",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45059187746",
+ "rows": {
+  "K644-CI-001": "pass",
+  "K644-CI-002": "pass"
+ },
+ "reason": "CI が failure",
+ "at": "2026-11-23T04:18:30+09:00",
+ "seconds": 552,
+ "run_seconds": 512,
+ "web": false,
+ "base": "70e646eb03feb1a45b2568806b114e43e425f429",
+ "ref": "t/K-644",
+ "deferred": [],
+ "target": "wfr",
+ "jobs": 5
+}

@@ -1,0 +1,32 @@
+{
+ "tree": "275d60216c82dbc758f3e2debab70b08d1c9f7e9",
+ "sha": "485de1b3d13298d0ce611116f6ce1076459ee302",
+ "ticket": "K-379",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44643770565",
+ "rows": {
+  "K379-CI-001": "pass",
+  "K379-CI-002": "pass",
+  "K379-CI-003": "pass",
+  "K379-CI-004": "pass",
+  "K379-CI-005": "pass",
+  "K379-CI-006": "pass",
+  "K379-CI-007": "pass",
+  "K379-CI-008": "pass",
+  "K379-CI-009": "pass",
+  "K379-CI-010": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-20T09:31:38+09:00",
+ "seconds": 1283,
+ "run_seconds": 1236,
+ "web": false,
+ "base": "cee6f522e7e8e4e0d21e144ec17b4348ad37eeec",
+ "ref": "t/K-379",
+ "deferred": [
+  "K379-BRG-001",
+  "K379-BRG-002",
+  "K379-BRG-003"
+ ]
+}

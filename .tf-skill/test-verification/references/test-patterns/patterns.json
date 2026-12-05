@@ -1,0 +1,670 @@
+{
+ "_doc": "テストの型のナレッジ（機械が読むシート）。チケットは分類（categories）を書き、その分類の型を全部「テストにある」か「要らない理由」で受ける。どちらも無ければ scripts/pattern_gate.py が赤。プロジェクトで新しく出た型は、プロジェクトの足し分（test-patterns.local.json）に書き、他でも効くものはここに戻す",
+ "axes": [
+  "入力",
+  "対象の状態",
+  "時間の流れ",
+  "入口",
+  "利用者の状態",
+  "失敗",
+  "操作の揺れ",
+  "守り"
+ ],
+ "categories": {
+  "REG": "登録・本人確認",
+  "AUTH": "ログイン・セッション",
+  "RESET": "パスワードの再設定",
+  "INV": "招待・参加",
+  "PERM": "権限・役割",
+  "CRUD": "作る・直す・消す",
+  "LIST": "一覧・検索",
+  "FILE": "ファイル",
+  "MAIL": "メール・通知",
+  "PAY": "支払い・請求",
+  "EXT": "外とのつなぎ",
+  "JOB": "時間で動く処理・待ち行列",
+  "AI": "AI の実行",
+  "TOOL": "CI の台本（検査そのもの）"
+ },
+ "patterns": [
+  {
+   "id": "TP-REG-01",
+   "category": "REG",
+   "axis": "対象の状態",
+   "branch": "登録が確定する時点（保留 → 確定）",
+   "expect": "どの操作で確定するかを書き、確定する前と後で何ができるかを分ける",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-REG-02",
+   "category": "REG",
+   "axis": "時間の流れ",
+   "branch": "確認のリンクの期限が切れてから開く",
+   "expect": "期限切れの画面と、やり直しの案内。申し込みは使えない",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-REG-03",
+   "category": "REG",
+   "axis": "時間の流れ",
+   "branch": "確定した後に、同じ確認のリンクをもう一度開く",
+   "expect": "「登録は済んでいます」とログインへの案内。二重に作らない",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-REG-04",
+   "category": "REG",
+   "axis": "時間の流れ",
+   "branch": "送り直した後に、前のリンクを開く",
+   "expect": "前のリンクは使えず、新しいメールのリンクへ案内",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-REG-05",
+   "category": "REG",
+   "axis": "入口",
+   "branch": "確認のリンクを別の端末・別のブラウザで開く",
+   "expect": "決めたとおり（確定できる／できない）に動く",
+   "levels": "中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-REG-06",
+   "category": "REG",
+   "axis": "利用者の状態",
+   "branch": "ログイン中・別のアカウントでログイン中に、登録の画面や確認のリンクを開く",
+   "expect": "勝手にアカウントを切り替えない。今のアカウントへの案内か、ログアウトの案内",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-REG-07",
+   "category": "REG",
+   "axis": "守り",
+   "branch": "登録済みのメールで登録する",
+   "expect": "登録の有無を余計に見せない文言（ログインか再設定の案内だけ）",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-REG-08",
+   "category": "REG",
+   "axis": "入力",
+   "branch": "メールの大文字小文字・前後の空白・全角",
+   "expect": "正規化して同じ人として扱う",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-REG-09",
+   "category": "REG",
+   "axis": "入力",
+   "branch": "漏れたことのあるパスワード",
+   "expect": "弾く。照合先が落ちたときの扱い（止める／通して記録）を決めて書く",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-REG-10",
+   "category": "REG",
+   "axis": "入力",
+   "branch": "パスワードの長さの境目の両側",
+   "expect": "短い側は弾き、境目は通す",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-REG-11",
+   "category": "REG",
+   "axis": "守り",
+   "branch": "同じ所から短い時間に何度も登録する",
+   "expect": "回数の上限で止め、待つ時間を出す",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-REG-12",
+   "category": "REG",
+   "axis": "操作の揺れ",
+   "branch": "同じメールで同時に 2 回・2 回押し",
+   "expect": "申し込みは 1 つ・メールは 1 通",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-REG-13",
+   "category": "REG",
+   "axis": "対象の状態",
+   "branch": "同意した規約の版と時刻",
+   "expect": "残る。規約が変わったら次のログインで同意し直す",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-REG-14",
+   "category": "REG",
+   "axis": "守り",
+   "branch": "DB とログにパスワード・リンクの手がかりが平文で残らない",
+   "expect": "パスワードは包む・手がかりはハッシュだけ・ログに出さない",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-AUTH-01",
+   "category": "AUTH",
+   "axis": "守り",
+   "branch": "誤ったパスワードと、無いメール",
+   "expect": "同じ返事・同じくらいの時間（登録の有無を見せない）",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-AUTH-02",
+   "category": "AUTH",
+   "axis": "守り",
+   "branch": "続けて失敗する",
+   "expect": "回数の上限・待ち時間。本人は再設定で戻れる",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-AUTH-03",
+   "category": "AUTH",
+   "axis": "時間の流れ",
+   "branch": "2 段階のコードの期限切れ・使い回し・誤り",
+   "expect": "どれも通さない。使い回しは 1 回目だけ",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-AUTH-04",
+   "category": "AUTH",
+   "axis": "利用者の状態",
+   "branch": "セッションが切れた・長く入っていない状態で操作する・戻ってくる",
+   "expect": "ログインへ案内し、入り直したら元の画面へ。書きかけは失わない",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-AUTH-05",
+   "category": "AUTH",
+   "axis": "入口",
+   "branch": "ログアウトした後に、戻る・ブックマークで中の画面を開く",
+   "expect": "中は見えず、ログインへ",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-AUTH-06",
+   "category": "AUTH",
+   "axis": "時間の流れ",
+   "branch": "パスワードを変えた・端末を外した",
+   "expect": "ほかのセッションが切れる",
+   "levels": "単体・中間",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-AUTH-07",
+   "category": "AUTH",
+   "axis": "時間の流れ",
+   "branch": "本人確認の取り直し（大事な操作の前）の期限",
+   "expect": "期限を過ぎたらもう一度確かめる",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-AUTH-08",
+   "category": "AUTH",
+   "axis": "守り",
+   "branch": "ログインの後に戻す先が外の道",
+   "expect": "外へは飛ばさず、中の道だけに戻す",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-AUTH-09",
+   "category": "AUTH",
+   "axis": "利用者の状態",
+   "branch": "国・端末が変わった",
+   "expect": "決めたとおりに切る／記録する",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-RESET-01",
+   "category": "RESET",
+   "axis": "守り",
+   "branch": "無いメールで再設定を頼む",
+   "expect": "同じ返事（登録の有無を見せない）",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-RESET-02",
+   "category": "RESET",
+   "axis": "時間の流れ",
+   "branch": "再設定のリンクの期限切れ・使い終わった・新しく頼んだ後の前のリンク",
+   "expect": "どれも使えず、頼み直しの案内",
+   "levels": "単体・中間",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-RESET-03",
+   "category": "RESET",
+   "axis": "時間の流れ",
+   "branch": "再設定した",
+   "expect": "ほかのセッションが切れる",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-INV-01",
+   "category": "INV",
+   "axis": "時間の流れ",
+   "branch": "招待の期限切れ・取り消し・使い終わった招待を開く",
+   "expect": "参加できず、理由と次の一手",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-INV-02",
+   "category": "INV",
+   "axis": "利用者の状態",
+   "branch": "招待されたメールと違うアカウントでログイン中に開く",
+   "expect": "勝手に参加させない。どちらのアカウントで入るかの案内",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-INV-03",
+   "category": "INV",
+   "axis": "対象の状態",
+   "branch": "既にメンバーの人が開く",
+   "expect": "二重に参加させず、その会社へ案内",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-INV-04",
+   "category": "INV",
+   "axis": "時間の流れ",
+   "branch": "招待した人が権限を失った・抜けた後に開く",
+   "expect": "決めたとおり（使える／使えない）",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-INV-05",
+   "category": "INV",
+   "axis": "操作の揺れ",
+   "branch": "同じ人を 2 回招待する",
+   "expect": "招待は 1 つ（前のものの扱いを決めて書く）",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-PERM-01",
+   "category": "PERM",
+   "axis": "利用者の状態",
+   "branch": "役が合わない人",
+   "expect": "画面に見えない・押せない。口は 403 で、副作用は起きない",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-PERM-02",
+   "category": "PERM",
+   "axis": "時間の流れ",
+   "branch": "権限を外した直後に、開いていた画面で押す",
+   "expect": "口で止まる（画面の表示に頼らない）",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-PERM-03",
+   "category": "PERM",
+   "axis": "守り",
+   "branch": "他の会社の ID を直接指定する",
+   "expect": "見つからない扱い（403／404）で、中身は返らない",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-PERM-04",
+   "category": "PERM",
+   "axis": "守り",
+   "branch": "一覧・数・検索",
+   "expect": "他の会社や見えないものが件数にも混ざらない",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-PERM-05",
+   "category": "PERM",
+   "axis": "時間の流れ",
+   "branch": "権限を付けた直後",
+   "expect": "入り直さなくても効く（または効く時点を書く）",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-CRUD-01",
+   "category": "CRUD",
+   "axis": "操作の揺れ",
+   "branch": "2 人が同時に直す",
+   "expect": "後の人の保存は版のずれとして止め、どちらも失わない",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-CRUD-02",
+   "category": "CRUD",
+   "axis": "時間の流れ",
+   "branch": "消したものを古いリンクで開く・直す",
+   "expect": "見つからない（消された・移された）の画面",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-CRUD-03",
+   "category": "CRUD",
+   "axis": "時間の流れ",
+   "branch": "消す → 戻す、子のあるものを消す",
+   "expect": "子の扱いを決めて書き、そのとおり",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-CRUD-04",
+   "category": "CRUD",
+   "axis": "操作の揺れ",
+   "branch": "2 回押し",
+   "expect": "1 つしかできない（冪等キー）",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-CRUD-05",
+   "category": "CRUD",
+   "axis": "失敗",
+   "branch": "保存の途中で失敗",
+   "expect": "途中まで残らない（全部戻る）",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-CRUD-06",
+   "category": "CRUD",
+   "axis": "入口",
+   "branch": "書きかけで戻る・再読み込み・セッション切れ",
+   "expect": "書きかけが失われない",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-LIST-01",
+   "category": "LIST",
+   "axis": "対象の状態",
+   "branch": "0 件・1 件・ページの境目の件数",
+   "expect": "空の画面・境目で抜けも重なりも無い",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-LIST-02",
+   "category": "LIST",
+   "axis": "対象の状態",
+   "branch": "並び替えの値が同じものが多い",
+   "expect": "ページをまたいでも並びが揺れない",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-LIST-03",
+   "category": "LIST",
+   "axis": "入口",
+   "branch": "絞り込みの組み合わせを URL で開き直す・共有する",
+   "expect": "同じ結果が出る",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-LIST-04",
+   "category": "LIST",
+   "axis": "入力",
+   "branch": "表記ゆれ・記号・とても長い語で探す",
+   "expect": "正規化して探し、落ちない",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-FILE-01",
+   "category": "FILE",
+   "axis": "入力",
+   "branch": "大きさの上限・0 バイト",
+   "expect": "上限で止め、理由を出す",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-FILE-02",
+   "category": "FILE",
+   "axis": "守り",
+   "branch": "拡張子と中身の種類が違う",
+   "expect": "中身で見分けて止める",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-FILE-03",
+   "category": "FILE",
+   "axis": "入力",
+   "branch": "名前（日本語・記号・とても長い・同じ名前）",
+   "expect": "化けず、上書きの扱いを決めて書く",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-FILE-04",
+   "category": "FILE",
+   "axis": "失敗",
+   "branch": "上げる途中で切れた・同時に上げる",
+   "expect": "半端なファイルが残らない",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-FILE-05",
+   "category": "FILE",
+   "axis": "守り",
+   "branch": "他の人のファイルの URL を直接開く",
+   "expect": "見えない（期限つきの URL・権限の確認）",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-MAIL-01",
+   "category": "MAIL",
+   "axis": "失敗",
+   "branch": "送れなかった",
+   "expect": "送れたと嘘をつかず、送り直せる",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-MAIL-02",
+   "category": "MAIL",
+   "axis": "操作の揺れ",
+   "branch": "同じ知らせが二重に出る",
+   "expect": "1 通だけ",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-MAIL-03",
+   "category": "MAIL",
+   "axis": "守り",
+   "branch": "本文",
+   "expect": "秘密や他人の情報を入れない。リンクは期限つき",
+   "levels": "単体",
+   "source": "OWASP ASVS（認証・セッション）"
+  },
+  {
+   "id": "TP-PAY-01",
+   "category": "PAY",
+   "axis": "入力",
+   "branch": "金額の端数",
+   "expect": "決めた丸め方（例：税は請求書ごと・税率ごとに 1 回）",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-PAY-02",
+   "category": "PAY",
+   "axis": "操作の揺れ",
+   "branch": "二重の請求・入金の二重記録",
+   "expect": "1 回だけ",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-PAY-03",
+   "category": "PAY",
+   "axis": "時間の流れ",
+   "branch": "プランを月の途中で変える",
+   "expect": "決めた計算どおり",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-PAY-04",
+   "category": "PAY",
+   "axis": "守り",
+   "branch": "外の決済の通知",
+   "expect": "署名を確かめ、順番が逆に届いても壊れない",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-EXT-01",
+   "category": "EXT",
+   "axis": "失敗",
+   "branch": "外のサービスが落ちた・遅い・時間切れ",
+   "expect": "止めるか通すかを決めて書き、そのとおり。通すなら記録して知らせる",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-EXT-02",
+   "category": "EXT",
+   "axis": "失敗",
+   "branch": "外が想定外の形を返す",
+   "expect": "落ちずに失敗として扱う",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-EXT-03",
+   "category": "EXT",
+   "axis": "操作の揺れ",
+   "branch": "同じ通知が 2 回届く",
+   "expect": "1 回分だけ反映",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-JOB-01",
+   "category": "JOB",
+   "axis": "失敗",
+   "branch": "途中で止まった・再起動・やり直し",
+   "expect": "二重にならず、続きから",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-JOB-02",
+   "category": "JOB",
+   "axis": "時間の流れ",
+   "branch": "日付の変わり目・月末・タイムゾーン",
+   "expect": "決めた時刻の扱い（保存は世界標準時・表示は現地）どおり",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-JOB-03",
+   "category": "JOB",
+   "axis": "時間の流れ",
+   "branch": "処理の途中で対象が消えた",
+   "expect": "落ちずに飛ばして記録",
+   "levels": "単体",
+   "source": "OWASP Testing Guide"
+  },
+  {
+   "id": "TP-AI-01",
+   "category": "AI",
+   "axis": "守り",
+   "branch": "外に出す前",
+   "expect": "人の承認が無ければ出さない",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-AI-02",
+   "category": "AI",
+   "axis": "利用者の状態",
+   "branch": "止める・取り下げ・PC が閉じている",
+   "expect": "止まった理由と次の一手を出す",
+   "levels": "単体・中間",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-AI-03",
+   "category": "AI",
+   "axis": "守り",
+   "branch": "利用量の上限を越えた",
+   "expect": "止めて、いつ戻るかを出す",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-AI-04",
+   "category": "AI",
+   "axis": "失敗",
+   "branch": "予期しない出力（とても長い・空・形が違う）",
+   "expect": "落ちずに失敗として扱う",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-TOOL-01",
+   "category": "TOOL",
+   "axis": "入力",
+   "branch": "日本語の名前のファイル",
+   "expect": "検査の台本が読み落とさない（git ls-files は -z で読む）",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-TOOL-02",
+   "category": "TOOL",
+   "axis": "守り",
+   "branch": "検査が何も見ていないのに緑",
+   "expect": "自己試験でわざと壊し、赤になるのを見る",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  },
+  {
+   "id": "TP-TOOL-03",
+   "category": "TOOL",
+   "axis": "失敗",
+   "branch": "容れ物の中と手元で設定・証明書・版が違う",
+   "expect": "同じ結果になる（違いは設定で吸収して書く）",
+   "levels": "単体",
+   "source": "あるプロジェクト 2026-11-04"
+  }
+ ]
+}

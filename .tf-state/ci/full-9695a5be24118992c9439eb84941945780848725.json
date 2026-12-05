@@ -1,0 +1,46 @@
+{
+ "tree": "9695a5be24118992c9439eb84941945780848725",
+ "sha": "f7663df64ab1c365c2ac70c9da6d95dc846a7b46",
+ "scope": "full",
+ "stage": "c/PM-shard",
+ "leaves": [
+  "K-1304"
+ ],
+ "ok": false,
+ "conclusion": "failure",
+ "url": "https://github.com/engine-base-ci/wfe-2611/actions/runs/45801811744",
+ "rows": {
+  "K1304-CI-001": "missing",
+  "K1304-CI-002": "missing",
+  "K1304-CI-003": "missing",
+  "K1304-CI-004": "missing",
+  "K1304-CI-005": "missing",
+  "K1304-CI-006": "missing",
+  "K1304-CI-007": "missing",
+  "K1304-CI-008": "missing",
+  "K1304-CI-009": "missing",
+  "K1304-CI-010": "missing",
+  "K1304-CI-011": "missing",
+  "K1304-CI-012": "missing"
+ },
+ "red_by": {
+  "K-1304": [
+   "K1304-CI-001：流れていない",
+   "K1304-CI-002：流れていない",
+   "K1304-CI-003：流れていない",
+   "K1304-CI-004：流れていない",
+   "K1304-CI-005：流れていない",
+   "K1304-CI-006：流れていない",
+   "K1304-CI-007：流れていない",
+   "K1304-CI-008：流れていない",
+   "K1304-CI-009：流れていない",
+   "K1304-CI-010：流れていない",
+   "K1304-CI-011：流れていない",
+   "K1304-CI-012：流れていない"
+  ]
+ },
+ "at": "2026-11-26T19:46:15+09:00",
+ "run_seconds": 1002,
+ "web": true,
+ "ref": "i/PM-shard"
+}

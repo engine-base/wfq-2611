@@ -1,0 +1,17 @@
+{
+ "tree": "69282832186169e80bea65b789945344df1982fd",
+ "sha": "9a79cd4713708de884f505d8cafbb0ee883106c0",
+ "ticket": "K-185",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43352218866",
+ "rows": {
+  "K185-CS-001": "pass",
+  "K185-CS-002": "pass",
+  "K185-CS-003": "pass",
+  "K185-CS-004": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-13T11:33:32+09:00",
+ "seconds": 410
+}

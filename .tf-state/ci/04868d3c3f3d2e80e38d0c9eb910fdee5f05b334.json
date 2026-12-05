@@ -1,0 +1,22 @@
+{
+ "tree": "04868d3c3f3d2e80e38d0c9eb910fdee5f05b334",
+ "sha": "6e6fb579e0e015df0b0e6d892c08f8d85abd5df0",
+ "ticket": "K-425",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44710262372",
+ "rows": {
+  "K425-DC-001": "pass",
+  "K425-DC-002": "pass",
+  "K425-DC-003": "pass",
+  "K425-DC-004": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-20T18:58:58+09:00",
+ "seconds": 2152,
+ "run_seconds": 2149,
+ "web": false,
+ "base": "7ebbec42e4ef1f5198646335ad0e92e3c06049b4",
+ "ref": "q/K-425",
+ "deferred": []
+}

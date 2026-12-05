@@ -1,0 +1,17 @@
+{
+ "tree": "252cc9da162b7905cdc0210aa6d42be7fb5376ba",
+ "sha": "0071a55208562f477498b2cf75e11529c5a247c0",
+ "ticket": "K-171",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43177301138",
+ "rows": {
+  "K171-DB-001": "missing",
+  "K171-DB-002": "missing",
+  "K171-DB-003": "missing",
+  "K171-DB-004": "missing"
+ },
+ "reason": "CI が failure ／ JUnit の記録に testcase が 1 つも無い（workflow が記録を出していない） ／ K171-DB-001：流れていない ／ K171-DB-002：流れていない ／ K171-DB-003：流れていない ／ K171-DB-004：流れていない",
+ "at": "2026-11-12T16:46:48+09:00",
+ "seconds": 230
+}

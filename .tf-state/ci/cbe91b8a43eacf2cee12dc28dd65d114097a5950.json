@@ -1,0 +1,33 @@
+{
+ "tree": "cbe91b8a43eacf2cee12dc28dd65d114097a5950",
+ "sha": "c03fe9f6b6a3270d3dfa3b357da5d4a1c4366610",
+ "ticket": "K-376",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44493973293",
+ "rows": {
+  "K376-GL-001": "pass",
+  "K376-GL-002": "pass",
+  "K376-GL-003": "pass",
+  "K376-GL-004": "pass",
+  "K376-GL-005": "pass",
+  "K376-GL-006": "pass",
+  "K376-GL-007": "pass",
+  "K376-GL-008": "pass",
+  "K376-GL-009": "pass",
+  "K376-GL-010": "pass",
+  "K376-GL-011": "pass",
+  "K376-GL-012": "pass",
+  "K376-GL-013": "pass",
+  "K376-GL-014": "pass",
+  "K376-GL-018": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-19T18:29:20+09:00",
+ "seconds": 1138,
+ "run_seconds": 1132,
+ "web": false,
+ "base": "bf71aedab3bb9bde6f41fc4fe1895251b354161a",
+ "ref": "t/K-376",
+ "deferred": []
+}

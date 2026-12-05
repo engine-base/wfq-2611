@@ -1,0 +1,17 @@
+{
+ "ticket": "K-342",
+ "sha": "cd40d681c6e8e692a853be3ba893552abd542e65",
+ "ran_on": "cd40d681c6e8e692a853be3ba893552abd542e65",
+ "tree": "87c94687cf9a003e358c2fd6f900a0d5ecabe132",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44455471269",
+ "rows": {
+  "K342-UI-001": "pass"
+ },
+ "reason": "",
+ "conclusion": "success",
+ "web": true,
+ "at": "2026-11-19T13:43:48+09:00",
+ "seconds": 2535,
+ "run_seconds": 2515
+}

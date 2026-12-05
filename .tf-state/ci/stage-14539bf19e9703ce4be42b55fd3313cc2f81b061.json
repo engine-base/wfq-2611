@@ -1,0 +1,6873 @@
+{
+ "tree": "14539bf19e9703ce4be42b55fd3313cc2f81b061",
+ "sha": "869e0d847a72585091e32228fe3b465d044dedf4",
+ "scope": "stage",
+ "stage": "c/v1.0.5-ci-stage",
+ "leaves": [
+  "K-1500"
+ ],
+ "ok": false,
+ "conclusion": "failure",
+ "url": "https://github.com/engine-base-ci/wfe-2611/actions/runs/47450589829",
+ "rows": {
+  "K1500-SS-001": "pass",
+  "K1500-SS-002": "pass",
+  "K1500-SS-003": "pass",
+  "K1500-SS-004": "pass",
+  "K1500-SS-005": "pass",
+  "K1500-SS-006": "pass",
+  "K1500-SS-007": "pass",
+  "K1500-SS-008": "pass",
+  "K1500-SS-009": "pass",
+  "K1500-SS-010": "pass",
+  "K1500-SS-011": "pass",
+  "K1500-SS-012": "pass",
+  "K1500-SS-013": "pass",
+  "K1500-SS-014": "pass",
+  "K1500-SS-015": "pass",
+  "K1500-SS-016": "pass",
+  "K1500-SS-017": "pass",
+  "K1500-SS-018": "pass"
+ },
+ "red_by": {},
+ "outside": [
+  "k/k569-items.spec.ts K569-UI-005 必須が空で「作る」：支払期日「支払期日を選んでください」・PJコード「PJコードを選んでください」が欄の下に出て、送る値は出ず、最初の誤りの欄にキーボードの場所があり、値を入れるとその欄の赤い字が消える：failure"
+ ],
+ "failed_steps": [
+  "static › G44 部品の弱点（本番で使う部品に high 以上の弱点が無い）",
+  "web (pull-6) › G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+  "web-report › 取りに行って流した G48・G59 を合わせ、記録して照らす（並びのどの番号にも結果がちょうど 1 つ・試験の集合が並びと同じ・G48 が赤なら記録しない・K-1304）"
+ ],
+ "skipped_jobs": [
+  "task-gate",
+  "auto-merge"
+ ],
+ "at": "2026-12-05T09:14:23+09:00",
+ "run_seconds": 1100,
+ "target": "wfe",
+ "jobs": [
+  {
+   "name": "static",
+   "conclusion": "failure",
+   "databaseId": 145451045779,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "G0 チケットの CI の範囲（変えたファイル → 依存の地図 → 流す組と試験・K-107）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面の試験の組の分け方（置き場の変数 WEB_SHARDS・無ければ 1＝今と同じ 1 組・K-1304）",
+     "conclusion": "success"
+    },
+    {
+     "name": "spec の重い段（G57・G65）の組の分け方（置き場の変数 SPEC_SHARDS・無ければ 1＝今と同じ spec の組・K-1307）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G1 lint",
+     "conclusion": "success"
+    },
+    {
+     "name": "G2 type check",
+     "conclusion": "success"
+    },
+    {
+     "name": "G5 auth.uid() 検出 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G7 import 境界検査 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G8 Open Core ee/ 検出",
+     "conclusion": "success"
+    },
+    {
+     "name": "G9 ポータビリティ台帳の整合",
+     "conclusion": "success"
+    },
+    {
+     "name": "G10 動的クエリの文字列連結禁止 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G11 OpenAPI 破壊的変更検出",
+     "conclusion": "success"
+    },
+    {
+     "name": "G13 env 整合",
+     "conclusion": "success"
+    },
+    {
+     "name": "G14 AC validator（4-tier）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G16 関門C1 ネットワークの迂回検出 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G17 関門C2 永続化の迂回検出 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G18 関門C3 モデル呼び出しの迂回検出",
+     "conclusion": "success"
+    },
+    {
+     "name": "G19 関門C4 ファイルの迂回検出",
+     "conclusion": "success"
+    },
+    {
+     "name": "G20 関門C5 プロセス起動の迂回検出 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G21 関門C6 通知の迂回検出",
+     "conclusion": "success"
+    },
+    {
+     "name": "G22 関門C7 決済の迂回検出 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G23 関門C8 秘密の迂回検出 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G24 動的呼び出し禁止 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G25 関門例外台帳の整合",
+     "conclusion": "success"
+    },
+    {
+     "name": "G26 チケットの触る関門の宣言",
+     "conclusion": "success"
+    },
+    {
+     "name": "G27 画面の route の生成物が最新（flow.json → apps/web/lib/routes.ts）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G28 実ブラウザで押した証拠（操作要素 1 つ＝1 行。行 ID を名前に持つ Playwright が通っている）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G39 外へ出る口の宛先（apps/bridge・apps/web の fetch は Kaname か Bridge の口だけ・関門 C1 の例外 X-009／X-010 の代替統制） [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G40 ゼロトラストの決まり（設計の赤 0・実装の残りが記録より増えない） [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G41 権限の試験（契約の全 API で、役が合わない人・ログインしていない人を止め、副作用に届かせない） [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G42 契約の外の道すじが無い（登録した道すじ＝契約） [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G43 秘密の混入（鍵・トークン・秘密鍵・パスワード入りの DB の URL・.env） [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G44 部品の弱点（本番で使う部品に high 以上の弱点が無い）",
+     "conclusion": "failure"
+    },
+    {
+     "name": "G45 Kaname を作るためのチケットの形（番号・親子 3 段・区画・決定 ID・先に要るもの）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G35 有限資源の静的検査（G-16：関門外の生クライアント・タイムアウト無し・冪等キー無しの書込）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G66 コミットの名義がチームの物（本線との差分のコミットの author のメールのドメイン・K-206）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面の型の確かめ（next typegen ＋ tsc・web=defer の回も画面の組み立ての型は流す。web=run の回は web の組の next build が同じ型を見る・K-631）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web-build",
+   "conclusion": "success",
+   "databaseId": 145451046215,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run echo \"KANAME_API_LOG=$RUNNER_TEMP/api.log\" >> \"$GITHUB_ENV\"",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web build:test && rm -rf apps/web/.next-prod/cache",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "unit-2",
+   "conclusion": "success",
+   "databaseId": 145452908036,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G3.2 単体の試験の 2 組目（自分の DB の上で。coverage の閾値は合わせた後に当てる）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "unit-3",
+   "conclusion": "success",
+   "databaseId": 145452908057,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G3.3 単体の試験の 3 組目（自分の DB の上で。coverage の閾値は合わせた後に当てる）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "unit-5",
+   "conclusion": "success",
+   "databaseId": 145452908108,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G3.5 単体の試験の 5 組目（自分の DB の上で。coverage の閾値は合わせた後に当てる）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "unit-4",
+   "conclusion": "success",
+   "databaseId": 145452908157,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G3.4 単体の試験の 4 組目（自分の DB の上で。coverage の閾値は合わせた後に当てる）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "spec-2",
+   "conclusion": "success",
+   "databaseId": 145452908232,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "本線との分かれ目を出す（spec の段が自分で・static を待たない・G61 が読む・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G56 取り込む順（depends_on の実装が先に枝にある・K-94）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "unit-6",
+   "conclusion": "success",
+   "databaseId": 145452908269,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G3.6 単体の試験の 6 組目（自分の DB の上で。coverage の閾値は合わせた後に当てる）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "spec-3",
+   "conclusion": "success",
+   "databaseId": 145452908312,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "本線との分かれ目を出す（spec の段が自分で・static を待たない・G61 が読む・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G67 画面のクラスが CSS に在る・外枠の決まりを本文で使わない（台帳は減らすだけ・K-214）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "spec (g65-1)",
+   "conclusion": "success",
+   "databaseId": 145452908327,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "本線との分かれ目を出す（spec の段が自分で・static を待たない・G61 が読む・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G57.p チケットの CI の範囲の台本の試験（K-107）（分けた組 g57・K-1307）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "G65.p CI の形の試験（DB は組の中で・重い検査もチケットの範囲だけ・JUnit の記録・K-172／組ごとの Linux の VM・K-173）（G65 の並びを SPEC_SHARDS の数に分けた 1 組・K-1307）",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "spec",
+   "conclusion": "success",
+   "databaseId": 145452908367,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "本線との分かれ目を出す（spec の段が自分で・static を待たない・G61 が読む・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "チケットの Python の試験（tests: の .py を JUnit に・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "spec の重い段（G57・G65）の組の分け方（spec の組が自分で・static を待たない・K-1307）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G27 層の棚卸し（G21）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G28 正本 ↔ tickets の参照整合（qa-ladder validate）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G29 エラー一覧 E1〜E9（引数を省かない）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G30 スキル一式 SK1〜SK6",
+     "conclusion": "success"
+    },
+    {
+     "name": "G31 テスト計画の整合 TV1〜TV8",
+     "conclusion": "success"
+    },
+    {
+     "name": "G37 デザインのトークンと新しい部品（正本どおり・明るい／暗いのコントラスト AA・生の値 D1〜D4・部品の値 D5・文字の段 D6／D7・プレビュー）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G38 生成物が全部最新（作り手を全部回して、中身が変わる生成物・落ちる作り手・目録に無い生成物を赤にする・D-128.123）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G46 使っている部品が技術の選定の記録と合う（package.json と selected-stack.json の packages を 1 対 1・D-128.123）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G47 書いた検査が CI から回る・検査の自己試験（ci_wiring_gate・エラーの参照・自己試験・D-128.123）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G51 利用者の流れと DB の表の目録（行為はどれも 1 つの流れ・表はどれも目録に・凍結の表をコードが使わない・D-128.126・D-128.127）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G53 試験はどれも 1 つのチケットに属する（単体の試験・実ブラウザの試験・口ごとの権限の試験の持ち主・D-128.140）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G54 決定のトレース（決定ログの決めたことが導出物から逆引きできる・T1〜T12。手で流していたのを CI に入れた・D-128.147）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G55 No Ticket, No Commit（コミットにチケットの番号・D-128.147・K-47）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G62 CI の無駄を止める台本の試験（範囲の表の spec・層の棚卸しの elsewhere・部品の出た日の記録・K-156）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G57 チケットの CI の範囲の台本の試験（K-107）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "G60 決める人の決定の行が、決める人への問い合わせの答えの記録と結びつく（130 番の決定から照らす・129 番までは答えの記録が無いので外す・K-103・L-014）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G63 決める人の答えの記録は和で移す（前の版にあった答えを落としていない・比べる版が読めない・無いなら赤・K-146）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G64 着手前のチケットの期待結果は起きる結果で・別のチケットに回した機能はそれまでの間を書く（K13・K14・K-146・D-129.52）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G65 CI の形の試験（DB は組の中で・重い検査もチケットの範囲だけ・JUnit の記録・K-172／組ごとの Linux の VM・K-173）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "G68 画面のチケットに正のモック（突き合わせの組）・組の持ち主と両向き（台帳は減らすだけ・K-215・D-143.5）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G69 キャンバスとの突き合わせの設定（段 1 の組・要る要素と値・入れた組は外せず弱められない・入っていない組の数と持ち主が取り込み済みなのに入っていない組・自己試験と K-216 の試験は G65・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G71 キャンバスの値が正本の段（色・書体・角丸・文字）・幅の台帳は減らすだけ・台帳の形と作り手の流し直し（K-254）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G72 画面の CSS の生の長さ（大きさ・余白・間・行の高さ・影・枠の太さが正本のトークンを通る・D8・台帳は減らすだけ・K-261）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G74 共通の台帳の本体に葉が直に行を足さない（足す分は葉ごとのファイル .d・猶予の台帳は減らすだけ・K-1112）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G75 写しの検出（同じ 6 行が 2 つ以上のファイルに無い・わざと分ける物とまとめるまでの猶予は台帳 ci/dup-ledger.md の理由つきの行だけ・K-1325）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G61 試験の結果の欄の PASS は CI の記録から書いたものだけ（手で書いた PASS は赤・印の無い古い PASS は台帳に載った行だけ・台帳は減らすだけ・K-143・D-129.51）",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "spec (g65-3)",
+   "conclusion": "success",
+   "databaseId": 145452908440,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "本線との分かれ目を出す（spec の段が自分で・static を待たない・G61 が読む・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G57.p チケットの CI の範囲の台本の試験（K-107）（分けた組 g57・K-1307）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "G65.p CI の形の試験（DB は組の中で・重い検査もチケットの範囲だけ・JUnit の記録・K-172／組ごとの Linux の VM・K-173）（G65 の並びを SPEC_SHARDS の数に分けた 1 組・K-1307）",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "spec (g57)",
+   "conclusion": "success",
+   "databaseId": 145452908459,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "本線との分かれ目を出す（spec の段が自分で・static を待たない・G61 が読む・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G57.p チケットの CI の範囲の台本の試験（K-107）（分けた組 g57・K-1307）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G65.p CI の形の試験（DB は組の中で・重い検査もチケットの範囲だけ・JUnit の記録・K-172／組ごとの Linux の VM・K-173）（G65 の並びを SPEC_SHARDS の数に分けた 1 組・K-1307）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "spec (g65-2)",
+   "conclusion": "success",
+   "databaseId": 145452908525,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "本線との分かれ目を出す（spec の段が自分で・static を待たない・G61 が読む・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G57.p チケットの CI の範囲の台本の試験（K-107）（分けた組 g57・K-1307）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "G65.p CI の形の試験（DB は組の中で・重い検査もチケットの範囲だけ・JUnit の記録・K-172／組ごとの Linux の VM・K-173）（G65 の並びを SPEC_SHARDS の数に分けた 1 組・K-1307）",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "unit-1",
+   "conclusion": "success",
+   "databaseId": 145452908749,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G3.1 単体の試験の 1 組目（自分の DB の上で。coverage の閾値は合わせた後に当てる）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "database",
+   "conclusion": "success",
+   "databaseId": 145452908995,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G58 migration の lint（Squawk・変えた・足した migration だけ・K-107）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G4 RLS 全テーブル有効 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G6 テナント文脈の網羅 [CRITICAL]",
+     "conclusion": "success"
+    },
+    {
+     "name": "G12 実Postgresでmigration+seed適用",
+     "conclusion": "success"
+    },
+    {
+     "name": "G33 RLS の場合表（access-matrix.json 全行）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G34 EARS → test の対応（mapping の test が全部存在）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G36 契約 fuzz（Schemathesis・openapi.yaml・作った口を本物の DB の上で叩く。答えの形の元の DB の列の書き出しも確かめる）",
+     "conclusion": "success"
+    },
+    {
+     "name": "準備の時間切れを見分ける（Hook timed out の赤を 1 行で出す・K-193）",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-6)",
+   "conclusion": "failure",
+   "databaseId": 145452909553,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "failure"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-10)",
+   "conclusion": "success",
+   "databaseId": 145452909572,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-1)",
+   "conclusion": "success",
+   "databaseId": 145452909583,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-30)",
+   "conclusion": "success",
+   "databaseId": 145452909586,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-7)",
+   "conclusion": "success",
+   "databaseId": 145452909644,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-28)",
+   "conclusion": "success",
+   "databaseId": 145452909653,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-19)",
+   "conclusion": "success",
+   "databaseId": 145452909690,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-9)",
+   "conclusion": "success",
+   "databaseId": 145452909697,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-14)",
+   "conclusion": "success",
+   "databaseId": 145452909705,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-27)",
+   "conclusion": "success",
+   "databaseId": 145452909711,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-26)",
+   "conclusion": "success",
+   "databaseId": 145452909717,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-20)",
+   "conclusion": "success",
+   "databaseId": 145452909729,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-24)",
+   "conclusion": "success",
+   "databaseId": 145452909733,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-2)",
+   "conclusion": "success",
+   "databaseId": 145452909750,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-18)",
+   "conclusion": "success",
+   "databaseId": 145452909759,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-22)",
+   "conclusion": "success",
+   "databaseId": 145452909762,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-17)",
+   "conclusion": "success",
+   "databaseId": 145452909798,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-13)",
+   "conclusion": "success",
+   "databaseId": 145452909811,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-21)",
+   "conclusion": "success",
+   "databaseId": 145452909812,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-15)",
+   "conclusion": "success",
+   "databaseId": 145452909826,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-12)",
+   "conclusion": "success",
+   "databaseId": 145452909836,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-16)",
+   "conclusion": "success",
+   "databaseId": 145452909839,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-3)",
+   "conclusion": "success",
+   "databaseId": 145452909846,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (g73)",
+   "conclusion": "success",
+   "databaseId": 145452909849,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-5)",
+   "conclusion": "success",
+   "databaseId": 145452909850,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (g70)",
+   "conclusion": "success",
+   "databaseId": 145452909862,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-32)",
+   "conclusion": "success",
+   "databaseId": 145452909870,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-25)",
+   "conclusion": "success",
+   "databaseId": 145452909878,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-29)",
+   "conclusion": "success",
+   "databaseId": 145452909896,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-23)",
+   "conclusion": "success",
+   "databaseId": 145452909917,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-11)",
+   "conclusion": "success",
+   "databaseId": 145452909923,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-36)",
+   "conclusion": "success",
+   "databaseId": 145452909925,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-35)",
+   "conclusion": "success",
+   "databaseId": 145452909936,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-4)",
+   "conclusion": "success",
+   "databaseId": 145452909948,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-34)",
+   "conclusion": "success",
+   "databaseId": 145452909957,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-31)",
+   "conclusion": "success",
+   "databaseId": 145452909966,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-8)",
+   "conclusion": "success",
+   "databaseId": 145452909991,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web (pull-33)",
+   "conclusion": "success",
+   "databaseId": 145452910186,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を立てる（組の中・空いている番号・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm --filter @kaname/web exec playwright install --with-deps chromium",
+     "conclusion": "success"
+    },
+    {
+     "name": "台の道具をそろえる（lsof・入っていれば飛ばす・K-641）",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面と口の番号が空いているか（手元の開発のサーバーに当たって古いコードで緑にしない・K-172）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB に migration を当て、API を立ち上げる（本物の口の画面の試験・K-53。メールは試験用の受け箱へ・K-54）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "画面を立ち上げる",
+     "conclusion": "success"
+    },
+    {
+     "name": "Bridge を組み立てる（配布と同じ build・専用の段 G73 が使う・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G48 新しい画面の実ブラウザの試験と、押した証拠（本番の形で組み立てた画面の上・行 ID の試験が全部の行で通る・記録なし・K-36。今の回の報告から結果の記録を作り、結果が空の行は今の回の報告で確かめる・K-143）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G59 中間テスト（いくつかのチケットを合わせた一続きの操作・本物のブラウザと本物の口と DB・試験用の受け箱・K-54 から）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G70 キャンバスとの見た目の突き合わせ（入れた組・幅ごと・値の読み方を data: の頁で確かめる・K-238）",
+     "conclusion": "success"
+    },
+    {
+     "name": "G73 Bridge の輪が Chrome を動かす通しの画面の試験（組み立てた Bridge・頭なしの Chrome・的のログイン画面・K-379）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "立てた API と画面を止める（赤でも必ず・Mac の台は残るので次の回が古いサーバーに当たらないように）",
+     "conclusion": "success"
+    },
+    {
+     "name": "DB を消す（赤でも必ず）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/cache@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "task-gate",
+   "conclusion": "skipped",
+   "databaseId": 145455511132,
+   "steps": []
+  },
+  {
+   "name": "unit",
+   "conclusion": "success",
+   "databaseId": 145456451859,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "G3 unit test + coverage（分けて流した結果を合わせ、閾値を当て、決めた試験が全部流れたかを見る）",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "auto-merge",
+   "conclusion": "skipped",
+   "databaseId": 145457208792,
+   "steps": []
+  },
+  {
+   "name": "web-release",
+   "conclusion": "success",
+   "databaseId": 145457652624,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run python3 scripts/ci/web_run.py release",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "web-report",
+   "conclusion": "failure",
+   "databaseId": 145457652650,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-node@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run pnpm install --frozen-lockfile",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/setup-python@v5",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run bash scripts/ci/ci_venv.sh",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/download-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "取りに行って流した G48・G59 を合わせ、記録して照らす（並びのどの番号にも結果がちょうど 1 つ・試験の集合が並びと同じ・G48 が赤なら記録しない・K-1304）",
+     "conclusion": "failure"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/setup-python@v5",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run actions/setup-node@v4",
+     "conclusion": "skipped"
+    },
+    {
+     "name": "Post Run pnpm/action-setup@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "name": "junit",
+   "conclusion": "success",
+   "databaseId": 145458468277,
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/upload-artifact/merge@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  }
+ ],
+ "web": {
+  "rows": 0,
+  "pass": 0
+ },
+ "ref": "i/v1.0.5-ci-stage"
+}

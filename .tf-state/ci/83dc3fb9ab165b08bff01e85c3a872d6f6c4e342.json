@@ -1,0 +1,26 @@
+{
+ "tree": "83dc3fb9ab165b08bff01e85c3a872d6f6c4e342",
+ "sha": "949f4d15441cf2d319c645fd6c69769e5256d79d",
+ "ticket": "K-427",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/44997706683",
+ "rows": {
+  "K427-API-001": "pass",
+  "K427-API-002": "pass",
+  "K427-API-003": "pass",
+  "K427-API-004": "pass",
+  "K427-API-005": "pass",
+  "K427-API-006": "pass",
+  "K427-API-007": "pass",
+  "K427-API-009": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-22T16:30:32+09:00",
+ "seconds": 662,
+ "run_seconds": 659,
+ "web": false,
+ "base": "772bc3860738d1136433003e6e6c992bb97b1f96",
+ "ref": "q/K-427",
+ "deferred": []
+}

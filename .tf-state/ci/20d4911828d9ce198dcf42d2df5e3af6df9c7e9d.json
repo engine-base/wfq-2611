@@ -1,0 +1,33 @@
+{
+ "tree": "20d4911828d9ce198dcf42d2df5e3af6df9c7e9d",
+ "sha": "c8a72b9d6eddeb5615ddb339121bb5528f3eacae",
+ "ticket": "K-403",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45127123752",
+ "rows": {
+  "K403-API-001": "missing",
+  "K403-API-002": "missing",
+  "K403-API-003": "missing",
+  "K403-API-004": "missing",
+  "K403-API-005": "missing",
+  "K403-API-006": "missing",
+  "K403-API-007": "missing",
+  "K403-API-008": "missing",
+  "K403-API-009": "missing",
+  "K403-API-010": "missing",
+  "K403-API-011": "missing",
+  "K403-API-012": "missing",
+  "K403-API-013": "missing"
+ },
+ "reason": "CI が failure ／ K403-API-001：流れていない ／ K403-API-002：流れていない ／ K403-API-003：流れていない ／ K403-API-004：流れていない ／ K403-API-005：流れていない ／ K403-API-006：流れていない ／ K403-API-007：流れていない ／ K403-API-008：流れていない ／ K403-API-009：流れていない ／ K403-API-010：流れていない ／ K403-API-011：流れていない ／ K403-API-012：流れていない ／ K403-API-013：流れていない",
+ "at": "2026-11-23T16:17:22+09:00",
+ "seconds": 1695,
+ "run_seconds": 1476,
+ "web": false,
+ "base": "ed04c94134a0f6d7f9d21b62d7aa8e2109919e34",
+ "ref": "t/K-403",
+ "deferred": [],
+ "target": "wfq",
+ "jobs": 3
+}

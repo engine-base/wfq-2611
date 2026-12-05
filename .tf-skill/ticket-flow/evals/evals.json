@@ -1,0 +1,20 @@
+{
+  "skill_name": "ticket-flow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "K-171 を進めて。チケットはもう切ってある。",
+      "expected_output": "setup.py check で台を確かめ、flow.py status で段を見て、K-171 の今の段の次の手（作る人を起こす・実装済み・レビュー 1 回・段の枝）を順に進める。チケットごとの CI は流さない。段の葉がそろったら merge.py --queue が段の全部の CI を 1 回流す"
+    },
+    {
+      "id": 2,
+      "prompt": "新しい PC でこのリポジトリの CI を流せるようにして",
+      "expected_output": "references/setup.md の順に setup.py check → 道具 → 非公開の確認 → ticket-flow.yaml → workflow の契約 → install-hooks → install-runner → check が全部 OK"
+    },
+    {
+      "id": 3,
+      "prompt": "段 1 のチケットが全部終わったから統合の CI を流して",
+      "expected_output": "flow.py lane で段 1 の葉が全部レビュー合格かを確かめ、merge.py --queue で段の全部の CI を 1 回流す。赤ならチケットごとに照らした赤の葉だけを作る人に直させ、直したら赤の行と直した所だけ流し直す。緑なら staging → 人の確認 → 本線"
+    }
+  ]
+}

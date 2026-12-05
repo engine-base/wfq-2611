@@ -1,0 +1,24 @@
+{
+ "tree": "a4290d0382cdef4ddb9079a51e1bd29dc59bbcdd",
+ "sha": "4cf57b64f86b0536f90f6627b100a6f3448a499e",
+ "ticket": "K-964",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/wfq-2611/actions/runs/45132817188",
+ "rows": {},
+ "reason": "",
+ "at": "2026-11-23T17:10:37+09:00",
+ "seconds": 2549,
+ "run_seconds": 1810,
+ "web": false,
+ "base": "1b1b8c14f5a7fd497f8d43749c601fddccc708b3",
+ "ref": "t/K-964",
+ "deferred": [
+  "K964-CS-001",
+  "K964-UI-001",
+  "K964-UI-002",
+  "K964-UI-003"
+ ],
+ "target": "wfq",
+ "jobs": 3
+}

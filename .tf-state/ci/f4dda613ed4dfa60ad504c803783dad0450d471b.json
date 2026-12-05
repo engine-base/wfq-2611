@@ -1,0 +1,19 @@
+{
+ "tree": "f4dda613ed4dfa60ad504c803783dad0450d471b",
+ "sha": "ae40fa616595a17c411d86656085d47e796acd1e",
+ "ticket": "K-161",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/43241365216",
+ "rows": {
+  "K63-API-001": "pass",
+  "K63-API-040": "pass",
+  "K63-API-046": "pass",
+  "K63-API-050": "pass",
+  "K63-API-064": "pass",
+  "K63-API-066": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-12T23:57:34+09:00",
+ "seconds": 432
+}

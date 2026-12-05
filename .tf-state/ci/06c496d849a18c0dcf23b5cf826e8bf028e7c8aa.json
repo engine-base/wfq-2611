@@ -1,0 +1,29 @@
+{
+ "tree": "06c496d849a18c0dcf23b5cf826e8bf028e7c8aa",
+ "sha": "87502c1d64c474e64be5a0ed9a5b3c7e166d632c",
+ "ticket": "K-356",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44660148199",
+ "rows": {},
+ "reason": "",
+ "at": "2026-11-20T11:33:09+09:00",
+ "seconds": 929,
+ "run_seconds": 725,
+ "web": false,
+ "base": "cee6f522e7e8e4e0d21e144ec17b4348ad37eeec",
+ "ref": "t/K-356",
+ "deferred": [
+  "K356-UI-001",
+  "K356-UI-003",
+  "K356-UI-004",
+  "K356-UI-005",
+  "K356-UI-006",
+  "K356-UI-007",
+  "K356-UI-008",
+  "K356-UI-009",
+  "K356-UI-025",
+  "K356-UI-027",
+  "K356-UI-029"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "ticket": "K-339",
+ "sha": "02107ac605283db3e3fb0f3f547d8bc9bb17552c",
+ "ran_on": "02107ac605283db3e3fb0f3f547d8bc9bb17552c",
+ "tree": "e195711ffd0362ac1f09b3ff28b5ed71c6e18661",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44398934875",
+ "rows": {
+  "K339-UI-001": "pass"
+ },
+ "reason": "",
+ "conclusion": "success",
+ "web": true,
+ "at": "2026-11-19T06:30:58+09:00",
+ "seconds": 1151,
+ "run_seconds": 1145
+}

@@ -1,0 +1,31 @@
+{
+ "tree": "7a2af893693067d10f2d53edbd775e8032b96559",
+ "sha": "5364a16ba4dbb624a4eb040b8f0502968076048f",
+ "ticket": "K-360",
+ "scope": "ticket",
+ "ok": true,
+ "url": "https://github.com/engine-base/Kaname/actions/runs/44536426137",
+ "rows": {
+  "K360-API-001": "pass",
+  "K360-API-002": "pass",
+  "K360-API-003": "pass",
+  "K360-API-004": "pass",
+  "K360-API-005": "pass",
+  "K360-API-006": "pass",
+  "K360-API-007": "pass",
+  "K360-API-008": "pass",
+  "K360-API-009": "pass",
+  "K360-API-010": "pass",
+  "K360-API-011": "pass",
+  "K360-API-012": "pass",
+  "K360-API-013": "pass"
+ },
+ "reason": "",
+ "at": "2026-11-19T23:00:39+09:00",
+ "seconds": 991,
+ "run_seconds": 982,
+ "web": false,
+ "base": "ce203d77e21e7b34b7eb6640aeddb6883f8d2549",
+ "ref": "t/K-360",
+ "deferred": []
+}

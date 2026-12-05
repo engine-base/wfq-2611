@@ -1,0 +1,118 @@
+# ticket-flow の設定（リポジトリの根に ticket-flow.yaml として置く）。言語・道具の違いは全部ここと workflow に書く
+mainline: main                 # 取り込む先の枝（手元）
+remote: origin
+github_account: ""             # gh のアカウントを使い分けるなら、このリポジトリで使うアカウント（gh も git の上げ下ろしもこのアカウントで動く・空なら今の gh のアカウント）
+remote_mainline: main          # 本線を上げる GitHub の枝（GitHub の既定の枝にする：workflow の手で動かす口はそこから受ける）
+wip: 50                        # 同時に動かす担当の上限（既定 50・台帳 R-091）。依存も重なりも待たない（重なりは知らせるだけ）
+disk_min_gb: 20                # 葉を取る（next・start）前の空き容量の下限（GB）。下回れば取らずに PM を呼ぶ。done の葉の作業場所は機械が消す
+drift: ""                      # 控え帳の道（決めごとが変わったら 1 行・形は scripts/drift.py。当たる葉を start --cut と build → verify が止める）
+tickets:
+  dir: tickets                 # チケットの置き場
+  file: "{id}.md"
+  row_pattern: '{nodash}-[A-Z0-9]+-\d+'   # 行 ID の形（{nodash} はチケット番号から - を抜いたもの：K-12 → K12）。
+  # 子・孫（頭の欄 parent: を持つ）は、祖先の番号の行（K12-…）も自分の行に数える。兄弟が持つ行は番号を付けずに書く（「K-14 の API-002」）
+  fields: {tests: tests, changes: changes, depends_on: depends_on, parent: parent}
+# 試験のファイルの形（作る段から先は書き換えさせない）
+tests_pattern: '(^|/)(tests?|__tests__|spec)/|\.(test|spec)\.(m|c)?(ts|tsx|js|jsx)$|(^|/)test_[^/]+\.py$|_test\.(py|go|rs)$'
+ci:
+  # CI の置き場（本線を上げる先 remote はそのまま）。1 つなら下の remote・repo・parallel だけでよい。
+  # remote: ci                 # CI の枝を上げる git の remote（無ければ本線と同じ）
+  # repo: owner/name           # 回を出す先
+  # 置き場を複数にするとき（空いている置き場へ並びの順に出す。capacity は同時に流せる組 job の数）：
+  # targets:
+  #   - {name: a, remote: ci, repo: owner/name, capacity: 20}
+  #   - {name: b, remote: ci2, repo: owner2/name, capacity: 20}
+  workflow: ci.yml             # .github/workflows の名前
+  artifact: junit              # JUnit XML を入れた artifact の名前
+  timeout_min: 30
+  parallel: 1                  # 置き場 1 つのときの組の枠（組ごとの VM の台の数。vm.slots × 台の Mac の数が目安）。1 回の組の数は記録の中央値で数える
+  web_weight: 2                # 記録も workflow も読めないとき、画面ありの回を何組と数えるか
+  # pending_cancel_min: 10     # pending（組 0）がこの分続いた回は取り消して出し直す
+  # call_repeat: 5             # 同じ止まりがこの回数続いたら PM を 1 回呼ぶ
+  # mainline_call_min: 120     # 本線がこの分進まなければ PM を呼ぶ（flow.py wait が ci.watch_min ごとに見る）
+  inputs: {scope: scope, ticket: ticket, base: base, leaves: leaves}   # 流すのは段の全部の CI（scope=full・毎回全部）だけ。leaves：段の葉の番号（ticket はお試し ci.py trial だけ）
+  web_rows: "-UI-"             # 画面の行を見分ける正規表現（行 ID・下絵を見せたかの確かめに使う）
+  web_tests: '\.spec\.(ts|js)$'  # 画面の試験のファイル（画面を持つチケットの見分けに使う）
+  # record_parts: ['(^|/)web\.xml$']   # 記録に必ず在る部分（artifact の中の道の正規表現）。testcase を持つファイルが無い回は葉を戻さず CI の回の失敗にする
+  # scripts: ['ci/**', '!ci/*.d/*']    # CI の台本（ci.workflow の workflow は書かなくても入る・試験・登録先・changes_ignore は数えない）。変える葉はそれで判定される段に入れない
+  # infra_testcase: '台の赤 '  # 台の赤を知らせる testcase の名前の形（JUnit のファイル名ではなく testcase の classname と name に当たる）。これがある回は葉を戻さず CI の回の失敗にする
+notices:                       # 知らせる検査（止めない・1 回だけ・別の目が読む）
+  write: []                    # 例 ["npx prettier --check {changed}"]（{changed}＝本線から変えたファイル）
+  build: []
+weight:                        # 重さ：1 本が触ってよい重い組の数（超えたら write の段で止め、組ごとに分けて切る）
+  groups: {}                   # 例 {web: ["apps/web/**"], db: ["packages/db/**"]}
+  max: 0                       # 0 なら見ない
+changes_ignore: []             # changes: に書かなくてよい物（作り手が作り直す生成物など）
+cut:
+  take: ""                     # 切る段の枝から 1 本の分を持ち込む台本（{ticket}・{ref}）。空ならチケットと tests:・carry: のファイルを写す
+  check_on: local               # ci なら cut-review --check を手元で流さず CI の台へ出す（組の数＝min(ci.targets の容量の一番大きい物, 本数)・1 組の本数は切り上げ）。記録（--report）は台の結果で書く
+  check_cmd: ""                 # check_on: ci のとき 1 組を出す命令（{ids}・{cut}・{repo}）。例 "gh workflow run cutcheck.yml -R {repo} -f ids={ids}"
+  check_result: {artifact: "cutcheck-{id}", file: "cutcheck-{id}.txt"}   # 記録が読む台の結果（1 本ごとの artifact と中のファイル。出力に「版 <枝> <sha>」と「OK  <ID>」）
+  carry_field: carry           # チケットと一緒に運ぶ物の頭の欄（親のチケットの直した版・共有の台帳など）
+  # 次の 3 つは cut-review の前に、切る段の枝の写しで流す（空なら流さない）
+  scope_cmd: ""                # チケットが運ぶ物（changes:・tests:・carry:）を仮の差分にして範囲を出す命令（{files}）。JSON {"affects": […], "ci_wide": […]} を出す。例 "python3 scripts/ci/ci_scope.py --files {files} --json"
+  scope_fields: [affects, ci_wide]   # 範囲の JSON と比べる頭の欄
+  prior_tests_cmd: ""          # changes: を使う前からの試験のファイルを 1 行ずつ出す命令（{files}）
+  prior_heading: 前からの試験を替えた所   # 1 件ずつ「- <ファイル>: 替える」か「- <ファイル>: 替えない — <訳>」を書く節
+  smoke: ""                    # 新しい試験と carry: で運ぶ前からの試験（{tests}）を本物の DB で流して JUnit を出す命令（{junit}）。試験の本体の赤は見ない
+  setup_red: ""                # 準備の赤と見なす文（正規表現）。例 'does not exist|duplicate key|violates foreign key|syntax error at'
+  hook_rx: ""                  # 試験の外（フック）の赤と見なす名前（空なら beforeAll／afterEach／setup／teardown など）
+  steps_heading: 外に影響する手順   # チケットの節：DB に書く・外を呼ぶ・セッションや錠を作る・後片付け を 1 行ずつ（失敗すると残る手順に [残る]）
+  require_steps: false         # true なら節が無いチケットを止める（false なら節があるときだけ見る）
+  # 手順ごとに失敗の行（行の表で手順の番号か名前と「失敗」を書いた行）。[残る] の手順だけ後片付けの失敗の行も 1 つ（1 段まで）
+  fail_rx: ""                  # 失敗の行と見なす言葉（空なら 失敗|落ち|エラー|時間切れ|切れ|拒）
+  cleanup_rx: ""               # 後片付けの行と見なす言葉（空なら 後片付け|片付け|戻す|戻し|消す|消し|解放|外す）
+  shapes: []                   # 止める形 {files: 試験の glob（無ければチケットの md）, rx: 正規表現, why: 訳}。既定で写しの言い回し（cutcheck.COPY_RX）を止める。例：
+  #  - {files: "**/*.spec.ts", rx: 'toBeVisible\(\)[^\n]*\n[^\n]*toHaveCount\(', why: 見えた直後に数えない（口の答えか状態の変わりを待つ）}
+test_registries: []            # 試験の形をした登録先（口を足すと 1 行足す的の一覧など）。作る段でも書ける（試験の確かめ方ではない）
+touch_rules: []                # 足す物 → 要る登録先。切る段で changes: に無ければ止める。例：
+#  - {when: {field: apis}, needs: [apps/api/test/fuzz/server.ts], why: 新しい口 → fuzz の的}
+#  - {when: {changes: "packages/db/migrations/**"}, needs: [packages/db/migrations/index.ts], why: migration → 一覧}
+#  - {when: {field: ci_wide, match: lockfile}, needs: [pnpm-lock.yaml], why: 部品 → lock}
+plan:                          # flow.py plan
+  ci_min: 30                   # 段の全部の CI 1 回の分。段の CI の記録が min_samples 回以上あれば実測の中央値を使う
+  min_samples: 3
+  merge_min: 1                 # 取り込み 1 本の分
+  review_min: 15               # 1 本ごとの精査とレビューの分。見込みが「これ＋取り込み」より小さい葉が依存で結ばれ同じファイルを触れば、plan が「まとめる候補」を出す
+  estimate_field: estimate_hours
+team:                          # 人の形（SKILL.md「人の形」）：組＝作る人 1＋レビューの人 1
+  leaves_per_pair: 2           # 1 組が持つ葉の数（1〜2）。flow.py next --by が超えると 3 で終わる
+stage:                         # 段の締め（本線に入れる前・葉は全部段の枝を通る）
+  staging: none                # staging で段の統合テストを流す命令（{stage} {branch} {sha}）。使わないなら none（飛ばしたことは段を締めた記録と report に残る）。書かないと段は本線へ進まない
+  staging_branch: none         # staging が配る元の remote の枝。本線に入れたら remote_mainline と一緒に同じ版を上げる（同じならその名前・配らないなら none・無ければ setup check が赤）
+                               # 人が通す確認は必ず全部 OK になってから本線へ（飛ばす設定は無い）
+  integration: false           # true：段から本線は統合の枝 i/_integration（葉から段と同じ作り：来た順に段の持ち物だけ入れ・ぶつかりは段リーダーが段の側で・全部入ったら全部の CI 1 回 → 本線）
+  integration_build: ""        # 段が統合の枝に入るたびに流す組み立てだけの検査（例：型の検査と画面の組み立て。{sha} が版。手元か CI かは命令しだい）。赤ならその段の段リーダーが段の側で直す
+  integration_skip: []         # 統合の枝に入れず段ごとに本線へ入れる段（別に持つ段）。入った本線は統合の枝が取り込む
+  hold: []                     # 置いておく段：葉は段の枝に入れるが、段は本線にも統合の枝にも入れない（外せば次の回から締める）
+  pm_stage: 段PM               # 段に属さない葉（--cut なし）で、依存する葉がどの段にもいない物を入れる段の名前（i/<名前> の枝で全部の CI・人の確認）
+  ahead: 2                     # 段の枝に 1 本入れている間に先に合わせておく葉の数（先回り・mergeq.ahead）
+  hot_min: 3                   # 段の枝でこの回数以上ぶつかったファイルを触るチケットに、cut-review が「1 件 1 ファイルに分ける候補」と知らせる
+human_check:                   # 人が通す確認（段の締め：flow.py human。design.md「人が通す確認」）
+  dir: .ticket-flow/human      # 表の置き場（大分類ごとに <大分類>.md・段をまたぐ通しは cross-<名前>.md）
+  row_marker: [人が確かめる, judge-skip]   # 機械で確かめない行の印（行の表の文字・judge-skip の囲み）。--init が集める
+  flow_field: flow             # 利用者の用事の頭の欄（用事ごとに流れの行の枠を 1 本作る）
+  group_field: ""              # 大分類を頭の欄で持つならその名前（空なら 大分類の ID そのものと parent: の鎖で引く）
+  export: ""                   # 外の表に写す台本（{file}）。例 "python3 scripts/sheet_sync.py {file}"
+  when: before_main            # 人が通す時点：before_main（全部 OK で本線へ・NG は原因の葉を作る段に戻す）／after_main（表は作り、本線に入れた後に通す。NG は版の段に直しのチケット）
+fix:                           # 本線に入った後の直し（design.md「本線に入った後の直し」）。使わないなら fix: "none: <訳>"
+  stage_rx: '^v\d+\.\d+\.\d+$'  # リリースの版の段の名前の形（切る段の枝 c/<版>・例 c/v1.0.1）。版の段の人の確認はいつも本線の前
+  kind_field: fix_kind         # 直しのチケットの頭の欄：バグ（決めどおりに動かない）／改修（決めを変えて直す）／改善（決めの範囲で良くする）
+  answer_field: answer         # 改修のときの決める人の答えの番号（answers の記録の id）
+  # headings: {what: 何が起きたか, why_ci: CI が拾わなかった訳, ask: 決める人に聞くこと}   # 節の見出しを変えるなら
+copy_check: ci/dup-check.json  # 写しの検出の設定（init_ci.py が作る・CI の速い段で ci/dup_check.py が読む）。使わないなら "none: <訳>"
+answers: .ticket-flow/answers.jsonl   # 決める人の答えの記録の置き場
+vm:                            # CI の台：組ごとの Linux の VM（scripts/vm.py）
+  label: linux-vm              # workflow の runs-on: [self-hosted, linux-vm]
+  image: tf-golden             # 元の像の名前
+  base: ghcr.io/cirruslabs/ubuntu:latest
+  slots: 3                     # 同時に動く VM の数
+  cpu: 3                       # 1 台のコア（この Mac の待ち受け全部の slots×cpu・slots×memory の合計が Mac のコア・記憶まで）
+  memory: 4096
+  account: ""                  # runner の登録に使う gh のアカウント（リポジトリの管理の権限）
+  tools: {python: [], node: []}   # 像の道具の置き場に入れる版。例 {python: ["3.14"], node: ["22"]}
+  warm: []                     # 本線の中身で流す温める命令（部品の置き場・venv）。例 ["pnpm install --frozen-lockfile"]
+pm:                            # PM の進め方を止めるフック（hooks/pm_guard.py）の数。書かなければこの値（ほかの数の上限は足さない・R-223）
+  agents_max: 50               # 同時の担当（R-194）
+  context_cap: 40              # PM の文脈の割合。超えたら新しい担当を起こさず HANDOFF の一番上を書き直して交代（R-222）
+  context_window: 1000000      # PM のモデルの文脈の窓

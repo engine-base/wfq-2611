@@ -1,0 +1,24 @@
+{
+ "tree": "06d087ab8f21f31621c2fa1b6fa6b0460c64c903",
+ "sha": "a2d75d6d0161fc0f6498fe11dc6d43f6eae34e96",
+ "ticket": "K-388",
+ "scope": "ticket",
+ "ok": false,
+ "url": "https://github.com/masato214/wfr-2611/actions/runs/45006126774",
+ "rows": {
+  "K388-API-001": "missing",
+  "K388-API-002": "missing",
+  "K388-API-003": "missing",
+  "K388-API-004": "missing",
+  "K388-API-005": "missing",
+  "K388-API-006": "missing"
+ },
+ "reason": "CI が failure ／ K388-API-001：流れていない ／ K388-API-002：流れていない ／ K388-API-003：流れていない ／ K388-API-004：流れていない ／ K388-API-005：流れていない ／ K388-API-006：流れていない",
+ "at": "2026-11-22T18:37:07+09:00",
+ "seconds": 2101,
+ "run_seconds": 1680,
+ "web": false,
+ "base": "0ff7a5821d2dcffedbded172255e1204ed870938",
+ "ref": "t/K-388",
+ "deferred": []
+}
