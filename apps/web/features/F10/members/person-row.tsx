@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Lock } from "lucide-react";
 import { Badge, Button, Face, KSelect, Menu, MenuItem, MenuPopup, MenuTrigger } from "@/components/k";
-import { personTone } from "@/components/k/tone";
+import { personTone, roleTone } from "@/components/k/tone";
 import "@/features/F7/overview/tones.css";
 import "@/features/F10/invite/invite.css";
 import "./members.css";
@@ -62,7 +62,10 @@ function RoleCell({
   if (r.self) {
     return (
       <span className="k-f10m-role-fixed">
-        <Face look={{ kind: "role", name: r.role }} />
+        {/* 役割の Face は札（.k-chip）だけを返すので、選ぶ欄の行と同じ「顔」（.k-face・役割の色の段）で包む（K818-UI-006・K1428-UI-003） */}
+        <span className="k-face" data-f7-tone={roleTone(r.role)}>
+          <Face look={{ kind: "role", name: r.role }} />
+        </span>
         <span className="k-f10m-role-why" title="自分の役割は、自分では変えられません（ほかの管理者が変えられます）">
           <Lock size={12} aria-hidden="true" />
           <span className="k-f10m-role-why-text">自分では変えられません</span>
