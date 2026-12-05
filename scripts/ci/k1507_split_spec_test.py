@@ -37,9 +37,10 @@ SPECS = [f for s in SPLIT.values() for k, f in s.items() if k != "kit"]
 
 # 塊の指紋（空白を除いた字の sha256 の頭 16 字）。前の版＝段の枝 i/v1.0.4（45b3ebcb81）の 2 本に DW1 の直しを当てた物
 # （k395:881 `await expectDisabled(stageBtn(page));`・k478:439 `await expectDisabled(it, t);`・前の葉の枝 t/K-1505 c651550d3a と同じ字）
+# K395-UI-001 だけは、K-1440 の足し（ac5f344ff7・K-1440.md:236）を K-1484 の取り込み 59cbd3a2e4 が段の枝へ運んだ `blur: d.blur` を受けた字（段の枝 i/v1.0.4 2bbd4f401d の版）
 BLOCKS: dict[str, dict[str, str]] = {
     SPLIT["k395"]["main"]: {
-        "K395-UI-001": "ee5cc4cad5c3ea12", "K395-UI-002": "061b7bce4f83724a", "K395-UI-003": "4841cabf5bbc19b0",
+        "K395-UI-001": "f9f1d2f9013c92ab", "K395-UI-002": "061b7bce4f83724a", "K395-UI-003": "4841cabf5bbc19b0",
         "K395-UI-004": "0b2981271805e007", "K395-UI-005": "de3f6e1a7d102d08", "K395-UI-006": "5e06b083472183ff",
         "K395-UI-007": "5cfa9c633983955a", "K395-UI-008": "d8328101c27c2335", "K395-UI-009": "ccb8782c4ef1f63b",
         "K395-UI-010": "9908a5cee91a2e7e", "K395-UI-011": "deb4ead72974c162", "K395-UI-012": "64f94f53c9f8512e",
