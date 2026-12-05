@@ -378,9 +378,9 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: "CI の範囲（ticket＝そのチケットの中身だけ・full＝全部。全部は大分類の統合のときだけ・ticket-flow）"
+        description: "CI の範囲（ticket＝そのチケットの中身だけ・stage＝段の範囲の回（入力 leaves の葉が変えた所に関わる試験だけ・選べない変更は全部・K-1500）・full＝全部。stage と full は段の CI のときだけ・ticket-flow）"
         type: choice
-        options: [ticket, full]
+        options: [ticket, stage, full]
         default: full
       ticket:
         description: "チケットの番号（scope=ticket のとき。コミットのチケットの番号と違えば止める）"
