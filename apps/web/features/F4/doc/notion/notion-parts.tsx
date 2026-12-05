@@ -88,7 +88,7 @@ interface InlineTitleProps {
 
 /** 題名：見出しの大きさの字のまま押して直す（欄の箱・縁を出さない）。見出しの役のまま（名前は題名の字）、
  *  中に「題名」の欄（span role="textbox"）を置く。空のときは欄に薄い字の案内（data-placeholder）。
- *  見出しの段は頁で h1・窓（compact）の中で h2（頁の h1 は 1 つ・K-1411 の窓の h2・K-1454 の h2.k-ntitle と同じ）。字の大きさは段に依らず .k-ntitle。
+ *  見出しの段は頁で h1・窓（compact）の中で h2（頁の h1 は 1 つ・K-1411 の窓の h2・K-1454 の h2.k-ntitle と同じ）。字の大きさは .k-ntitle（h1）、窓の h2 は k-list-detail-title で正本 list-detail-side-title（notion.css・answer=15c84a69a962）。
  *  本物（onCommit あり・K-1458）：焦点がある間だけ欄に data-editing。Enter・外で送る・Esc で戻す・変換の Enter と Shift+Enter は何もしない・貼り付けは字だけ */
 export function InlineTitle(p: InlineTitleProps) {
   const Heading = p.level === 2 ? "h2" : "h1";
@@ -772,7 +772,12 @@ export function NotionTicket({
   return (
     <article className="k-nticket" data-compact={compact || undefined}>
       {creating ? null : <PageTop compact={compact} />}
-      <InlineTitle value={titleEditing ? EDITING_TITLE : title} editing={titleEditing} level={compact ? 2 : 1} />
+      <InlineTitle
+        value={titleEditing ? EDITING_TITLE : title}
+        editing={titleEditing}
+        level={compact ? 2 : 1}
+        {...(compact ? { className: "k-list-detail-title" } : {})}
+      />
       <PropList open={open} />
       <NotionDoc mode={mode} />
       {activity ? (

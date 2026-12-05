@@ -776,12 +776,10 @@ button.k-list-tool:hover {
   gap: var(--k-c-detail-body-gap);
   min-width: 0;
 }
+/* 字の大きさ・行の高さ・太さ（list-detail-side-title）は notion.css の .k-ntitle.k-list-detail-title（.k-ntitle より強く当てる・answer=15c84a69a962） */
 .k-list-detail-title {
   margin: 0;
   padding: var(--k-c-detail-head-pad);
-  font-size: var(--k-c-list-detail-side-title-text);
-  line-height: var(--k-c-list-detail-side-title-lh);
-  font-weight: var(--k-c-list-detail-side-title-fw);
   overflow-wrap: anywhere;
 }
 

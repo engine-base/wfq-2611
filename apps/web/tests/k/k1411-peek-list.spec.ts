@@ -74,11 +74,12 @@ const PAIRS: FidelityPair[] = [
   props: props as string[],
 }));
 // 窓の中の詳細のチケット 1 枚は縁と地を描かない（箱の中に箱を作らない）。K-1454（v1.0.4・R15）で本番は白いカード .k-detail-card から
-//   Notion の作法の article.k-nticket に替わった（下絵 v104-detail はカードのまま）。地と縁の線だけを比べる（幅と位置は K-1454 の列の決まり）
+//   Notion の作法の article.k-nticket に替わった（2026-12-05 範囲の回 4 回目の直しで下絵 v104-detail の窓の中身も同じ article.k-nticket に替えた）。
+//   地と縁の線だけを比べる（幅と位置は K-1454 の列の決まり）
 PAIRS.push({
   name: "card",
   role: "card",
-  canvas: ".k-peek .k-detail-card",
+  canvas: ".k-peek .k-nticket",
   app: ".k-peek .k-nticket",
   props: ["background-color", "border-top-width"],
 });

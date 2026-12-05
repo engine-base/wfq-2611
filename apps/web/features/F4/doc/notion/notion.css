@@ -58,6 +58,13 @@
   font-weight: var(--k-fw-h1);
   overflow-wrap: anywhere;
 }
+/* 一覧の右に開く窓（K-1411 ①）の題名 h2：正本 list-detail-side-title（h2 の段・700・answer=15c84a69a962）。
+   .k-ntitle より強い組で当て、CSS を読む順に頼らない。② 中央の窓は ticket-peek.css の [data-place="center"] が h1 に戻す */
+.k-ntitle.k-list-detail-title {
+  font-size: var(--k-c-list-detail-side-title-text);
+  line-height: var(--k-c-list-detail-side-title-lh);
+  font-weight: var(--k-c-list-detail-side-title-fw);
+}
 /* 題名の欄（見出し〔頁は h1・窓の中は h2〕の中の span role="textbox"）：見出しの字のまま・縁と地を出さない */
 .k-ntitle-input {
   display: block;

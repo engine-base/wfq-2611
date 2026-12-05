@@ -428,8 +428,8 @@ for (const w of MATCH_WIDTHS)
 // 一覧から開いた ① の窓の全体（窓・被せ・頭・「中央で開く」・× ・「…」の置き場と大きさ・題名・中のカード）を下絵 v104-peek-all と突き合わせる。
 //   K-1411 の K1411-UI-019 から移した（2026-12-04 PM の決め：下絵の持ち主の葉が持つ・K-1411 の行の上限 30）。中身は移す前と同じ。
 //   行 ID は取り込みで UI-011 から UI-013 に付け直した（UI-011・012 は K-1414 K-1415 の精査 R2 の直しが先に使った）。
-//   「…」は置き場と大きさだけ（押せる見た目は UI-009）。中のカードは窓の中で縁と地を描かない：K-1454 の後の本番は article.k-nticket なので、
-//   下絵の .k-peek .k-detail-card と本番の .k-peek .k-nticket の地と縁の線だけを比べる
+//   「…」は置き場と大きさだけ（押せる見た目は UI-009）。中のカードは窓の中で縁と地を描かない：K-1454 の後の本番は article.k-nticket で、
+//   下絵 v104-detail の窓の中身も 2026-12-05 範囲の回 4 回目の直しで同じ article.k-nticket に替えた。両側の .k-peek .k-nticket の地と縁の線だけを比べる
 const PEEK_PAIRS: FidelityPair[] = [
   ["peek", ".k-peek", ["width", "height", "x", "y", "background-color", "border-top-left-radius"]],
   ["backdrop", ".k-peek-backdrop", ["width", "height", "background-color"]],
@@ -448,7 +448,7 @@ const PEEK_PAIRS: FidelityPair[] = [
 PEEK_PAIRS.push({
   name: "card",
   role: "card",
-  canvas: ".k-peek .k-detail-card",
+  canvas: ".k-peek .k-nticket",
   app: ".k-peek .k-nticket",
   props: ["background-color", "border-top-width"],
 });
