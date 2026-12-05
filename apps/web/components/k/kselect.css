@@ -139,6 +139,10 @@
 .k-kselect-item[data-highlighted] {
   background: var(--k-select);
 }
+/* 探す欄つきの一覧が開いた瞬間の自動の焦点（選んだ行）は地を塗らない（kselect.tsx の data-quiet・下絵は ✓ だけ・K-1442） */
+.k-kselect-popup[data-quiet] .k-kselect-item[data-highlighted] {
+  background: none;
+}
 .k-kselect-check {
   flex: none;
   color: var(--k-primary);
