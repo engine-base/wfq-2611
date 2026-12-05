@@ -12,7 +12,7 @@
 //   キーボード：本文で Alt+F10 → 帯の停止点。帯で ← → Home End → 道具を移る。帯で Esc → 本文へ（字を選んでいなければ帯は消える）。
 //   リンクの小さな入力と色の小さな画面は帯の中（帯の下）に出し、閉じたら焦点を帯の道具に戻す
 //   K-1452：行の頭の「/」の小窓（slash.ts・slash-menu.tsx）を本文の箱に置く。見た目は下絵の部品の CSS（notion.css）を読む
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
 import type { EditorView } from "@tiptap/pm/view";
@@ -260,7 +260,7 @@ export default function DocEditorLive({ doc, onChange, ariaLabel = "本文" }: D
   }, []);
   // 帯の上のキー：← → Home End で道具を移る・Esc で本文へ（小さな画面の中の Esc は小さな画面が閉じる）
   const onBubbleKey = useCallback(
-    (e: KeyboardEvent<HTMLDivElement>) => {
+    (e: globalThis.KeyboardEvent) => {
       if (moveInBubble(e) || e.key !== "Escape" || e.defaultPrevented || !editor) return;
       if (e.target instanceof Element && e.target.closest('[role="dialog"]')) return;
       e.preventDefault();
@@ -270,10 +270,19 @@ export default function DocEditorLive({ doc, onChange, ariaLabel = "本文" }: D
     },
     [editor, closeBubble],
   );
-  const bubbleProps = useMemo(
-    () => ({ role: "toolbar", "aria-label": BUBBLE_NAME, className: "k-bubble", onKeyDown: onBubbleKey }),
-    [onBubbleKey],
-  );
+  // 帯の名前・役割とキーの受け手は浮く div に直に付ける（部品に渡すのは class だけ）。@tiptap/react/menus は props を浮く div に写すが（useMenuElementProps）、
+  //   - 本番の組み立ての縮め（minify）が写す関数のうち属性と style の 2 つを「副作用なし」として消す（`(/* @__PURE__ */ new Set(...)).forEach` の形）。
+  //     role・aria-label が付かず、帯が名前『選んだ字の道具』の toolbar にならない（範囲の回 47477324012）
+  //   - onKeyDown は Object.create(native の事件) で作った偽の事件で呼ぶので、key・defaultPrevented を読むと Illegal invocation で落ち、
+  //     ← → Home End・Esc が効かない（葉の CI 47486547608 の K1451-UI-007・017 の trace の pageerror）
+  useLayoutEffect(() => {
+    const el = menuRef.current;
+    if (!editor || !el) return;
+    el.setAttribute("role", "toolbar");
+    el.setAttribute("aria-label", BUBBLE_NAME);
+    el.addEventListener("keydown", onBubbleKey);
+    return () => el.removeEventListener("keydown", onBubbleKey);
+  }, [editor, onBubbleKey]);
 
   return (
     <div className="k-f4d-ed2">
@@ -282,7 +291,7 @@ export default function DocEditorLive({ doc, onChange, ariaLabel = "本文" }: D
         {/* 行の左の「＋」「⋮⋮」（K-1453）。置き場は本文の部品の箱（.k-f4d-ed2） */}
         <BlockHandle editor={editor} />
         {editor ? (
-          <BubbleMenu editor={editor} pluginKey={bubbleKey} shouldShow={shouldShow} ref={menuRef} {...bubbleProps}>
+          <BubbleMenu editor={editor} pluginKey={bubbleKey} shouldShow={shouldShow} ref={menuRef} className="k-bubble">
             <DocBarLive
               editor={editor}
               root={menuRef}

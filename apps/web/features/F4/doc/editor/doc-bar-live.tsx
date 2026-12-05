@@ -7,16 +7,7 @@
 //   K-568 が動かす：文字の色・背景の色（小さな画面 color-popover.tsx を帯の中・帯の下に開く）・表。
 //   置けない場所では押せない形（aria-disabled・D-145.9）。Tab の停止点は 1 つ（最初は『太字』・押した後は最後にいた道具）で、
 //   ← → Home End で隣の道具へ移る（roving tabindex・moveInBubble）。押された道具は aria-pressed
-import {
-  Fragment,
-  useCallback,
-  useEffect,
-  useState,
-  type KeyboardEvent,
-  type MouseEvent,
-  type ReactNode,
-  type RefObject,
-} from "react";
+import { Fragment, useCallback, useEffect, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
 import type { Editor } from "@tiptap/react";
 import type { EditorState } from "@tiptap/pm/state";
 import { ChevronDown } from "lucide-react";
@@ -60,10 +51,13 @@ export function inTable(state: EditorState): boolean {
   return false;
 }
 
-/** 浮く帯の中で ← → Home End を押したとき、隣の道具（最初・最後）へ焦点を移す。扱ったら true */
-export function moveInBubble(e: KeyboardEvent<HTMLElement>): boolean {
+/** 浮く帯の中で ← → Home End を押したとき、隣の道具（最初・最後）へ焦点を移す。扱ったら true。
+ *  受けるのは浮く div に直に付けた native の keydown（doc-editor-live.tsx）で、currentTarget はその div */
+export function moveInBubble(e: globalThis.KeyboardEvent): boolean {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return false;
-  const tools = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(TOOLS));
+  const root = e.currentTarget;
+  if (!(root instanceof HTMLElement)) return false;
+  const tools = Array.from(root.querySelectorAll<HTMLElement>(TOOLS));
   // 帯の道具の上のキーだけ（小さな画面の入力の中の ← → は字の上を動く）
   const at = tools.findIndex((t) => t === e.target);
   if (at < 0) return false;
@@ -170,7 +164,12 @@ function AlignTool({ tool, stop, onFocusTool, editor }: ToolProps & { editor: Ed
     checked: isTextAlignActive(editor, align),
     disabled: !canSetTextAlign(editor, align),
     onSelect: (byKey) => {
-      if (!byKey) return void setTextAlign(editor, align);
+      if (!byKey) {
+        setTextAlign(editor, align);
+        // 箱を閉じる手（Base UI）が終わった後にも本文に焦点を置く（ToolButton と同じく次の描画の前）
+        requestAnimationFrame(() => editor && focusNow(editor));
+        return;
+      }
       if (editor && canSetTextAlign(editor, align)) editor.chain().setTextAlign(align).run();
     },
   }));

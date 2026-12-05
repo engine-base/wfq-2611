@@ -16,10 +16,16 @@
 }
 /* 浮く帯（K-1451・BubbleMenu の浮く div そのものに .k-bubble が付く）：置き方は floating-ui が top・left を書く。
    下絵の置き方（bottom・left）を浮く形に戻し、狭い幅では画面の幅の中で折り返す（部品が width: max-content を書くので幅の上限で折る）。
-   幅の上限はほかの浮く箱（メニュー・選ぶ欄）と同じトークン（生の 100vw を書かない・G72 D8） */
+   幅の上限はほかの浮く箱（メニュー・選ぶ欄）と同じトークン（生の 100vw を書かない・G72 D8）。
+   幅は初めから max-content にしておく：部品は置き場を測った後で width: max-content を書くので、測る時の幅（置き場に縮めた幅）より
+   出した後の幅が広くなり、画面の端での押し戻し（shift）が効かずに右へはみ出していた（k568 UI-018・幅 375 で 59px）。
+   外の余白は 0：帯は本文の箱（.k-f4d-doc）の子に足されるので、doc.css の「.k-f4d-doc > * + *」の上の余白（--k-s-sm）を受け、
+   floating-ui が置いた top より下にずれて、間（offset 8）が消え帯の下端が選んだ字に重なっていた（K1451-UI-002） */
 .k-f4d-ed2 .k-bubble {
   bottom: auto;
   left: auto;
+  margin: 0;
+  width: max-content;
   max-width: var(--k-c-popup-layer-max-width);
 }
 /* 文字の色の道具の印（下絵 notion-parts.tsx の BubbleBar と同じ DOM）。箱の形は .k-bubble-btn のまま（同じ display を置くだけ） */
