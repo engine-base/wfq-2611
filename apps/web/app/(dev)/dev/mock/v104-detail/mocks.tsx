@@ -9,11 +9,12 @@ import { Bot } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { Button, Shell, Toaster, type Crumb } from "@/components/k";
-import { DetailMeta, InertButton } from "@/features/F4/create-ticket/detail-head";
+import { DetailMeta, DetailTop, InertButton } from "@/features/F4/create-ticket/detail-head";
 import "@/features/F4/create-ticket/create-ticket.css";
 import "@/features/F4/create-ticket/ticket-detail.css";
 import { MoreMenu } from "@/features/F4/detail-more/views";
 import { ItemsPanel } from "@/features/F4/doc/detail-views";
+import { InlineTitle } from "@/features/F4/doc/notion/notion-parts";
 import { BodyView, FreeDoc, SPEC_DETAIL } from "@/features/F4/doc/views";
 import { ListSearch } from "@/features/F4/ticket-list/list-filter";
 import { ListTable } from "@/features/F4/ticket-list/list-table";
@@ -171,16 +172,27 @@ function ListPage({ theme, openRow = false }: { theme: Theme; openRow?: boolean 
   );
 }
 
-/** 窓の中身（詳細と同じ部品：頭の行・題名・本文） */
+/** 窓の中身：本番の窓（ticket-detail.tsx の layout="side"・K-1454 の Notion の作法）と同じ器と部品。
+ *  div.k-detail.k-detail-side ＞ section.k-root ＞ article.k-nticket に、上の行 DetailTop（窓では操作なし）→ 題名 h2.k-ntitle.k-list-detail-title → 本文 */
 function PeekContent() {
   return (
-    <article className="k-detail-card">
-      <DetailMeta ticket={TICKET} kind={KIND} stage={STAGE} />
-      <h2 className="k-list-detail-title">{TITLE}</h2>
-      <BodyView>
-        <FreeDoc />
-      </BodyView>
-    </article>
+    <div className="k-detail k-detail-side">
+      <section className="k-root" aria-labelledby="ticket-side-title">
+        <article className="k-nticket">
+          <DetailTop number={TICKET.number} createdAt={TICKET.created_at} />
+          <InlineTitle
+            id="ticket-side-title"
+            value={TITLE}
+            level={2}
+            editable={false}
+            className="k-list-detail-title"
+          />
+          <BodyView>
+            <FreeDoc />
+          </BodyView>
+        </article>
+      </section>
+    </div>
   );
 }
 
