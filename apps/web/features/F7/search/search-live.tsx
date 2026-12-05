@@ -69,6 +69,9 @@ function swallowNextClick(): void {
   document.addEventListener("pointerdown", done, true);
 }
 
+/** 箱の上に重なる小窓の層（共通の Dialog・Confirm の箱と幕） */
+const DIALOG_LAYER = '[role="dialog"], [role="alertdialog"], .k-backdrop';
+
 /** 箱の中で Tab の止まる物（押せない物・隠れた物は除く） */
 const TABBABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -109,6 +112,8 @@ export default function SearchLive({ query, onQuery, onClose, focusTick, apiRef 
       const t = e.target;
       if (!(t instanceof Element)) return;
       if (t.closest("section.k-f7-search") || t.closest("form.k-search")) return;
+      // 箱の上に開いた小窓（候補を押して出た離れる確かめ・K-1471）の押下は外ではない：閉じず、その click も止めない
+      if (t.closest(DIALOG_LAYER)) return;
       swallowNextClick();
       onClose("outside");
     };

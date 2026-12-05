@@ -363,6 +363,12 @@ test("K1471-UI-014 ログアウト（自分のメニュー）を書きかけで�
   page.on("request", (r) => {
     if (r.method() === "POST" && /\/auth\/sign-out$/.test(r.url())) outs.push(r.url());
   });
+  // ログアウトの口を呼んだ後は、本物のサーバーと同じく session は無い（作り物の get-session が本人を返し続けると /login が入口へ送り返す）
+  await page.route(/\/api\/auth\/get-session(\?|$)/, (route) =>
+    outs.length > 0
+      ? route.fulfill({ status: 200, contentType: "application/json", body: "null" })
+      : route.fallback(),
+  );
   await page.getByRole("button", { name: "自分のメニュー" }).click();
   await page.getByRole("menuitem", { name: "ログアウト" }).click();
   await expect(leaveDlg(page)).toBeVisible();

@@ -5,6 +5,9 @@
 //   読み直すのは「もう一度読む」と、作る口の 409 E-CONF-040 の後（状態のマスタ）だけ
 import { useQuery, type QueryClient } from "@tanstack/react-query";
 import { call } from "@/lib/api/call";
+import { me } from "@/lib/auth/ext";
+import { rolesOfRoleId } from "@/lib/auth/role";
+import { ONCE } from "./ticket-shell";
 
 export const CREATE_STAGES_KEY = ["create", "ticket_stages"] as const;
 export const CREATE_MILESTONES_KEY = ["create", "ticket_milestones"] as const;
@@ -83,3 +86,16 @@ export const notCreatable = (s: StageChoice): boolean => s.lock === "system" || 
 
 /** 期日 YYYY-MM-DD → MM/DD（節目の顔の期日） */
 export const monthDay = (ymd: string): string => ymd.slice(5, 10).replace("-", "/");
+
+/** 節目を作れる役（チケットの設定を開ける管理者・K-1493 の設定の頁と同じ見分け・D-128.213） */
+const ADMIN_ROLES = ["R1", "R2"];
+
+/**
+ * 節目を作れるか。作る面の入口（loadChoices）が先に読んだ本人（外枠と同じ鍵 ["me"]）の role_id から決める。
+ * session（/api/auth/get-session）は読まない：作る面の口の台帳に無い口を増やさない（K235・K237）。読めるまでは作れない形
+ */
+export function useCanMakeMilestone(): boolean {
+  const who = useQuery({ queryKey: ["me"], queryFn: me, ...ONCE, retryOnMount: false });
+  if (!who.isSuccess) return false;
+  return rolesOfRoleId(who.data?.role_id).some((r) => ADMIN_ROLES.includes(r));
+}
