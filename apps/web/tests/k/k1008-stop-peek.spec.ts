@@ -64,11 +64,15 @@ async function mockPeekClose(page: Page): Promise<Peek> {
 }
 
 // ---------------------------------------------------------------- モックと本番の突き合わせ
+// 下絵の一覧（TicketsStandIn）は読み終えた形。本番の一覧が読み込み中の間（LoadingBody の読み上げ role=status・K-1401）に測ると
+//   state の数が下絵と食い違うので、帯が出た後に一覧の読み込みの箱（data-state=loading）が消えるのを待ってから比べる
+const listSettled = (page: Page) => expect(page.locator('[data-state="loading"]')).toHaveCount(0);
 const DRIVES: Record<string, (page: Page) => Promise<HMock | void>> = {
   "uh-stop-soon": async (page) => {
     await mockHelp(page, { status: withBands(SOON) });
     await openAt(page, "/tickets", page.viewportSize()!.width);
     await expect(page.locator(BAND)).toBeVisible();
+    await listSettled(page);
   },
   "uh-stopped": async (page) => {
     // 下絵の止めた理由（運営が選ぶ理由の字「規約に反する」・K-943）と同じ字で開く。長い理由の出方は K1008-UI-003 が見る
@@ -82,6 +86,7 @@ const DRIVES: Record<string, (page: Page) => Promise<HMock | void>> = {
     await mockHelp(page, { status: withBands(peekBand()) });
     await openAt(page, "/tickets", page.viewportSize()!.width);
     await expect(page.locator(".k-uh-peek-bar")).toBeVisible();
+    await listSettled(page);
   },
   "uh-peek-customer": async (page) => {
     // 顧客の側（会社の人の画面）：閉じる id を持たない帯（K1008-UI-012 と同じ答え・D-156.50）
@@ -90,6 +95,7 @@ const DRIVES: Record<string, (page: Page) => Promise<HMock | void>> = {
     await mockHelp(page, { status: withBands({ ...rest, title: "運営が中を見ています" }) });
     await openAt(page, "/tickets", page.viewportSize()!.width);
     await expect(page.locator(BAND)).toContainText("運営が中を見ています");
+    await listSettled(page);
   },
 };
 for (const id of Object.keys(DRIVES)) {
