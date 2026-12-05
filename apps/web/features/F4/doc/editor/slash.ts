@@ -84,6 +84,18 @@ function atTopTextLine(editor: Editor): boolean {
   return atDocTop(editor) && !editor.isActive("codeBlock");
 }
 
+/** 引用で囲めるか。段落の上で setNode("paragraph") は替える物が無く偽になるので、見出しのときだけ先に段落へ戻す形で確かめる */
+function canQuote(editor: Editor): boolean {
+  if (editor.isActive("heading")) return editor.can().chain().setNode("paragraph").wrapIn("blockquote").run();
+  return editor.can().wrapIn("blockquote");
+}
+
+/** 引用で囲む（見出しは先に段落へ戻す） */
+function toQuote(editor: Editor): boolean {
+  if (editor.isActive("heading")) return editor.chain().focus().setNode("paragraph").wrapIn("blockquote").run();
+  return editor.chain().focus().wrapIn("blockquote").run();
+}
+
 /** いまの場所で、その種類を押せるか（K-584 の置ける親・前の帯の can()） */
 export function canPick(editor: Editor, kind: SlashKind): boolean {
   if (!editor.isEditable) return false;
@@ -94,7 +106,7 @@ export function canPick(editor: Editor, kind: SlashKind): boolean {
     case "paragraph":
       return true;
     case "blockquote":
-      return atTopTextLine(editor) && editor.can().chain().setNode("paragraph").wrapIn("blockquote").run();
+      return atTopTextLine(editor) && canQuote(editor);
     case "codeBlock":
       return atTopTextLine(editor) && editor.can().setNode("codeBlock");
     case "table":
@@ -188,7 +200,7 @@ function applyKind(editor: Editor, kind: SlashKind): boolean {
     case "paragraph":
       return toBody(editor);
     case "blockquote":
-      return editor.chain().focus().setNode("paragraph").wrapIn("blockquote").run();
+      return toQuote(editor);
     case "codeBlock":
       return editor.isActive("codeBlock") ? true : editor.chain().focus().setNode("codeBlock").run();
     case "table":
