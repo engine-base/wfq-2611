@@ -1,6 +1,6 @@
 {
  "version": "v3.1",
- "created_at": "2026-12-04",
+ "created_at": "2026-12-05",
  "summary": {
   "screens_count": 73,
   "features_count": 32,
@@ -3021,6 +3021,7 @@
     "E-109 ticket_kinds",
     "E-110 kind_sections",
     "E-111 ticket_stages",
+    "E-158 ticket_priorities",
     "E-144 custom_fields",
     "E-146 ticket_field_values",
     "E-145 custom_field_kinds",
@@ -3028,7 +3029,6 @@
     "E-067 tenant_distributions",
     "E-052 audit_events",
     "E-106 tickets",
-    "E-158 ticket_priorities",
     "E-119 ticket_messages",
     "E-159 ticket_milestones"
    ],
