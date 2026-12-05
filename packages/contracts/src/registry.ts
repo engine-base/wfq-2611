@@ -1,4 +1,4 @@
-// 生成物（scripts/ci/contract.mjs gen ← openapi.yaml＋endpoints.json）。手で直さない。openapi:58f37b6a816086f4
+// 生成物（scripts/ci/contract.mjs gen ← openapi.yaml＋endpoints.json）。手で直さない。openapi:63675b0b17bc3eb2
 export type EndpointKind = "list" | "get" | "create" | "update" | "delete";
 export interface EndpointDef {
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
@@ -14890,7 +14890,7 @@ export const ENDPOINTS: readonly EndpointDef[] = [
       "masters"
     ],
     "perm": {
-      "word": "member",
+      "word": "read",
       "target": null,
       "ability": null,
       "scope": "workspace",
@@ -15153,7 +15153,7 @@ export const ENDPOINTS: readonly EndpointDef[] = [
       "masters"
     ],
     "perm": {
-      "word": "member",
+      "word": "read",
       "target": null,
       "ability": null,
       "scope": "workspace",
@@ -18527,4 +18527,4 @@ export const ENDPOINTS: readonly EndpointDef[] = [
     "ignoresScope": false
   }
 ];
-export const OPENAPI_HASH = "58f37b6a816086f4";
+export const OPENAPI_HASH = "63675b0b17bc3eb2";
