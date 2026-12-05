@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
 import { TID, mockDetail } from "./detail-body-mock";
 import { item, ok } from "./list-mock";
+import { expandBtn, expectPeek, moveLink } from "./peek-kit";
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -79,7 +80,9 @@ test("K1403-UI-004 組み立てた HTML（JS が動く前）にも同じ棒（.k
   expect(html).toMatch(new RegExp(`<[a-z]+[^>]*${word}[^>]*aria-busy="true"|<[a-z]+[^>]*aria-busy="true"[^>]*${word}`));
 });
 
-test("K1403-UI-005 画面の中で移る（一覧の題名を押す・幅 768＝右の詳細を開かない幅）：詳細の口を待つ間、外枠（左のメニュー）は出たまま、前の画面の表は消え、詳細の形の棒（横並びの .k-detail・Notion の作法のチケット 1 枚 .k-nticket の幅の上限・K-1482 で替えた）。答えが来たら題名", async ({
+// D-128.185（どの幅でも 3 段の窓・K-1411）の後は、一覧の題名を押すと ① 右の窓が開き、詳細の頁へは ② 中央の窓の「このチケットに移動する」で画面の中で移る
+//   （2026-12-05 範囲の回 4 回目の直し：前の「幅 768 は題名で詳細の頁へ移る」の道を ① → ② → ③ に替えた。見る物は同じ）
+test("K1403-UI-005 画面の中で移る（幅 768 で一覧の題名 → ① 右の窓 → ②「中央で開く」→「このチケットに移動する」・D-128.185）：詳細の口を待つ間、外枠（左のメニュー）は出たまま、前の画面の表は消え、詳細の形の棒（横並びの .k-detail・Notion の作法のチケット 1 枚 .k-nticket の幅の上限・K-1482 で替えた）。答えが来たら題名", async ({
   page,
 }) => {
   await mockDetail(page);
@@ -95,6 +98,10 @@ test("K1403-UI-005 画面の中で移る（一覧の題名を押す・幅 768＝
   expect((await page.goto("/tickets?view=all"))?.status()).toBe(200);
   const link = page.getByRole("table", { name: "チケットの一覧" }).getByRole("link", { name: TITLE });
   await link.click();
+  await expectPeek(page, "side");
+  await expandBtn(page).click();
+  await expectPeek(page, "center");
+  await moveLink(page).click();
   await page.waitForURL(new RegExp(`/tickets/${TID}$`));
   await expect(page.locator(".k-shell")).toBeVisible();
   await expect(skel(page)).toBeVisible();
