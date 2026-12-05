@@ -87,7 +87,7 @@ class Shape(unittest.TestCase):
 
     def test_K172_CI_004_dispatch_inputs_and_target_fallback(self):
         inputs = ON["workflow_dispatch"]["inputs"]
-        self.assertEqual(set(inputs["scope"]["options"]), {"ticket", "full"})
+        self.assertEqual(set(inputs["scope"]["options"]), {"ticket", "stage", "full"})   # stage：段の範囲の回（K-1500）
         for k in ("ticket", "base", "target"):
             self.assertIn(k, inputs)
         for m in re.finditer(r"inputs\.target[^}]*", WF_TEXT):
