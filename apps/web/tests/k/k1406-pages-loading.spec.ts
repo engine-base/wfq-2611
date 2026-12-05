@@ -75,6 +75,12 @@ async function holdApi(
 }
 /** 本人の Bridge（38617）に飛ばない */
 const noBridge = (page: Page) => page.route(/127\.0\.0\.1:38617/, (r) => r.fulfill({ status: 404, body: "" }));
+/** mockMine（list-mock の mockList）は知らない口を 404 で返すので、はじめの設定の進み具合を「通し終わり」で答える
+ *  （beforeAll の setupStep(owner, 6) と同じ前提を偽の人にも置く・room-mock.ts と同じ答え）。無いと app/(app)/ の RequireSetup が頁を描かない */
+const setupDone = (page: Page) =>
+  page.route(/\/api\/auth-ext\/setup-state$/, (r) =>
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { step: 6, total: 6 } }) }),
+  );
 /** 月の字（「2026年 11月」）。shift は今月から何か月先か */
 const monthText = (shift = 0): string => {
   const [y, m] = todayJst().split("-").map(Number) as [number, number];
@@ -346,6 +352,7 @@ test.describe("K-1406 カレンダー・ガント・概要", () => {
   }) => {
     await mockBilling(page);
     await mockMine(page);
+    await setupDone(page);
     await holdApi(page, /\/api\/v1\/workspace\/billing$/);
     await holdApi(page, /\/api\/v1\/credentials(\?|$)/);
     await holdApi(page, LIST_RE);
@@ -368,6 +375,7 @@ test.describe("K-1406 カレンダー・ガント・概要", () => {
         page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       await mockBilling(page);
       await mockMine(page);
+      await setupDone(page);
       await holdApi(page, /\/api\/v1\/workspace\/billing$/);
       await holdApi(page, /\/api\/v1\/credentials(\?|$)/);
       await holdApi(page, /\/api\/v1\/approvals\/queue/);
