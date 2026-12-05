@@ -1,0 +1,129 @@
+# 段の範囲の回を、準備ごと GitHub の台で流す（PM11 12-05・代表「確かめも列も GitHub の台で・この Mac で流さない」）。
+# range_ci.sh の 15〜48 行（段の枝の先頭に K-1500 の作りを重ねる・pnpm install・regen_all・範囲の選び方の試験・コミット・gitleaks）を台でする。
+# 手元の .ticket-flow/tools/rangeq_ci.py push が rq/<8 桁> の枝（本線の版＋この workflow＋.tf-ci/）を置き場 wfq に上げると流れる。
+# できた r/<段>-<8 桁> を同じ置き場に上げ、台の GITHUB_TOKEN で同じ置き場の v3-gate.yml を scope=stage で起こす（手元からは起こさない・R-245）。
+# 台の token は .github/workflows を変えるコミットを上げられない。台のコミットは「種」rw/<8 桁>（段の枝の先頭＋workflows だけ・手元が上げる）の上に重ね、
+# 台で作った workflows が種と違えば、作った workflows を artifact rangeprep-workflows で返して止まる（手元が写して種を作り直し、もう 1 回出す）。
+name: rangeprep
+on:
+  push:
+    branches: ['rq/**']
+concurrency:
+  group: rangeprep-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      RQ_OUT: ${{ github.workspace }}/rq-out
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: 出した値を読み、要る版を揃え、段の枝の先頭の作業場所を作る
+        run: |
+          set -eu
+          mkdir -p "$RQ_OUT"
+          for k in stage head tool cistage base seed; do
+            K=RQ_$(echo $k | tr a-z A-Z); V=$(tr -d '\n' < .tf-ci/$k.txt)
+            echo "$K=$V" >> "$GITHUB_ENV"; export "$K=$V"
+          done
+          for s in "$RQ_HEAD" "$RQ_TOOL" "$RQ_CISTAGE" "$RQ_BASE" "$RQ_SEED"; do git cat-file -e "$s^{commit}" || { echo "止めた — 版 $s が置き場に無い"; exit 1; }; done
+          git config --global user.name "rangeprep"
+          git config --global user.email "rangeprep@users.noreply.github.com"
+          git worktree add -q --detach tree "$RQ_HEAD"
+          echo "RQ_W=$GITHUB_WORKSPACE/tree" >> "$GITHUB_ENV"
+          echo "{\"status\":\"started\",\"run\":\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}" > "$RQ_OUT/rangeprep.json"
+      - name: K-1500 の作りを重ねる（range_ci.sh 21〜38 行と同じ）
+        run: |
+          set -euo pipefail
+          git -C "$RQ_W" checkout -q "$RQ_TOOL" -- scripts/ci/ci_scope.py scripts/ci/ci_scope_stage.py 05_flow/build_testplan.py
+          git -C "$RQ_W" checkout -q "$RQ_CISTAGE" -- scripts/ci/k1500_stage_scope_test.py
+          git -C "$RQ_W" checkout -q "$RQ_TOOL" -- scripts/ci/k172_ci_shape_test.py scripts/ci/ci_scope_test.py
+          git diff "$RQ_HEAD" "$RQ_TOOL" -- .github/workflows/v3-gate.yml ticket-flow.yaml | python3 -c "
+          import sys,re
+          out=[];keep=True
+          for l in sys.stdin.read().splitlines(True):
+              if l.startswith('diff --git') or l.startswith('---') or l.startswith('+++') or l.startswith('index '): keep=True; out.append(l); continue
+              if l.startswith('@@'): keep=('G65' not in l and not re.match(r'@@ -6[0-9][0-9],',l))
+              if keep: out.append(l)
+          sys.stdout.write(''.join(out))" | git -C "$RQ_W" apply --3way || { echo "止めた — K-1500 の CI の定義の差が当たらない"; exit 1; }
+          git -C "$RQ_W" checkout -q "$RQ_TOOL" -- scripts/ci/g65.d/K-1500.txt 2>/dev/null || true
+          grep -q 'k1500_stage_scope_test.py' "$RQ_W/.github/workflows/v3-gate.yml" || sed -i 's#python3 scripts/ci/k1502_stage_cut_sync_test.py \&\&#python3 scripts/ci/k1502_stage_cut_sync_test.py \&\& python3 scripts/ci/k1500_stage_scope_test.py \&\&#' "$RQ_W/.github/workflows/v3-gate.yml"
+          grep -q 'k1500_stage_scope_test.py' "$RQ_W/.github/workflows/v3-gate.yml" || { echo "止めた — G65 の並びに k1500 の試験を足せない"; exit 1; }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.14' }
+      - run: python -m pip install -q -r scripts/ci/requirements-ci.txt pyyaml
+        working-directory: tree
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: tree/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: pnpm, cache-dependency-path: tree/pnpm-lock.yaml }
+      - name: 生成物を作り直し、範囲の選び方の試験を流す（range_ci.sh 40〜42 行）
+        working-directory: tree
+        run: |
+          set -eu
+          pnpm install --frozen-lockfile
+          python3 scripts/tickets/regen_all.py || { echo "止めた — 生成物の作り直し（regen_all.py）が赤"; exit 1; }
+          python3 scripts/ci/k1500_stage_scope_test.py || { echo "止めた — 範囲の選び方の試験が赤（画面の試験が飛ぶ形を出さない）"; exit 1; }
+      - name: コミット（種の上に重ねる）・workflows が種と同じかを見る
+        id: commit
+        run: |
+          set -eu
+          git -C "$RQ_W" add -A
+          T=$(git -C "$RQ_W" write-tree)
+          if ! git diff --quiet "$RQ_SEED" "$T" -- .github/workflows; then
+            mkdir -p "$RQ_OUT/workflows"
+            git -C "$RQ_W" diff --name-only "$RQ_SEED" "$T" -- .github/workflows | tee "$RQ_OUT/workflows-differ.txt"
+            cp -R "$RQ_W/.github/workflows/." "$RQ_OUT/workflows/"
+            echo "{\"status\":\"seed\",\"run\":\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\",\"head\":\"$RQ_HEAD\",\"seed\":\"$RQ_SEED\"}" > "$RQ_OUT/rangeprep.json"
+            echo "### 種と workflows が違う：作った workflows を artifact rangeprep-workflows で返す（手元が種を作り直してもう 1 回）" >> "$GITHUB_STEP_SUMMARY"
+            echo "seed=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          RQ_SHA=$(git commit-tree "$T" -p "$RQ_SEED" -m "chore: 段 $RQ_STAGE の範囲の回（台で準備・K-1500 の作りを重ねた使い捨て・段の枝 ${RQ_HEAD:0:8}・種 ${RQ_SEED:0:8}）")
+          echo "RQ_SHA=$RQ_SHA" >> "$GITHUB_ENV"
+          echo "RQ_BR=r/$RQ_STAGE-${RQ_SHA:0:8}" >> "$GITHUB_ENV"
+      - name: 秘密を見る（gitleaks・上げる前）
+        if: steps.commit.outputs.seed != '1'
+        run: |
+          set -eu
+          curl -sSL -o /tmp/gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          tar -xzf /tmp/gl.tgz -C /tmp gitleaks
+          /tmp/gitleaks git . --log-opts="$RQ_BASE..$RQ_SHA" --no-banner --redact
+      - name: r/ の枝を上げ、v3-gate を scope=stage で起こす
+        if: steps.commit.outputs.seed != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git push -q origin "$RQ_SHA:refs/heads/$RQ_BR"
+          RQ_LEAVES=$(tr '\n' ' ' < .tf-ci/leaves.txt | sed 's/ *$//')
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/v3-gate.yml/dispatches" \
+            -f ref="$RQ_BR" -f "inputs[scope]=stage" -f "inputs[base]=$RQ_BASE" -f "inputs[leaves]=$RQ_LEAVES"
+          RUN=""
+          for i in $(seq 1 24); do
+            RUN=$(gh run list -R "$GITHUB_REPOSITORY" --workflow v3-gate.yml --branch "$RQ_BR" --event workflow_dispatch -L 1 --json databaseId,number,url -q '.[0] // empty' || true)
+            [ -n "$RUN" ] && break; sleep 5
+          done
+          [ -n "$RUN" ] || { echo "止めた — 起こした v3-gate の回が見えない（$RQ_BR）"; exit 1; }
+          python3 - "$RUN" <<'EOF'
+          import json, os, sys
+          r = json.loads(sys.argv[1])
+          d = {"status": "dispatched", "run": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+               "branch": os.environ["RQ_BR"], "sha": os.environ["RQ_SHA"], "head": os.environ["RQ_HEAD"], "seed": os.environ["RQ_SEED"],
+               "gate": {"id": r["databaseId"], "number": r["number"], "url": r["url"]},
+               "leaves": len(open(".tf-ci/leaves.txt").read().split())}
+          open(os.path.join(os.environ["RQ_OUT"], "rangeprep.json"), "w").write(json.dumps(d, ensure_ascii=False, indent=1))
+          print(json.dumps(d, ensure_ascii=False))
+          EOF
+          echo "### 範囲の回を起こした：$RQ_BR → $(echo "$RUN" | python3 -c 'import json,sys;print(json.load(sys.stdin)["url"])')" >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rangeprep
+          path: ${{ env.RQ_OUT }}/
+          if-no-files-found: error
