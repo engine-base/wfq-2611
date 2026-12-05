@@ -1,0 +1,1 @@
+python3 scripts/ci/k1500_stage_scope_test.py
