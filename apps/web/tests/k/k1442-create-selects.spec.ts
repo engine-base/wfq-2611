@@ -531,7 +531,11 @@ test("K1442-UI-011 キーボードで選ぶ：種別の一覧を Enter で開い
   await pick(page, "種別").focus();
   await page.keyboard.press("Enter");
   await expect(kList(page)).toBeVisible();
+  // 開きの動きが済み、選んだ行（タスク）に焦点が置かれてから ↓ を押す（K1435-UI-004・K1441-UI-003 と同じ待ち）
+  const hi = kList(page).locator('[role="option"][data-highlighted]');
+  await expect(hi).toHaveText(/タスク/);
   await page.keyboard.press("ArrowDown");
+  await expect(hi).toHaveText(/課題/);
   await page.keyboard.press("Enter");
   await expect(kList(page)).toBeHidden();
   await expect(pick(page, "種別")).toContainText("課題");

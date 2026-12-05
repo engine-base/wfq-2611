@@ -8,7 +8,7 @@ import { Combobox as C } from "@base-ui/react/combobox";
 import { Field } from "@base-ui/react/field";
 import { Select as S } from "@base-ui/react/select";
 import { Check, ChevronDown, Search } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { matchesSearch } from "@/lib/fold-for-search";
 import { Avatar, Face, type Look } from "./chip";
 import "./kselect.css";
@@ -108,6 +108,9 @@ export function KSelect(p: KSelectProps) {
   const placeholder = p.placeholder ?? "選ぶ";
   const values = p.multiple ? p.value : p.value === null ? [] : [p.value];
   const chosen = p.options.filter((o) => values.includes(o.value));
+  // 探す欄つきの一覧（Combobox）は開いた瞬間に選んだ行へ自動で焦点を置く（理由 none）。その焦点は地を塗らず、
+  //   キーボード（↑↓）かポインタで動かした焦点だけ地を塗る（下絵 create-assignee-open：選んだ行は ✓ だけ・K-1442）
+  const [quiet, setQuiet] = useState(true);
   const emit = (v: unknown) => {
     if (p.multiple) p.onChange?.(((v as KOption[] | string[]) ?? []).map((x) => (typeof x === "string" ? x : x.value)));
     else p.onChange?.(v == null ? null : typeof v === "string" ? v : (v as KOption).value);
@@ -121,6 +124,7 @@ export function KSelect(p: KSelectProps) {
       itemToStringLabel={(o: KOption) => o.label}
       isItemEqualToValue={(a: KOption, b: KOption) => a.value === b.value}
       filter={(o: KOption, q: string) => matchesSearch([o.label], q)}
+      onItemHighlighted={(_v, d) => setQuiet(d.reason === "none")}
       defaultOpen={p.defaultOpen ?? false}
       disabled={p.disabled ?? false}
     >
@@ -129,7 +133,7 @@ export function KSelect(p: KSelectProps) {
       </C.Trigger>
       <C.Portal>
         <C.Positioner className="k-popup-layer" sideOffset={4} collisionPadding={EDGE} align="start">
-          <C.Popup className="k-kselect-popup k-select-field">
+          <C.Popup className="k-kselect-popup k-select-field" data-quiet={quiet ? "" : undefined}>
             <div className="k-kselect-search">
               <Search size={14} aria-hidden="true" />
               <C.Input className="k-kselect-search-input" placeholder={p.searchPlaceholder ?? "名前で探す"} />
